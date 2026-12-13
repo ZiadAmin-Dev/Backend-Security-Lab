@@ -18,7 +18,7 @@ Solutions are added only after the related lesson or case study exists. See the 
 
 | Path | Purpose | Status |
 |---|---|---|
-| [learning-path/](learning-path/README.md) | Reference answers for stage exercises | Stages 00–02 published; later stages planned |
+| [learning-path/](learning-path/README.md) | Reference answers for stage exercises | Stages 00–03 published; later stages planned |
 | [case-studies/](case-studies/README.md) | Reference answers and review artifacts for case studies | Planned — no solutions yet |
 
 ## Navigation

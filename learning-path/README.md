@@ -2,7 +2,7 @@
 
 The 21 ordered stages of the curriculum, from Stage 00 (orientation) to Stage 20 (capstone). Study in order unless a lesson marks a prerequisite as optional.
 
-Stages 00–02 are **Published** with verified tests; Stages 03–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap); these pages provide navigation only.
+Stages 00–03 are **Published** with verified tests; Stages 04–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap); these pages provide navigation only.
 
 ## Level 1 — Foundations
 
@@ -11,7 +11,7 @@ Stages 00–02 are **Published** with verified tests; Stages 03–20 are **Plann
 | 00 | [Security orientation and lab environment](00-security-orientation/README.md) | Published (learner completion not recorded) |
 | 01 | [Web, HTTP, and network foundations](01-web-and-network-foundations/README.md) | Published (learner completion not recorded) |
 | 02 | [TypeScript and Node.js security](02-typescript-node-security/README.md) | Published (learner completion not recorded) |
-| 03 | [Security architecture and threat modeling](03-threat-modeling/README.md) | Planned |
+| 03 | [Security architecture and threat modeling](03-threat-modeling/README.md) | Published (learner completion not recorded) |
 
 ## Level 2 — Core backend security
 

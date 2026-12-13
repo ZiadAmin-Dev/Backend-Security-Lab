@@ -2,7 +2,7 @@
 
 Progress is recorded only after a topic is explained, implemented, tested, and reviewed. Opening a lesson or reading it does not count. The full criteria are in [Section 15 of the curriculum](../roadmap/Backend-Security-Lab-Curriculum.md#15-completion-criteria).
 
-**Current state:** the foundation is complete; Stages 00–02 are implemented with verified tests and published solutions. Stages 03–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
+**Current state:** the foundation is complete; Stages 00–03 are implemented with verified tests and published solutions. Stages 04–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
 
 ## Status meanings
 
@@ -21,7 +21,7 @@ Progress is recorded only after a topic is explained, implemented, tested, and r
 | 00 | [Security orientation](../../learning-path/00-security-orientation/README.md) | Published — tests run; learner completion not recorded |
 | 01 | [Web and network foundations](../../learning-path/01-web-and-network-foundations/README.md) | Published — tests run; learner completion not recorded |
 | 02 | [TypeScript and Node.js security](../../learning-path/02-typescript-node-security/README.md) | Published — tests run; learner completion not recorded |
-| 03 | [Threat modeling](../../learning-path/03-threat-modeling/README.md) | Planned |
+| 03 | [Threat modeling](../../learning-path/03-threat-modeling/README.md) | Published — tests run; learner completion not recorded |
 | 04 | [Authentication](../../learning-path/04-authentication/README.md) | Planned |
 | 05 | [Sessions and tokens](../../learning-path/05-sessions-and-tokens/README.md) | Planned |
 | 06 | [Authorization](../../learning-path/06-authorization/README.md) | Planned |
