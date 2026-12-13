@@ -1,0 +1,17 @@
+{
+  "name": "stage-00-security-orientation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 00 lab environment and security orientation examples",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

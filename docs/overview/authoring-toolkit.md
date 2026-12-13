@@ -1,0 +1,108 @@
+# Authoring Toolkit
+
+This document records the toolchain, reference sources, and conventions used when writing lessons. It supports the [learning method](learning-method.md) and keeps examples consistent without turning tooling into the subject of the course.
+
+## Core development stack
+
+| Technology | Role | Notes |
+|---|---|---|
+| TypeScript | Main implementation language | Strict mode required. |
+| Node.js | Runtime | Follow current supported LTS guidance where practical. |
+| Express or Fastify | HTTP framework | Choose one per example; label framework-specific behavior. |
+| PostgreSQL | Primary relational database | Use for SQL and data-security examples. |
+| Vitest | Test runner | Unit and integration examples. |
+| Zod | Runtime schema validation | Use at untrusted data boundaries where suitable. |
+| Supertest or equivalent | HTTP integration testing | Use when testing a local HTTP server is useful. |
+
+Tooling principles come from [Section 11](../roadmap/Backend-Security-Lab-Curriculum.md#11-technical-stack-and-tools):
+
+- Start with the minimum dependencies needed for the lesson.
+- Add a security tool only when the learner understands the question it answers.
+- Explain what each tool can and cannot detect.
+- A clean scan is not proof of security.
+- Pin or lock dependency versions for reproducibility.
+- Keep vulnerable examples separate from production-oriented configurations.
+
+## Current tooling state
+
+There is still no root `package.json` and no shared root install. Instead, each implemented stage owns its own `package.json` and `package-lock.json` with only the dependencies that stage needs. Stages 00 and 01 use TypeScript, Vitest, and Node types; Stage 02 adds Zod 4.6.7. The Stage 02 solution has its own pinned package because a different Zod version was otherwise resolved from a surrounding directory.
+
+This package-per-stage choice is recorded in [ADR-0005](../design-decisions/ADR-0005-stage-packages.md). A root toolchain, if added later, would be a separate repository-wide decision and must be recorded as an ADR in [design decisions](../design-decisions/README.md).
+
+## Finishing a task
+
+A task is not finished when the code works. Before handing it back, an agent must:
+
+1. Update the documentation base so it matches the work: stage READMEs, progress, solutions index, glossary, templates, and any affected ADRs.
+2. Update `AGENTS.md` whenever the rules or the workflow changed. Never leave a new rule in only one place.
+3. Verify internal links and report test results honestly.
+4. Stage, commit, and push the finished work with `git add`, `git commit`, and `git push`. Do not force-push, and do not discard unrelated changes.
+
+The commit and push step is recorded as [ADR-0006](../design-decisions/ADR-0006-git-handoff.md).
+
+## Security testing tools to learn later
+
+| Tool | Primary use |
+|---|---|
+| Burp Suite Community Edition | Inspect and modify authorized local HTTP traffic. |
+| OWASP ZAP | DAST and local web application assessment. |
+| Postman | API requests and repeatable collections. |
+| `curl` | Direct HTTP inspection and request reproduction. |
+| Semgrep | Static pattern-based code analysis. |
+| CodeQL | Semantic code analysis where supported. |
+| Gitleaks | Secret scanning. |
+| `npm audit` | npm vulnerability advisories. |
+| OSV-Scanner | Known vulnerability scanning for dependencies. |
+
+Optional infrastructure tools: Docker for isolated services, Redis for cache and rate-limit examples, a local message broker for queue lessons, GitHub Actions for CI checks, and a local reverse proxy for deployment lessons.
+
+## Primary reference sources
+
+Use these sources directly. Link the page that supports the specific claim instead of adding a large generic bibliography. The full list is in [Section 13](../roadmap/Backend-Security-Lab-Curriculum.md#13-reference-standards-and-learning-sources).
+
+| Source | Use | Baseline recorded in the curriculum |
+|---|---|---|
+| OWASP Top 10 | High-level web risk map | 2025 edition |
+| OWASP ASVS | Testable security requirements | 5.0.0 (stable as of 13 Dec 2026) |
+| OWASP API Security Top 10 | API-specific risk map | 2023 edition |
+| OWASP WSTG | Testing methodology and scenarios | 4.2 stable; 5.0 in development |
+| OWASP Cheat Sheet Series | Focused implementation guidance | Version per cheat sheet |
+| Node.js Security Best Practices | Runtime and dependency risks | Official guide |
+| NIST SSDF | Secure development process | SSDF 1.1, NIST SP 800-218 |
+| PortSwigger Web Security Academy | Supplemental practice | Academy lab environment only |
+| TypeScript documentation | Language and compiler behavior | Handbook and TSConfig reference |
+
+## Reference quality rules
+
+- Prefer official documentation.
+- Do not fabricate references, requirements, or tool capabilities.
+- Record the version or publication date for guidance that changes over time.
+- Mark draft, development, and stable releases accurately.
+- Do not silently update the curriculum baseline when a standard changes; document the change.
+- Do not invent ASVS identifiers. Copy them from the selected stable release.
+
+## Folder conventions
+
+A practical topic follows the structure in [Section 7](../roadmap/Backend-Security-Lab-Curriculum.md#7-standard-lesson-structure):
+
+```text
+<topic-name>/
+├── README.md
+├── examples/
+│   ├── vulnerable/
+│   │   ├── src/
+│   │   └── tests/
+│   └── secure/
+│       ├── src/
+│       └── tests/
+├── exercises/
+│   └── README.md
+├── diagrams/
+└── references.md
+```
+
+Use the templates in [`docs/templates/`](../templates/lesson-template.md), keep examples independent, and store complete answers in [`solutions/`](../../solutions/README.md).
+
+## Documentation language
+
+Use simple English. Define acronyms on first use, keep standard security terms in English, and explain unfamiliar terms in plain English before repeating them. Short, focused documents are preferred over long files.

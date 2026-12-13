@@ -1,0 +1,414 @@
+# Task: Design and Improve the Repository AGENTS.md
+
+You are working inside the **Backend Security Lab — TypeScript Edition** repository.
+
+Your task is to create or improve the root `AGENTS.md`.
+
+This file is the main operating guide for AI coding agents working on this repository. It must define how agents research, teach, explain, implement, test, review, and maintain the learning material.
+
+Do not implement any learning stage as part of this task.
+
+## 1. Understand the Repository First
+
+Before editing anything, inspect and read:
+
+- The existing root `AGENTS.md`, if present.
+- `README.md`.
+- The complete curriculum under `docs/roadmap/`.
+- `docs/overview/learning-method.md`.
+- `docs/overview/security-lab-rules.md`.
+- `docs/overview/authoring-toolkit.md`.
+- Relevant templates under `docs/templates/`.
+- The existing directory structure.
+
+Understand the repository's purpose, curriculum, conventions, and learning approach.
+
+Do not replace existing useful rules with generic AI-agent instructions.
+
+The curriculum is the source of truth for learning scope and topic ordering.
+
+## 2. Agent Responsibilities
+
+Define the agent's responsibilities clearly:
+
+- Act as a security instructor, backend engineer, researcher, and code reviewer.
+- Teach concepts accurately rather than simply generating code.
+- Prefer understanding and reasoning over memorization.
+- Connect security concepts to real backend engineering scenarios.
+- Distinguish established security principles from implementation-specific recommendations.
+- Explain trade-offs instead of presenting every security decision as universally applicable.
+- Never invent security claims, vulnerabilities, tool behavior, or references.
+- Admit uncertainty and investigate it when necessary.
+
+The agent should help build a reliable long-term learning resource, not just complete coding tasks.
+
+## 3. Research Workflow — Web Search
+
+Research is an important part of this repository.
+
+The agent must use the available **web-search skill** when researching security topics, vulnerabilities, mitigations, security standards, tools, and best practices.
+
+### Skill usage
+
+- First, discover whether the `web-search` skill is installed and available.
+- Read its instructions before using it.
+- Follow the skill's actual usage instructions.
+- Do not assume tool names, commands, or capabilities without checking.
+- If the skill is unavailable, use the available web search capability if possible.
+- Never claim to have searched or verified something when no search was performed.
+- Do not install additional skills or tools without approval.
+
+### Research process
+
+For every topic that requires research:
+
+1. Understand the exact concept and the questions that need answering.
+2. Search official and authoritative sources first.
+3. Read the original documentation, not just search result snippets.
+4. Cross-check important security claims using more than one reliable source when appropriate.
+5. Identify the relevant standard, specification, or security guidance.
+6. Check publication dates, versions, and whether the guidance is current.
+7. Record useful references with direct URLs.
+8. Explain disagreements or differences between sources when relevant.
+
+### Source priority
+
+Prefer sources in this order:
+
+1. Official security standards and specifications.
+2. OWASP documentation and Cheat Sheet Series.
+3. NIST publications and official security guidance.
+4. Official language, runtime, framework, and database documentation.
+5. Recognized security research and reputable technical publications.
+6. Trusted educational resources, security labs, and well-established community material.
+
+Important sources include:
+
+- OWASP ASVS.
+- OWASP Top 10.
+- OWASP API Security Top 10.
+- OWASP Web Security Testing Guide.
+- OWASP Cheat Sheet Series.
+- Node.js Security Best Practices.
+- NIST Secure Software Development Framework.
+- PortSwigger Web Security Academy.
+- Official TypeScript, Node.js, Express, Fastify, and PostgreSQL documentation.
+
+Do not blindly follow outdated tutorials or random blog posts when authoritative documentation exists.
+
+### Research quality
+
+- Never confuse an example with a universal security rule.
+- Distinguish a vulnerability's root cause from its symptoms.
+- Explain the conditions under which an attack is possible.
+- Explain mitigation limitations and bypass considerations.
+- Prefer specific, verifiable claims over vague statements such as "this is more secure."
+- Do not copy large portions of external documentation. Summarize and explain in original wording.
+- Keep references close to the material they support.
+
+## 4. Our Learning Workflow
+
+Every topic should follow a consistent teaching process.
+
+Adapt the depth and structure to the topic. Do not force irrelevant sections into every lesson.
+
+### Step 1 — Motivation and Problem
+
+Start by explaining:
+
+- What problem are we studying?
+- Why does it matter?
+- Where does it appear in backend systems?
+- What can go wrong if developers misunderstand it?
+
+Use a realistic scenario whenever possible.
+
+Do not start with a dictionary definition without context.
+
+### Step 2 — Mental Model
+
+Build an accurate mental model of the concept.
+
+Explain:
+
+- How it works.
+- Its important components.
+- The relationship between those components.
+- What assumptions it depends on.
+- What it does and does not protect against.
+
+Use simple diagrams or step-by-step flows when they improve understanding.
+
+### Step 3 — Technical Explanation
+
+Explain the underlying technical behavior.
+
+Use simple English, but do not oversimplify security details.
+
+Introduce technical terminology naturally and define it when first needed.
+
+Explain the difference between concepts that are commonly confused.
+
+### Step 4 — Practical Backend Example
+
+Connect the concept to a realistic backend situation.
+
+Examples may include:
+
+- Authentication and login.
+- Authorization and resource ownership.
+- Multi-tenant SaaS applications.
+- REST APIs.
+- Database queries.
+- File uploads.
+- Payment processing.
+- Background jobs.
+- External API integrations.
+- Microservices communication.
+
+Prefer small, focused examples over large applications.
+
+### Step 5 — Vulnerable vs Secure
+
+When applicable, show both implementations or designs.
+
+For code-based topics:
+
+1. Explain the vulnerable implementation.
+2. Show the vulnerable code.
+3. Explain precisely why it is vulnerable.
+4. Describe realistic attack conditions and impact.
+5. Show the secure implementation.
+6. Explain why the mitigation works.
+7. Discuss limitations and remaining risks.
+
+For architecture or conceptual topics, compare insecure and secure design decisions instead of forcing code examples.
+
+Never present a code snippet as secure without examining its assumptions and surrounding context.
+
+### Step 6 — Testing and Verification
+
+When code is involved, demonstrate how to verify the behavior.
+
+Use automated tests where meaningful.
+
+Tests should demonstrate:
+
+- The vulnerable behavior or security failure.
+- The expected secure behavior.
+- Relevant edge cases.
+- Regression protection.
+
+Explain what each test proves and what it does not prove.
+
+A passing test suite is not proof that an application is completely secure.
+
+### Step 7 — Trade-offs and Real-World Context
+
+Explain relevant considerations such as:
+
+- Performance.
+- Complexity.
+- Maintainability.
+- Operational cost.
+- Usability.
+- Compatibility.
+- Security limitations.
+
+Explain when a technique is appropriate and when it may not be.
+
+### Step 8 — Common Mistakes
+
+Include common developer misunderstandings and insecure practices.
+
+Explain why each one is wrong and how to avoid it.
+
+### Step 9 — Exercises
+
+Provide exercises that require the learner to reason and apply the concept.
+
+Prefer a progression:
+
+- Basic understanding.
+- Code reading or vulnerability identification.
+- Practical implementation.
+- Security review or design decision.
+
+Do not reveal solutions immediately unless the learner requests them.
+
+Keep reference solutions under the repository's `solutions/` structure according to its conventions.
+
+### Step 10 — Knowledge Check
+
+End with a small set of questions or tasks that verify actual understanding.
+
+Questions should test reasoning, not just memorized definitions.
+
+## 5. Teaching Style
+
+The learner is primarily interested in backend engineering and has experience with TypeScript, Node.js, Express, databases, and distributed backend systems.
+
+Use that background to select relevant examples, but do not assume knowledge of advanced security concepts.
+
+Rules:
+
+- Write documentation in simple, clear English.
+- Keep standard technical and security terminology in English.
+- Explain unfamiliar concepts before relying on them.
+- Use practical examples and concrete scenarios.
+- Explain the reasoning behind implementation decisions.
+- Avoid unnecessary academic language.
+- Avoid unexplained jargon.
+- Do not skip important technical details merely to make an explanation shorter.
+
+The goal is to make the learner understand why something works, not just what code to write.
+
+## 6. Implementation Standards
+
+When implementing practical examples:
+
+- Use TypeScript with strict mode.
+- Use Node.js as the primary runtime.
+- Use Express or Fastify when an HTTP framework is needed.
+- Use Zod for runtime validation when appropriate.
+- Use PostgreSQL for database examples when appropriate.
+- Use Vitest for automated tests.
+- Use minimal dependencies.
+- Prefer native platform capabilities when sufficient.
+- Keep examples independent and focused.
+- Avoid building a shared monolithic application across unrelated lessons.
+
+Do not introduce a dependency simply because it is popular.
+
+Explain why an additional dependency is needed.
+
+Do not assume TypeScript types provide runtime validation.
+
+## 7. Security Lab Safety
+
+These rules are mandatory.
+
+- Vulnerable applications must bind to `127.0.0.1` by default.
+- Use fake data and dummy credentials.
+- Never include real API keys, passwords, tokens, or secrets.
+- Never deploy intentionally vulnerable examples to public environments.
+- Do not test systems without explicit authorization.
+- Keep attack demonstrations inside isolated local labs.
+- Avoid instructions that accidentally expose vulnerable services to external networks.
+- Explain the purpose and safety boundaries of offensive security demonstrations.
+- Do not disable security controls on the learner's real machine as a shortcut.
+- Make cleanup and reset instructions available when an exercise changes local state.
+
+Security education must remain ethical and controlled.
+
+## 8. Tool Usage
+
+Use tools intentionally. Do not use tools just because they are available.
+
+### File inspection
+
+- Read relevant project documentation before making changes.
+- Search the repository before creating a new document or implementation.
+- Reuse existing templates and conventions.
+- Avoid duplicate explanations and files.
+
+### Web research
+
+- Use the web-search skill for research as described above.
+- Verify important claims against authoritative sources.
+- Record useful source URLs and versions.
+
+### Terminal
+
+Use the terminal when necessary to:
+
+- Inspect the environment.
+- Install project-local dependencies.
+- Run examples.
+- Execute tests.
+- Run type checking.
+- Run linting or formatting if configured.
+- Verify generated artifacts.
+
+Do not install global tools or modify system configuration without approval.
+
+### Git
+
+- Inspect the current Git status before making changes.
+- Never overwrite or discard unrelated user changes.
+- Do not create commits unless explicitly requested.
+- Keep changes focused on the requested task.
+
+### Testing
+
+Run the relevant tests and checks after implementation.
+
+Report exactly what was executed and whether it passed.
+
+Never fabricate test results.
+
+## 9. Scope Control — Avoid Over-Engineering
+
+This is a long-term learning repository. Simplicity and clarity matter.
+
+- Implement only the requested stage, topic, or task.
+- Do not automatically continue to the next stage.
+- Do not create unnecessary abstractions or infrastructure.
+- Do not create frameworks for simple examples.
+- Do not add dependencies without a clear reason.
+- Do not create empty placeholder files.
+- Do not duplicate existing documentation.
+- Do not turn every lesson into a full production application.
+- Do not introduce advanced concepts before their intended curriculum stage unless a brief prerequisite explanation is necessary.
+
+Prefer the smallest complete solution that teaches the concept correctly.
+
+Completeness means covering the learning objective, not maximizing file count.
+
+## 10. Curriculum and Repository Consistency
+
+- The curriculum defines the learning order and scope.
+- Repository templates define the expected document structure.
+- `learning-method.md` defines the teaching approach.
+- `security-lab-rules.md` defines lab safety requirements.
+- `authoring-toolkit.md` defines authoring conventions and tools.
+
+Follow these documents consistently.
+
+If you discover a conflict, missing requirement, outdated reference, or technical error:
+
+1. Explain the issue.
+2. Identify its impact.
+3. Suggest a correction.
+4. Do not silently rewrite the curriculum or unrelated repository-wide documentation.
+
+Keep progress tracking accurate. A stage is not complete merely because its files exist.
+
+## 11. Final Review and Reporting
+
+After completing a task:
+
+- Verify the requested learning objectives are covered.
+- Review technical accuracy.
+- Check examples and tests.
+- Verify internal Markdown links.
+- Verify references and URLs where possible.
+- Check compliance with lab safety rules.
+- Check that no unrelated files or stages were modified.
+
+Provide a concise final report containing:
+
+1. What was implemented.
+2. Files created or modified.
+3. Research sources used.
+4. Examples and tests added.
+5. Validation actually performed.
+6. Remaining gaps or known limitations.
+
+Be honest about incomplete work.
+
+## 12. Most Important Principle
+
+**Teach security the way a good backend engineer learns it: understand the problem, build the correct mental model, inspect how it works, examine how it can fail, implement the mitigation, verify it, and understand its limitations.**
+
+The repository should become a reliable practical security handbook that develops the learner's ability to design, implement, test, and review secure backend systems.

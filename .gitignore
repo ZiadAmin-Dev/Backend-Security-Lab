@@ -1,0 +1,45 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test and coverage output
+coverage/
+.vitest/
+*.lcov
+
+# Local environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Local databases and generated data
+*.sqlite
+*.sqlite-journal
+*.db
+data/local/
+tmp/
+temp/
+
+# Logs
+logs/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local lab artifacts
+*.pem
+*.key
+*.p12
+uploads/local/

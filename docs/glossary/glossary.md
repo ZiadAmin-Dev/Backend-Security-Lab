@@ -1,0 +1,123 @@
+# Glossary
+
+Plain-English definitions of standard security terms used in this repository. Standard terminology stays in English. For a broader source, see the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/).
+
+## A
+
+**Attack surface** — The set of places where an attacker can interact with a system: endpoints, inputs, files, dependencies, and configuration.
+
+**Attack vector** — The path an attacker uses to reach a weakness.
+
+**Authentication** — Establishing who a user or service is. It answers "who are you?" and is different from **authorization**, which is listed below.
+
+**Authorization** — Deciding whether an authenticated identity may perform an action or access a resource. It answers "what may you do?".
+
+**Availability** — The property that a system works when needed. Loss of availability is a denial of service.
+
+## B
+
+**BOLA (Broken Object Level Authorization)** — Accessing another user's object by changing an identifier, because the server does not check ownership.
+
+**BFLA (Broken Function Level Authorization)** — A user reaching a function or endpoint meant for a different role.
+
+**BOPLA (Broken Object Property Level Authorization)** — A user reading or changing fields of an object they should not access, often through mass assignment or excessive data exposure.
+
+## C
+
+**CIA triad** — Confidentiality, Integrity, and Availability: three core security properties.
+
+**CORS (Cross-Origin Resource Sharing)** — A browser-enforced, HTTP-header mechanism that decides whether page script code may read a response from another origin. It is not authentication or authorization.
+
+**Confidentiality** — Information is available only to those allowed to see it.
+
+**CSRF (Cross-Site Request Forgery)** — A browser sends a state-changing request to a site where the user is authenticated, without the user's intent. Relevant when credentials are attached automatically.
+
+## D
+
+**Defense in depth** — Using several independent controls so that failure of one does not expose the system.
+
+**Deny by default** — If access is not explicitly allowed, it is refused.
+
+## E
+
+**Exploit** — Code, input, or a technique that takes advantage of a vulnerability.
+
+## F
+
+**Fail securely** — When something goes wrong, the system ends in a safe state (often deny or stop) rather than an open or privileged one.
+
+## H
+
+**HTTP-only cookie** — A cookie flag that prevents JavaScript from reading the cookie. It reduces the impact of XSS but is not a fix for XSS.
+
+## I
+
+**Idempotency** — Repeating the same operation has the same effect as performing it once. Important for retries and webhooks.
+
+**Integrity** — Data is not changed by unauthorized parties, and changes are detectable.
+
+## L
+
+**Least privilege** — Give a user, process, or service only the permissions it needs, for no longer than needed.
+
+## M
+
+**MFA (Multi-Factor Authentication)** — Requiring more than one kind of evidence of identity, such as a password plus a one-time code.
+
+**Mass assignment** — Letting a client set server-side fields it should not control, such as a role or ownership field.
+
+## O
+
+**OAuth 2.0** — An authorization framework that lets an application obtain limited access to a resource. It is not an authentication protocol by itself.
+
+**OIDC (OpenID Connect)** — An identity layer on top of OAuth 2.0 that provides ID tokens for authentication.
+
+**Origin** — The scheme, hostname, and port that caused a request. The `Origin` header is supplied by the client and may be absent or `null`; it is not proof of identity.
+
+## P
+
+**Parameterized query** — Sending SQL text and values separately so input is treated as data, not SQL syntax.
+
+**Prototype pollution** — Writing attacker-controlled keys such as `__proto__` into an object so that ordinary objects inherit unexpected properties, often through an unsafe recursive merge.
+
+## R
+
+**ReBAC (Relationship-Based Access Control)** — Access decisions based on relationships between identities and resources.
+
+**ReDoS (Regular Expression Denial of Service)** — A regular expression that backtracks catastrophically on certain input and blocks the event loop or a worker.
+
+**Residual risk** — Risk that remains after mitigations are applied.
+
+**Risk** — The chance that a threat exploits a weakness and causes harm, usually considered with likelihood and impact.
+
+**RBAC (Role-Based Access Control)** — Permissions are attached to roles, and users are assigned roles.
+
+## S
+
+**Same-origin policy** — A browser rule that limits how a document from one origin can interact with resources from another origin.
+
+**Session fixation** — An attacker forces or reuses a session identifier before the victim logs in.
+
+**SSRF (Server-Side Request Forgery)** — A server is tricked into making an outbound request to a destination the attacker chooses, often an internal service.
+
+**STRIDE** — A threat-modeling mnemonic: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
+
+## T
+
+**Threat** — A possible cause of harm, such as an attacker, a bug, or an accident.
+
+**TOCTOU (Time-of-Check to Time-of-Use)** — A flaw where a condition is checked and then used later, after the state has changed.
+
+**Type assertion** — A TypeScript construct (`as T`) that tells the compiler what to assume. It performs no runtime check.
+
+## V
+
+**Vulnerability** — A weakness in code, design, or configuration that can be exploited to harm a security property.
+
+## X
+
+**XSS (Cross-Site Scripting)** — Untrusted data is rendered as executable script in a browser. Prevention depends on output context and safe rendering, not a generic input blacklist.
+
+## Z
+
+**Zod** — A TypeScript library used in this repository for validating runtime values at trust boundaries. Its schema can also produce a static TypeScript type.

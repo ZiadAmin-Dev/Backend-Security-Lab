@@ -1,0 +1,69 @@
+# Backend Security Lab — TypeScript Edition
+
+A structured, hands-on learning repository for backend developers who want to build, test, and review secure backend systems with TypeScript and Node.js.
+
+This repository is a **learning lab**, not a set of copy-paste tutorials and not a penetration-testing guide for real targets. Every practical topic aims to explain a security problem, show a deliberately vulnerable implementation, show a secure implementation, and prove the difference with tests.
+
+## Start here
+
+- [Curriculum (source of truth)](docs/roadmap/Backend-Security-Lab-Curriculum.md)
+- [Learning method](docs/overview/learning-method.md)
+- [Security lab rules](docs/overview/security-lab-rules.md)
+- [Authoring toolkit and references](docs/overview/authoring-toolkit.md)
+- [Learning path index](learning-path/README.md)
+- [Progress tracker](docs/progress/progress.md)
+
+## What this repository is
+
+- A guided curriculum of **21 stages** (Stage 00 through Stage 20).
+- Independent, small TypeScript examples with **vulnerable** and **secure** versions kept separate.
+- Security tests that verify observable behavior, not implementation details.
+- Case studies that combine concepts from several stages.
+- A reference library of short checklists and comparison tables.
+
+## What this repository is not
+
+- Not a TypeScript syntax course or a framework-only tutorial.
+- Not one large application that every lesson must fit into.
+- Not a collection of exploit payloads without explanation.
+- Not permission to test systems you do not own or have explicit authorization to assess.
+- Not a guarantee that any application is secure.
+
+See the [curriculum identity section](docs/roadmap/Backend-Security-Lab-Curriculum.md#1-project-identity) for the full description.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `docs/roadmap/` | The curriculum. This is the primary source of truth. |
+| `docs/overview/` | How to learn, lab safety, and authoring decisions. |
+| `docs/templates/` | Templates for lessons, exercises, case studies, and findings. |
+| `docs/progress/` | Completion tracking. Only completed and verified topics are checked. |
+| `docs/glossary/` | Plain-English definitions of standard security terms. |
+| `docs/design-decisions/` | Architecture Decision Records (ADRs) for repository-wide decisions. |
+| `learning-path/` | The 21 ordered stages and their lessons. |
+| `case-studies/` | Seven integrated systems that combine multiple stages. |
+| `reference/` | Short, reusable checklists and quick references. |
+| `solutions/` | Reference solutions for exercises and case studies. |
+
+## Current status
+
+The repository foundation is in place (structure, documentation, templates, and decision records), and **Stages 00–02 are implemented** with vulnerable/secure examples and Vitest tests. Stages 03–20 and the capstone are still planned.
+
+Installed dependencies are local per-stage and per-solution toolchains (TypeScript, Vitest, Node types, and Zod from Stage 02), used to run and type-check those tests. The [progress tracker](docs/progress/progress.md) records Stages 00–02 as published with tests verified, and all other stages as planned. Nothing is marked complete without implementation and verification.
+
+## Safety notice
+
+> **Warning: Intentionally Vulnerable Training Code**
+>
+> Future examples in this repository will contain deliberate security weaknesses. Run them only in an isolated local lab. Do not deploy them, expose them to a public network, use real credentials, or connect them to production systems. Vulnerable servers must bind to `127.0.0.1`.
+
+Read the full [security lab rules](docs/overview/security-lab-rules.md) before running any example.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [lesson template](docs/templates/lesson-template.md). AI agents and automated tools should read [AGENTS.md](AGENTS.md) first.
+
+## License
+
+See [LICENSE](LICENSE). The license choice is a recorded decision that should be confirmed by the repository owner.
