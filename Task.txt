@@ -1,414 +1,921 @@
-# Task: Design and Improve the Repository AGENTS.md
+# Backend Security Lab — Comprehensive Curriculum & Documentation Upgrade
 
-You are working inside the **Backend Security Lab — TypeScript Edition** repository.
+You are working inside the **Backend-Security-Lab** repository.
 
-Your task is to create or improve the root `AGENTS.md`.
+Your task is to review and upgrade the repository's curriculum and learning documentation so that it becomes a comprehensive, practical, well-structured backend security learning program.
 
-This file is the main operating guide for AI coding agents working on this repository. It must define how agents research, teach, explain, implement, test, review, and maintain the learning material.
+This is a documentation and curriculum task only.
 
-Do not implement any learning stage as part of this task.
+**Do not start implementing lessons, vulnerable applications, secure applications, exercises, tests, or dependencies in this task.** We are preparing the learning system before implementation begins.
 
-## 1. Understand the Repository First
+The repository already has an established structure, learning direction, curriculum, documentation conventions, and learning-path stages. Your job is to improve and complete them, not replace everything with a new design.
 
-Before editing anything, inspect and read:
+---
 
-- The existing root `AGENTS.md`, if present.
-- `README.md`.
-- The complete curriculum under `docs/roadmap/`.
-- `docs/overview/learning-method.md`.
-- `docs/overview/security-lab-rules.md`.
-- `docs/overview/authoring-toolkit.md`.
-- Relevant templates under `docs/templates/`.
-- The existing directory structure.
+# 1. Understand the Existing Repository First
 
-Understand the repository's purpose, curriculum, conventions, and learning approach.
+Before making any changes, inspect the repository carefully.
 
-Do not replace existing useful rules with generic AI-agent instructions.
+Read at least:
 
-The curriculum is the source of truth for learning scope and topic ordering.
+- `README.md`
+- `AGENTS.md`
+- `CONTRIBUTING.md`
+- `docs/roadmap/Backend-Security-Lab-Curriculum.md`
+- All relevant files under `docs/overview/`
+- All existing documentation under `docs/design-decisions/`
+- All existing documentation under `docs/templates/`
+- `docs/progress/progress.md`
+- All `learning-path/` stage README files
+- Any existing reference documentation relevant to the curriculum
 
-## 2. Agent Responsibilities
+Also inspect the existing case-study and reference directory structures.
 
-Define the agent's responsibilities clearly:
+Do not assume that the directory structure tells you everything about the intended content. Read the actual documentation.
 
-- Act as a security instructor, backend engineer, researcher, and code reviewer.
-- Teach concepts accurately rather than simply generating code.
-- Prefer understanding and reasoning over memorization.
-- Connect security concepts to real backend engineering scenarios.
-- Distinguish established security principles from implementation-specific recommendations.
-- Explain trade-offs instead of presenting every security decision as universally applicable.
-- Never invent security claims, vulnerabilities, tool behavior, or references.
-- Admit uncertainty and investigate it when necessary.
+Important context:
 
-The agent should help build a reliable long-term learning resource, not just complete coding tasks.
+- The repository currently has a 21-stage learning path, from Stage 00 through Stage 20.
+- Only the initial stages have received early documentation work.
+- The actual lesson implementation has not started.
+- We want to improve the curriculum and documentation now, before building the practical learning material.
+- The existing architecture and learning direction are intentional.
 
-## 3. Research Workflow — Web Search
+Do not discard existing work simply because you prefer a different structure.
 
-Research is an important part of this repository.
+---
 
-The agent must use the available **web-search skill** when researching security topics, vulnerabilities, mitigations, security standards, tools, and best practices.
+# 2. Main Objective
 
-### Skill usage
+Build a curriculum that prepares a backend engineer to understand, identify, prevent, test, and reason about security vulnerabilities in real backend systems.
 
-- First, discover whether the `web-search` skill is installed and available.
-- Read its instructions before using it.
-- Follow the skill's actual usage instructions.
-- Do not assume tool names, commands, or capabilities without checking.
-- If the skill is unavailable, use the available web search capability if possible.
-- Never claim to have searched or verified something when no search was performed.
-- Do not install additional skills or tools without approval.
+The learning path should cover:
 
-### Research process
+1. Security fundamentals.
+2. Web, HTTP, and network security.
+3. TypeScript and Node.js security.
+4. Security architecture and threat modeling.
+5. Authentication and identity.
+6. Sessions, cookies, JWT, OAuth, and token security.
+7. Authorization and access control.
+8. Input validation and injection vulnerabilities.
+9. Browser and cross-origin security.
+10. REST API security.
+11. Database and data security.
+12. File upload and file-processing security.
+13. SSRF and server-side integrations.
+14. Business logic and abuse prevention.
+15. Reliability and availability security.
+16. Configuration and infrastructure security.
+17. Logging, monitoring, and incident response.
+18. Software supply chain security.
+19. Security testing and vulnerability assessment.
+20. Advanced backend and distributed systems security.
+21. Realistic case studies and a final capstone.
 
-For every topic that requires research:
+These are the current curriculum areas, not a restriction against discovering missing topics.
 
-1. Understand the exact concept and the questions that need answering.
-2. Search official and authoritative sources first.
-3. Read the original documentation, not just search result snippets.
-4. Cross-check important security claims using more than one reliable source when appropriate.
-5. Identify the relevant standard, specification, or security guidance.
-6. Check publication dates, versions, and whether the guidance is current.
-7. Record useful references with direct URLs.
-8. Explain disagreements or differences between sources when relevant.
+Review whether all important backend security domains are covered adequately.
 
-### Source priority
+If an important topic is missing, add it to the most appropriate existing stage.
 
-Prefer sources in this order:
+If a topic is too large or has distinct learning objectives that do not fit naturally into an existing stage, consider adding a new stage.
 
-1. Official security standards and specifications.
-2. OWASP documentation and Cheat Sheet Series.
-3. NIST publications and official security guidance.
-4. Official language, runtime, framework, and database documentation.
-5. Recognized security research and reputable technical publications.
-6. Trusted educational resources, security labs, and well-established community material.
+Do not add stages simply to make the curriculum look bigger.
 
-Important sources include:
+**The goal is comprehensive coverage with a coherent learning progression, not the maximum number of stages or topics.**
 
-- OWASP ASVS.
-- OWASP Top 10.
-- OWASP API Security Top 10.
-- OWASP Web Security Testing Guide.
-- OWASP Cheat Sheet Series.
-- Node.js Security Best Practices.
-- NIST Secure Software Development Framework.
-- PortSwigger Web Security Academy.
-- Official TypeScript, Node.js, Express, Fastify, and PostgreSQL documentation.
+---
 
-Do not blindly follow outdated tutorials or random blog posts when authoritative documentation exists.
+# 3. Perform a Serious Security Coverage Review
 
-### Research quality
+Do not rely only on your existing knowledge.
 
-- Never confuse an example with a universal security rule.
-- Distinguish a vulnerability's root cause from its symptoms.
-- Explain the conditions under which an attack is possible.
-- Explain mitigation limitations and bypass considerations.
-- Prefer specific, verifiable claims over vague statements such as "this is more secure."
-- Do not copy large portions of external documentation. Summarize and explain in original wording.
-- Keep references close to the material they support.
+Research recognized security standards, authoritative documentation, and practical security references.
 
-## 4. Our Learning Workflow
+Use the available web research/search skill if one exists in the environment. First discover and read its instructions.
 
-Every topic should follow a consistent teaching process.
+Prioritize these sources:
 
-Adapt the depth and structure to the topic. Do not force irrelevant sections into every lesson.
+## Security standards and guidance
 
-### Step 1 — Motivation and Problem
+- OWASP Application Security Verification Standard (ASVS)
+- OWASP Top 10
+- OWASP API Security Top 10
+- OWASP Cheat Sheet Series
+- OWASP Web Security Testing Guide
+- OWASP Software Assurance Maturity Model (SAMM), when relevant
+- CWE and CVE references when useful for understanding vulnerability classes
+- NIST security guidance when relevant
 
-Start by explaining:
+## Official technical documentation
 
-- What problem are we studying?
-- Why does it matter?
-- Where does it appear in backend systems?
-- What can go wrong if developers misunderstand it?
+- PostgreSQL official documentation
+- Redis official documentation
+- Node.js official security documentation
+- TypeScript documentation when relevant
+- Express or Fastify documentation
+- OAuth 2.0 and OpenID Connect specifications
+- IETF RFCs for HTTP, cookies, TLS, OAuth, JWT, and related protocols
+- Docker and Kubernetes security documentation when relevant
+- GitHub Actions and software supply chain security documentation
 
-Use a realistic scenario whenever possible.
+## Research requirements
 
-Do not start with a dictionary definition without context.
+- Prefer official and primary sources.
+- Use reputable security research when official documentation does not adequately explain an attack.
+- Verify that the source actually supports the topic being added.
+- Check whether recommendations are version-dependent.
+- Do not blindly copy entire security checklists into the curriculum.
+- Do not treat OWASP Top 10 as a complete backend security curriculum.
+- Avoid adding outdated practices as current recommendations.
+- Record useful source URLs in the appropriate documentation.
+- Do not claim that a source was reviewed if you did not actually access it.
 
-### Step 2 — Mental Model
+The objective is to discover meaningful curriculum gaps, not to collect a large bibliography.
 
-Build an accurate mental model of the concept.
+---
+
+# 4. Review Every Existing Stage
+
+Review all stages from Stage 00 to Stage 20.
+
+For each stage, determine:
+
+1. What security domain does this stage teach?
+2. What should the learner understand after completing it?
+3. Are the major vulnerability classes covered?
+4. Are the underlying technical mechanisms explained?
+5. Are realistic backend scenarios included?
+6. Are prevention and mitigation techniques covered?
+7. Are practical testing and verification activities defined?
+8. Are important relationships with other stages explained?
+9. Are there duplicated topics that should be consolidated?
+10. Are there important missing topics?
+
+Do not assume that mentioning a topic in one sentence means the topic is adequately covered.
+
+For example:
+
+- Mentioning cache poisoning does not mean Redis security and cache isolation are adequately covered.
+- Mentioning Row-Level Security does not mean PostgreSQL tenant isolation is fully covered.
+- Mentioning JWT does not mean the learner understands token lifecycle, key management, and distributed token validation.
+- Mentioning RBAC does not mean the learner understands authorization in complex multi-tenant systems.
+- Mentioning microservices does not mean service identity, internal authorization, and event security are covered.
+
+Evaluate both breadth and depth.
+
+---
+
+# 5. Pay Special Attention to These Areas
+
+These areas are particularly important and require a deeper review.
+
+## A. Database Security — Stage 10
+
+The database stage must be sufficiently comprehensive for a backend engineer working with PostgreSQL and large backend systems.
+
+Review and include relevant topics from the following areas.
+
+### Database access and privileges
+
+- Database users, roles, and privilege boundaries.
+- Least privilege for application accounts.
+- Separation between application, migration, administrative, and reporting accounts.
+- Excessive database privileges.
+- Shared database credentials across services.
+- Database privilege escalation.
+- Unsafe functions and stored procedures.
+- PostgreSQL `SECURITY DEFINER` risks.
+- Unsafe `search_path` configurations.
+- Dangerous extensions and privileged operations.
+- Connection string and credential exposure.
+- Database network access and connection security.
+
+### PostgreSQL security mechanisms
+
+- Role inheritance and role membership.
+- Schema, table, sequence, function, and column privileges.
+- Grants and revocation.
+- Default privileges.
+- Row-Level Security (RLS).
+- RLS policy design and evaluation.
+- RLS bypass conditions.
+- Table owners, superusers, and `BYPASSRLS`.
+- `FORCE ROW LEVEL SECURITY`.
+- Views and functions interacting with RLS.
+- Tenant context propagation.
+- Session variables and transaction-scoped context.
+- Connection pooling and tenant context isolation.
+- Context leakage between reused database connections.
+- Cross-tenant data exposure.
+
+### Query and database abuse
+
+- SQL injection and unsafe dynamic SQL.
+- Unsafe filtering, sorting, and identifier construction.
+- Expensive queries and resource exhaustion.
+- Unbounded queries and missing limits.
+- Connection pool exhaustion.
+- Lock contention and lock-based denial of service.
+- Deadlocks and transaction misuse.
+- Unsafe transaction boundaries.
+- Race conditions and integrity violations.
+- Unsafe migrations and schema changes.
+
+### Data protection and confidentiality
+
+- Data classification and minimization.
+- Sensitive data storage.
+- Encryption at rest and in transit.
+- Hashing versus encryption.
+- Password and credential storage.
+- Encryption key management and rotation.
+- Database backups and snapshots.
+- Replicas and read-only database access.
+- Exports and reporting systems.
+- Sensitive data in query logs.
+- Development and test database exposure.
+- Data masking and anonymization.
+- Retention and deletion.
+- Audit logging.
+- Backup and restore security.
+
+### Database security in distributed systems
+
+- Database-per-service boundaries.
+- Shared database risks.
+- Regional database isolation.
+- Read replica security.
+- Cross-service database access.
+- Outbox and inbox data security.
+- Database credentials and secret rotation.
+- Database access from background workers.
+
+These are candidate areas to evaluate, not a requirement to create a separate lesson for every bullet.
+
+Organize them into logical groups with clear learning objectives.
+
+## B. Cache and Redis Security — Primarily Stage 19, with relevant links to other stages
+
+Cache security must receive proper attention.
+
+Review:
+
+### Cache isolation
+
+- Cross-user cache leakage.
+- Cross-tenant cache leakage.
+- Missing tenant or user context in cache keys.
+- Cache key collisions.
+- Shared caches across different authorization contexts.
+- Sensitive data in cached responses.
+- Incorrect HTTP caching behavior.
+- Private versus shared caches.
+- Cache-Control and Vary behavior.
+
+### Cache poisoning and manipulation
+
+- Web cache poisoning.
+- Cache key confusion.
+- Unkeyed input.
+- Cache deception.
+- Host and header-based poisoning.
+- Unsafe cache invalidation.
+- Cache update races.
+- Cache consistency problems.
+
+### Redis security
+
+- Redis network exposure.
+- Authentication and ACL configuration.
+- Least-privilege Redis users.
+- Dangerous commands and permissions.
+- TLS and network isolation.
+- Redis persistence and backup security.
+- Replication and cluster security.
+- Pub/Sub access control.
+- Lua script security considerations.
+- Sensitive data stored in Redis.
+- Redis used for sessions, tokens, and authorization data.
+
+### Cache and authentication/authorization
+
+- Session storage in Redis.
+- Token revocation and invalidation.
+- Stale authorization decisions.
+- Permission changes and cache invalidation.
+- Revoked users retaining access through stale cache entries.
+- Distributed rate limiting.
+- Rate limit bypass through incorrect cache keys.
+- Cache stampedes and resource exhaustion.
+- Cache consistency across multiple application instances.
+
+Clearly distinguish vulnerabilities from general reliability and performance concerns. Include a reliability topic only when it has a meaningful security impact or is needed to understand a security boundary.
+
+## C. Authentication and Session Security — Stages 04 and 05
+
+Review the complete lifecycle of authentication credentials and sessions.
+
+Consider:
+
+- Password storage and verification.
+- Password reset and recovery abuse.
+- MFA enrollment, recovery, bypass, and fatigue.
+- Account takeover.
+- Credential stuffing and password spraying.
+- Session fixation and hijacking.
+- Session rotation and revocation.
+- Idle and absolute expiration.
+- Concurrent sessions and device management.
+- Session invalidation after password or privilege changes.
+- Cookie security attributes.
+- JWT algorithm and key-selection risks.
+- JWT key rotation and JWKS trust.
+- `kid` validation.
+- Issuer, audience, expiration, and token-type validation.
+- Token substitution and cross-JWT confusion.
+- Access and refresh token lifecycle.
+- Refresh token rotation and reuse detection.
+- Refresh token family revocation.
+- Token theft, leakage, and replay.
+- OAuth authorization code flow and PKCE.
+- OAuth redirect URI validation.
+- `state` and `nonce`.
+- OAuth mix-up attacks.
+- Open redirects in authentication flows.
+- OIDC and ID token validation.
+- API keys and service credentials.
+- Distributed session and token invalidation.
+
+Ensure that authentication and authorization are not confused.
+
+## D. Authorization and Access Control — Stage 06
+
+The authorization stage must cover both simple APIs and complex systems.
+
+Review:
+
+- RBAC, ABAC, ReBAC, ACL, and policy-based authorization.
+- BOLA/IDOR.
+- BFLA.
+- BOPLA.
+- Horizontal and vertical privilege escalation.
+- Missing ownership checks.
+- Mass assignment.
+- Excessive data exposure.
+- Tenant isolation.
+- Resource-level and field-level authorization.
+- Function-level authorization.
+- Permission inheritance.
+- Resource hierarchies.
+- Delegated access and impersonation.
+- Service-to-service authorization.
+- Background jobs and user context.
+- Authorization context propagation.
+- Centralized versus decentralized authorization.
+- Policy Enforcement Points (PEP) and Policy Decision Points (PDP), where appropriate.
+- Authorization caching.
+- Stale permissions and revocation propagation.
+- Time-of-check to time-of-use (TOCTOU) authorization problems.
+- Confused deputy problems.
+
+Make it clear that authorization checks must be enforced at the correct security boundary, not only in HTTP middleware.
+
+## E. Distributed Systems Security — Stage 19
+
+The advanced stage must prepare the learner to reason about security across multiple services, databases, caches, workers, and message brokers.
+
+Review:
+
+- Service identity.
+- Service-to-service authentication.
+- Internal API authorization.
+- Mutual TLS (mTLS).
+- Certificate validation and rotation.
+- Service credential management.
+- Zero Trust principles.
+- Internal network trust assumptions.
+- API gateway versus service-level security.
+- User identity propagation.
+- Tenant context propagation.
+- Cross-service authorization consistency.
+- Regional isolation.
+- Event and message broker security.
+- Unauthorized producers and consumers.
+- Event forgery and replay.
+- Duplicate and malicious messages.
+- Message schema validation.
+- Poison messages and dead-letter queues.
+- Sensitive data in events.
+- Topic and queue permissions.
+- Outbox/inbox security.
+- Distributed token and session revocation.
+- Distributed rate limiting.
+- Cache and database boundary mismatches.
+- Eventual consistency and stale permissions.
+- Secret rotation across services.
+- Background worker identity and permissions.
+
+Do not turn this stage into a general distributed systems course. Keep the focus on security boundaries, attacks, and mitigations.
+
+## F. Other Areas That Need Explicit Verification
+
+Do not overlook these topics:
+
+- HTTP request smuggling and HTTP desynchronization.
+- Request parsing and proxy/backend disagreement.
+- API schema abuse and unexpected fields.
+- Rate limiting and resource consumption.
+- File upload validation and parser vulnerabilities.
+- Path traversal and archive traversal.
+- Decompression bombs.
+- SSRF, DNS rebinding, redirects, and cloud metadata endpoints.
+- Command injection and unsafe process execution.
+- XML External Entity (XXE).
+- Server-Side Template Injection (SSTI).
+- Business logic abuse.
+- Replay attacks and idempotency failures.
+- TOCTOU and race conditions.
+- Double spending and payment/order integrity.
+- Cloud IAM misconfiguration.
+- Network egress restrictions.
+- Secrets exposure in logs, traces, metrics, and CI/CD.
+- Dependency confusion and malicious packages.
+- Build integrity and artifact provenance.
+- Container and runtime security.
+- Security testing and vulnerability verification.
+
+Place each topic in the stage where it naturally belongs. Avoid duplication unless a topic needs to be revisited from a different perspective.
+
+---
+
+# 6. Improve the Learning Documentation for Every Stage
+
+This is one of the most important requirements.
+
+Every stage must have documentation that tells a future AI agent exactly what to teach, what to build, and how to approach the stage.
+
+The stage README must not be just a list of topic names.
+
+Each stage should have a clear learning specification.
+
+Use the existing documentation conventions and templates wherever possible.
+
+For each stage, document the following sections.
+
+## 6.1 Stage Overview
 
 Explain:
 
-- How it works.
-- Its important components.
-- The relationship between those components.
-- What assumptions it depends on.
-- What it does and does not protect against.
+- What this stage is about.
+- Why backend engineers need it.
+- Which real-world systems and security boundaries it relates to.
+- What the learner should be able to do after completing it.
 
-Use simple diagrams or step-by-step flows when they improve understanding.
+## 6.2 Prerequisites
 
-### Step 3 — Technical Explanation
+Specify:
 
-Explain the underlying technical behavior.
+- Knowledge required before starting.
+- Previous stages that should be completed.
+- Any external technical concepts that need a short introduction.
 
-Use simple English, but do not oversimplify security details.
+Do not create artificial dependencies between stages.
 
-Introduce technical terminology naturally and define it when first needed.
+## 6.3 Learning Objectives
 
-Explain the difference between concepts that are commonly confused.
+Write concrete and verifiable learning objectives.
 
-### Step 4 — Practical Backend Example
+Avoid vague objectives such as:
 
-Connect the concept to a realistic backend situation.
+"Understand database security."
 
-Examples may include:
+Prefer objectives such as:
 
-- Authentication and login.
-- Authorization and resource ownership.
-- Multi-tenant SaaS applications.
-- REST APIs.
-- Database queries.
-- File uploads.
-- Payment processing.
-- Background jobs.
-- External API integrations.
-- Microservices communication.
+- Explain how PostgreSQL roles and privileges affect application security.
+- Identify conditions that can cause RLS policies to be bypassed.
+- Demonstrate how connection pooling can cause tenant context leakage.
+- Design a least-privilege database access model.
+- Verify that unauthorized database operations are rejected.
 
-Prefer small, focused examples over large applications.
+Learning objectives must describe capabilities the learner can demonstrate.
 
-### Step 5 — Vulnerable vs Secure
+## 6.4 Topics and Subtopics
 
-When applicable, show both implementations or designs.
+Organize the stage into logical learning modules.
 
-For code-based topics:
+For each important topic, explain:
 
-1. Explain the vulnerable implementation.
-2. Show the vulnerable code.
-3. Explain precisely why it is vulnerable.
-4. Describe realistic attack conditions and impact.
-5. Show the secure implementation.
-6. Explain why the mitigation works.
-7. Discuss limitations and remaining risks.
+- What the concept means.
+- Why it matters.
+- What vulnerability or security failure it relates to.
+- Which technical mechanisms are involved.
+- What an attacker may be able to achieve.
+- How to prevent or mitigate the issue.
+- What trade-offs or limitations exist.
 
-For architecture or conceptual topics, compare insecure and secure design decisions instead of forcing code examples.
+Do not write the full lessons now. Define the required content and expected depth.
 
-Never present a code snippet as secure without examining its assumptions and surrounding context.
+## 6.5 Practical Backend Context
 
-### Step 6 — Testing and Verification
+Identify realistic examples relevant to backend engineering.
 
-When code is involved, demonstrate how to verify the behavior.
+Prefer examples involving:
 
-Use automated tests where meaningful.
+- Node.js and TypeScript.
+- Express or Fastify.
+- PostgreSQL.
+- Redis.
+- RabbitMQ or other message brokers when relevant.
+- Multi-tenant SaaS systems.
+- Authentication and authorization services.
+- Background workers.
+- Modular monoliths.
+- Microservices.
+- Distributed backend systems.
 
-Tests should demonstrate:
+The examples should teach transferable concepts, not make the learner dependent on one framework.
 
-- The vulnerable behavior or security failure.
-- The expected secure behavior.
-- Relevant edge cases.
-- Regression protection.
+## 6.6 Practical Labs and Implementation Plan
 
-Explain what each test proves and what it does not prove.
+For each stage, define the practical work that should eventually be implemented.
 
-A passing test suite is not proof that an application is completely secure.
+Specify where relevant:
 
-### Step 7 — Trade-offs and Real-World Context
+- Vulnerable example.
+- Attack or exploitation exercise.
+- Secure implementation.
+- Tests that demonstrate the vulnerability and verify the fix.
+- Security configuration.
+- Architecture or design exercise.
+- Verification commands or tools.
 
-Explain relevant considerations such as:
+Not every topic needs a separate application.
 
-- Performance.
-- Complexity.
-- Maintainability.
-- Operational cost.
-- Usability.
-- Compatibility.
-- Security limitations.
+Group related exercises into meaningful labs.
 
-Explain when a technique is appropriate and when it may not be.
+For example, the database stage may have a PostgreSQL security lab that covers roles, privileges, RLS, tenant isolation, and connection-pooling behavior.
 
-### Step 8 — Common Mistakes
+Do not implement these labs now. Only define their intended scope and expected outcomes.
 
-Include common developer misunderstandings and insecure practices.
+## 6.7 Testing and Verification
 
-Explain why each one is wrong and how to avoid it.
+Specify how the learner should verify that a vulnerability exists and that its mitigation works.
 
-### Step 9 — Exercises
+Include relevant approaches such as:
 
-Provide exercises that require the learner to reason and apply the concept.
+- Unit tests.
+- Integration tests.
+- Authorization tests.
+- Negative security tests.
+- Database-level tests.
+- Configuration verification.
+- Manual testing.
+- Security testing tools.
 
-Prefer a progression:
+Avoid defining tests that do not prove a meaningful security property.
 
-- Basic understanding.
-- Code reading or vulnerability identification.
-- Practical implementation.
-- Security review or design decision.
+## 6.8 Common Mistakes and Misconceptions
 
-Do not reveal solutions immediately unless the learner requests them.
+Identify mistakes backend developers commonly make in this area.
 
-Keep reference solutions under the repository's `solutions/` structure according to its conventions.
+Examples:
 
-### Step 10 — Knowledge Check
+- Assuming that authentication automatically provides authorization.
+- Assuming that a UUID makes an object inaccessible to unauthorized users.
+- Assuming that an ORM completely prevents SQL injection.
+- Assuming that a private network makes internal services trustworthy.
+- Assuming that a cache key is safe without considering tenant context.
 
-End with a small set of questions or tasks that verify actual understanding.
+Use examples appropriate to each stage.
 
-Questions should test reasoning, not just memorized definitions.
+## 6.9 References
 
-## 5. Teaching Style
+List the most useful official documentation, standards, specifications, and security references for the stage.
 
-The learner is primarily interested in backend engineering and has experience with TypeScript, Node.js, Express, databases, and distributed backend systems.
+Prefer a small number of high-value references over an enormous unorganized list.
 
-Use that background to select relevant examples, but do not assume knowledge of advanced security concepts.
+Include direct URLs and explain briefly what each reference is useful for.
 
-Rules:
+---
 
-- Write documentation in simple, clear English.
-- Keep standard technical and security terminology in English.
-- Explain unfamiliar concepts before relying on them.
-- Use practical examples and concrete scenarios.
-- Explain the reasoning behind implementation decisions.
-- Avoid unnecessary academic language.
-- Avoid unexplained jargon.
-- Do not skip important technical details merely to make an explanation shorter.
+# 7. Establish a Consistent Learning Workflow
 
-The goal is to make the learner understand why something works, not just what code to write.
+The documentation must define a consistent workflow that an AI agent follows whenever a new stage begins.
 
-## 6. Implementation Standards
+The workflow should be documented in the appropriate overview documentation and enforced through `AGENTS.md`.
 
-When implementing practical examples:
+For every new stage, the agent must follow this process.
 
-- Use TypeScript with strict mode.
-- Use Node.js as the primary runtime.
-- Use Express or Fastify when an HTTP framework is needed.
-- Use Zod for runtime validation when appropriate.
-- Use PostgreSQL for database examples when appropriate.
-- Use Vitest for automated tests.
-- Use minimal dependencies.
-- Prefer native platform capabilities when sufficient.
-- Keep examples independent and focused.
-- Avoid building a shared monolithic application across unrelated lessons.
+### Step 1 — Read Before Teaching
 
-Do not introduce a dependency simply because it is popular.
+Before explaining or implementing anything:
 
-Explain why an additional dependency is needed.
+1. Read the stage README.
+2. Read the relevant curriculum section.
+3. Read the learning objectives.
+4. Read the stage prerequisites.
+5. Read relevant design decisions and glossary entries.
+6. Read the required references.
+7. Inspect existing lessons, labs, examples, and tests from that stage if they already exist.
 
-Do not assume TypeScript types provide runtime validation.
+Never begin a stage based only on its directory name or a short topic list.
 
-## 7. Security Lab Safety
+### Step 2 — Analyze the Stage
 
-These rules are mandatory.
+Create an internal understanding of:
 
-- Vulnerable applications must bind to `127.0.0.1` by default.
-- Use fake data and dummy credentials.
-- Never include real API keys, passwords, tokens, or secrets.
-- Never deploy intentionally vulnerable examples to public environments.
-- Do not test systems without explicit authorization.
-- Keep attack demonstrations inside isolated local labs.
-- Avoid instructions that accidentally expose vulnerable services to external networks.
-- Explain the purpose and safety boundaries of offensive security demonstrations.
-- Do not disable security controls on the learner's real machine as a shortcut.
-- Make cleanup and reset instructions available when an exercise changes local state.
+- The stage's scope.
+- Required topics and subtopics.
+- Dependencies.
+- Expected depth.
+- Practical deliverables.
+- Security properties that must be demonstrated.
+- Relevant previous knowledge.
 
-Security education must remain ethical and controlled.
+If the stage documentation is incomplete or contradictory, identify the problem before proceeding.
 
-## 8. Tool Usage
+Do not silently invent missing requirements.
 
-Use tools intentionally. Do not use tools just because they are available.
+### Step 3 — Research
 
-### File inspection
+Research important technical details using authoritative sources.
 
-- Read relevant project documentation before making changes.
-- Search the repository before creating a new document or implementation.
-- Reuse existing templates and conventions.
-- Avoid duplicate explanations and files.
+Use official documentation and specifications as the primary references.
 
-### Web research
+For vulnerability explanations, distinguish:
 
-- Use the web-search skill for research as described above.
-- Verify important claims against authoritative sources.
-- Record useful source URLs and versions.
+- The root cause.
+- The vulnerable condition.
+- The exploitation scenario.
+- The security impact.
+- The mitigation.
+- The limitations of that mitigation.
 
-### Terminal
+Do not confuse a symptom with the underlying vulnerability.
 
-Use the terminal when necessary to:
+### Step 4 — Plan the Stage
 
-- Inspect the environment.
-- Install project-local dependencies.
-- Run examples.
-- Execute tests.
-- Run type checking.
-- Run linting or formatting if configured.
-- Verify generated artifacts.
+Before implementation, produce a concise plan.
 
-Do not install global tools or modify system configuration without approval.
+The plan should include:
 
-### Git
+- Lessons to create.
+- Practical labs to implement.
+- Vulnerable examples.
+- Secure examples.
+- Tests and verification.
+- Documentation updates.
+- Expected completion criteria.
 
-- Inspect the current Git status before making changes.
-- Never overwrite or discard unrelated user changes.
-- Do not create commits unless explicitly requested.
-- Keep changes focused on the requested task.
+Keep the plan aligned with the stage README.
 
-### Testing
+Do not expand the scope without a clear reason.
 
-Run the relevant tests and checks after implementation.
+### Step 5 — Teach and Implement
 
-Report exactly what was executed and whether it passed.
+Follow the established learning method.
 
-Never fabricate test results.
+Use this teaching structure:
 
-## 9. Scope Control — Avoid Over-Engineering
+1. Motivation and real-world problem.
+2. Mental model.
+3. Technical explanation.
+4. Backend example.
+5. Vulnerable versus secure implementation, where appropriate.
+6. Attack scenario and security impact.
+7. Testing and verification.
+8. Trade-offs and limitations.
+9. Common mistakes.
+10. Exercises.
+11. Knowledge check.
 
-This is a long-term learning repository. Simplicity and clarity matter.
+Use simple, clear English.
 
-- Implement only the requested stage, topic, or task.
-- Do not automatically continue to the next stage.
-- Do not create unnecessary abstractions or infrastructure.
-- Do not create frameworks for simple examples.
-- Do not add dependencies without a clear reason.
-- Do not create empty placeholder files.
-- Do not duplicate existing documentation.
-- Do not turn every lesson into a full production application.
-- Do not introduce advanced concepts before their intended curriculum stage unless a brief prerequisite explanation is necessary.
+Keep standard security and technical terminology in English.
 
-Prefer the smallest complete solution that teaches the concept correctly.
+Explain the concept before introducing complex implementation details.
 
-Completeness means covering the learning objective, not maximizing file count.
+### Step 6 — Review and Verify
 
-## 10. Curriculum and Repository Consistency
+Before considering a stage complete:
 
-- The curriculum defines the learning order and scope.
-- Repository templates define the expected document structure.
-- `learning-method.md` defines the teaching approach.
-- `security-lab-rules.md` defines lab safety requirements.
-- `authoring-toolkit.md` defines authoring conventions and tools.
+- Verify that all learning objectives are addressed.
+- Verify that all required topics are covered.
+- Run relevant tests.
+- Check examples and documentation.
+- Confirm that vulnerable applications are safe and isolated.
+- Confirm that secure examples actually demonstrate the intended mitigation.
+- Identify any remaining gaps.
+- Update progress documentation honestly.
 
-Follow these documents consistently.
+Do not mark a stage complete just because its files were created.
 
-If you discover a conflict, missing requirement, outdated reference, or technical error:
+---
 
-1. Explain the issue.
-2. Identify its impact.
-3. Suggest a correction.
-4. Do not silently rewrite the curriculum or unrelated repository-wide documentation.
+# 8. Update AGENTS.md
 
-Keep progress tracking accurate. A stage is not complete merely because its files exist.
+Review the existing `AGENTS.md` and improve it so that it acts as the central operating guide for future AI agents working in this repository.
 
-## 11. Final Review and Reporting
+The agent must understand that:
 
-After completing a task:
+1. The curriculum is the source of truth for the overall learning journey.
+2. Each stage README is the source of truth for that stage's detailed learning scope.
+3. The learning method documentation defines how lessons should be taught.
+4. Templates define the expected structure of learning materials.
+5. References and official sources must be consulted when required.
+6. Existing lessons and examples must be inspected before creating duplicates.
+7. Stage implementation must follow the documented stage plan.
+8. Tests and verification are required for practical security work.
+9. Progress must reflect actual completed work.
+10. The agent must not silently change the curriculum or expand scope.
 
-- Verify the requested learning objectives are covered.
-- Review technical accuracy.
-- Check examples and tests.
-- Verify internal Markdown links.
-- Verify references and URLs where possible.
-- Check compliance with lab safety rules.
-- Check that no unrelated files or stages were modified.
+Add an explicit **Stage Initialization Workflow** to AGENTS.md.
 
-Provide a concise final report containing:
+It must instruct the agent to read the relevant stage documentation before starting any new stage.
 
-1. What was implemented.
-2. Files created or modified.
-3. Research sources used.
-4. Examples and tests added.
-5. Validation actually performed.
-6. Remaining gaps or known limitations.
+Add an explicit **Documentation-First Rule**:
 
-Be honest about incomplete work.
+No stage implementation should begin until the agent has inspected the stage README, learning objectives, scope, references, and practical implementation requirements.
 
-## 12. Most Important Principle
+If documentation is missing or insufficient, the agent must first identify the gap and propose or make the necessary documentation improvement before implementation.
 
-**Teach security the way a good backend engineer learns it: understand the problem, build the correct mental model, inspect how it works, examine how it can fail, implement the mitigation, verify it, and understand its limitations.**
+Also include rules for:
 
-The repository should become a reliable practical security handbook that develops the learner's ability to design, implement, test, and review secure backend systems.
+- Research and source quality.
+- Simple English explanations.
+- Practical backend examples.
+- Secure coding practices.
+- Vulnerable lab isolation.
+- Test execution and verification.
+- Scope control.
+- Avoiding unnecessary abstractions and dependencies.
+- Avoiding duplicated lessons.
+- Honest progress reporting.
+
+Preserve useful existing instructions. Do not rewrite AGENTS.md unnecessarily if its current rules are already correct.
+
+---
+
+# 9. Curriculum Structure and Stage Management
+
+Preserve the existing 21-stage structure unless the review identifies a genuine structural problem.
+
+If a new stage is necessary:
+
+- Explain why the existing stages cannot naturally contain it.
+- Define its scope.
+- Define its prerequisites.
+- Define its learning objectives.
+- Place it in the correct learning order.
+- Update the curriculum and navigation documentation.
+- Update any affected cross-references.
+
+If an existing stage needs to be split or merged, provide a clear justification.
+
+Do not create extra stages just to separate every individual vulnerability.
+
+Keep related concepts together when that makes the learning progression clearer.
+
+Also ensure that:
+
+- Stage numbering is consistent.
+- Stage names are consistent.
+- Navigation links work.
+- Curriculum references point to the correct files.
+- Cross-stage dependencies are documented.
+- No important stage is missing from the navigation.
+
+---
+
+# 10. Avoid These Common Problems
+
+Do not:
+
+- Replace the entire repository structure.
+- Rewrite the curriculum from scratch without justification.
+- Create dozens of tiny stages.
+- Turn every vulnerability into a separate document.
+- Add topics without explaining their learning purpose.
+- Duplicate the same topic across multiple stages without a reason.
+- Create empty placeholder documents.
+- Add unnecessary abstractions or documentation layers.
+- Add dependencies or source code.
+- Start implementing lessons or applications.
+- Change the project's technical direction.
+- Treat OWASP Top 10 as the complete security scope.
+- Claim complete coverage of every possible vulnerability.
+- Add outdated security recommendations.
+- Make unsupported claims about official standards.
+- Mark unfinished work as complete.
+
+Be practical and disciplined.
+
+The goal is a strong learning system, not a large documentation repository.
+
+---
+
+# 11. Documentation Consistency and Navigation
+
+After updating the curriculum and stage documentation:
+
+- Verify that every curriculum stage has a corresponding learning-path directory.
+- Verify that every stage has a useful README.
+- Verify that stage documentation follows a consistent structure.
+- Verify that learning objectives are concrete.
+- Verify that practical implementation requirements are clear.
+- Verify that references are relevant and accessible.
+- Verify that cross-stage dependencies are accurate.
+- Verify that internal Markdown links work.
+- Verify that no old links were broken by renaming or moving files.
+- Update navigation indexes where needed.
+- Update progress documentation to reflect the documentation work accurately.
+
+Do not change filenames simply for stylistic consistency if existing links and references work correctly.
+
+Preserve useful existing documents and their history.
+
+---
+
+# 12. Expected Deliverables
+
+At the end of the task, the repository should contain:
+
+1. An improved master curriculum.
+2. A reviewed and updated learning-path README for every stage.
+3. Missing stages added only when justified.
+4. Clear learning objectives for every stage.
+5. Detailed topic coverage and subtopics.
+6. Practical lab and implementation requirements.
+7. Testing and verification expectations.
+8. Relevant official references.
+9. A consistent stage initialization and learning workflow.
+10. An updated AGENTS.md that enforces the documentation-first workflow.
+11. Updated navigation and cross-references.
+12. Accurate progress documentation.
+
+The stage READMEs should contain enough information that a future AI agent can understand exactly what it needs to teach and implement without relying on assumptions or improvisation.
+
+---
+
+# 13. Final Review and Report
+
+When finished, provide a concise but meaningful report.
+
+Include:
+
+### A. Curriculum Review
+
+- What major gaps were discovered?
+- Which stages were expanded?
+- Were any stages added, merged, or reorganized?
+- Why were those changes necessary?
+
+### B. Documentation Changes
+
+List the important files created or updated and explain their purpose.
+
+### C. Security Coverage
+
+Summarize how the curriculum now handles:
+
+- Authentication and sessions.
+- Authorization and multi-tenancy.
+- Database and PostgreSQL security.
+- Redis and cache security.
+- API and web security.
+- Infrastructure and cloud security.
+- Business logic vulnerabilities.
+- Distributed systems and messaging security.
+- Security testing and incident response.
+
+### D. AGENTS.md Changes
+
+Explain how the new instructions ensure that future stage work begins by reading and following its documentation.
+
+### E. Validation
+
+Report:
+
+- Markdown link validation.
+- Structural consistency.
+- Missing or incomplete stage documentation.
+- Any remaining known gaps.
+- Research sources consulted.
+
+### F. Scope Confirmation
+
+Explicitly confirm that you did not begin lesson implementation, application development, or dependency installation.
+
+Do not claim that the curriculum covers every possible security vulnerability. Instead, explain its coverage, remaining limitations, and the reasoning behind the final structure.
+
+---
+
+# Final Instruction
+
+Work carefully and systematically.
+
+First understand the existing repository. Then review the curriculum against authoritative security references. Then identify and fix meaningful gaps. Finally, update the learning documentation and AGENTS.md so future AI agents follow the same learning process consistently.
+
+**Do not start implementation. Do not replace a working structure without a strong reason. Do not optimize for the number of documents. Optimize for learning quality, technical accuracy, practical relevance, and long-term maintainability.**

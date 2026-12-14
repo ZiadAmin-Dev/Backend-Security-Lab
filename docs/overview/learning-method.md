@@ -78,6 +78,19 @@ Use a diagram only when it answers a clear question:
 
 Keep diagrams small, store them as Mermaid in Markdown, and explain how to read them.
 
+## Stage initialization workflow
+
+This workflow is enforced by [AGENTS.md](../../AGENTS.md#11-stage-initialization-workflow). An agent must follow it before starting any stage.
+
+1. **Read before teaching** — stage README, matching curriculum section, objectives, prerequisites, relevant ADRs and glossary entries, required references, and any existing lessons, labs, examples, or tests.
+2. **Analyze the stage** — scope, topics, dependencies, expected depth, practical deliverables, security properties, and prior knowledge. Fix missing or contradictory documentation before implementing.
+3. **Research** — official documentation and specifications first. Separate root cause, vulnerable condition, exploitation scenario, impact, mitigation, and mitigation limits.
+4. **Plan** — a concise plan naming lessons, labs, vulnerable and secure examples, tests, documentation updates, and completion criteria.
+5. **Teach and implement** — follow the guided sequence in this document. Do not skip explanation to reach code faster.
+6. **Review and verify** — objectives covered, tests run, lab isolation confirmed, gaps recorded, progress updated honestly.
+
+The curriculum is the source of truth for the journey; the stage README is the source of truth for that stage. Templates define document structure. Never expand scope silently.
+
 ## Independent domains
 
 Different topics use different example domains so the security idea stays clear: SQL injection uses user search; password security uses registration and login; BOLA uses order ownership; SSRF uses a URL preview service; race conditions use booking. Do not force unrelated lessons into one application.

@@ -48,7 +48,7 @@ See the [curriculum identity section](docs/roadmap/Backend-Security-Lab-Curricul
 
 ## Current status
 
-The repository foundation is in place (structure, documentation, templates, and decision records), and **Stages 00–03 are implemented** with vulnerable/secure examples and Vitest tests. Stages 04–20 and the capstone are still planned.
+The repository foundation is in place (structure, documentation, templates, and decision records), and **Stages 00–03 are implemented** with vulnerable/secure examples and Vitest tests. Stages 04–20 and the capstone are still planned. All 21 stage READMEs are now learning specifications based on the [coverage review](docs/overview/coverage-review.md) and the [stage specification template](docs/templates/stage-spec-template.md).
 
 Installed dependencies are local per-stage and per-solution toolchains (TypeScript, Vitest, Node types, and Zod from Stage 02), used to run and type-check those tests. The [progress tracker](docs/progress/progress.md) records Stages 00–03 as published with tests verified, and all other stages as planned. Nothing is marked complete without implementation and verification.
 

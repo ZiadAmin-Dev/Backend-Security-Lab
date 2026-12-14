@@ -159,3 +159,41 @@ No servers, files, or credentials are created. Remove any experiment scripts you
 ## Completion
 
 This lesson is implemented and its tests were run. The learner completes it by producing a small threat model with requirements and acceptance criteria, and answering the knowledge check. Record that in [progress.md](../../docs/progress/progress.md).
+
+## Learning Specification
+
+### 1. Stage Overview
+
+Security architecture and threat modeling before implementation. It matters because design flaws reach code as missing requirements. Relates to multi-tenant SaaS, admin functions, and data flows. The learner can produce a small model and testable requirements.
+
+### 2. Prerequisites
+
+[Stage 00](../00-security-orientation/README.md), [Stage 01](../01-web-and-network-foundations/README.md), and [Stage 02](../02-typescript-node-security/README.md).
+
+### 3. Learning Objectives
+
+Identify assets, trust boundaries, and entry points; apply STRIDE; write threats with root cause and impact; derive requirements and Given/When/Then criteria; record residual risk and assumptions.
+
+### 4. Topics and Subtopics
+
+Secure design foundations, STRIDE, attack trees, entry points, data flows, likelihood and impact, mitigations, residual risk, design review, and acceptance criteria. Depth: a small model, not a full methodology rollout.
+
+### 5. Practical Backend Context
+
+Small SaaS with customers, orders, and administrators; cross-tenant order access and compromised admin credential scenarios; design artifacts only.
+
+### 6. Practical Labs and Implementation Plan
+
+Incomplete "security later" review versus a structured model; tests for STRIDE coverage, two required cases, requirements, criteria, and residuals; design exercise for a link-based file service.
+
+### 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; verify the artifact is internally consistent. State that tests do not prove the threat list is complete or that controls work.
+
+### 8. Common Mistakes and Misconceptions
+
+Filing a report nobody uses; treating STRIDE as a checklist; skipping abuse cases; assuming internal networks are trusted; untestable requirements; no residual risk.
+
+### 9. References
+
+OWASP Threat Modeling and Attack Surface Analysis cheat sheets, OWASP ASVS, NIST SSDF 1.1, and the [stage references](references.md).

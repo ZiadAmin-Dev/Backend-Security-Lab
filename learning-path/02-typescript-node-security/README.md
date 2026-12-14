@@ -182,3 +182,41 @@ No servers or files are created. If you add experiments:
 ## Completion
 
 This lesson is implemented and its tests were run. The learner completes it by building a validation boundary, explaining the root cause of the cast flaw and the pollution flaw, and answering the knowledge check. Record that in [progress.md](../../docs/progress/progress.md).
+
+## Learning Specification
+
+### 1. Stage Overview
+
+TypeScript compile-time types versus runtime values and Node.js runtime risks. It matters because assertions and JavaScript object behavior create real security failures. The learner can validate untrusted values with Zod and explain prototype pollution.
+
+### 2. Prerequisites
+
+[Stage 00](../00-security-orientation/README.md) and [Stage 01](../01-web-and-network-foundations/README.md). Basic TypeScript syntax assumed.
+
+### 3. Learning Objectives
+
+Explain why `as` does not validate; use `unknown` at boundaries; derive types from schemas; reject unexpected fields; explain prototype pollution and unsafe merging; list Node.js process, path, and resource risks.
+
+### 4. Topics and Subtopics
+
+TypeScript security, JavaScript pitfalls (prototypes, `__proto__`, dynamic code, ReDoS, global state), Node.js runtime security (processes, env, paths, event loop, permissions), and a full validation-boundary example. Depth: small functions with tests.
+
+### 5. Practical Backend Context
+
+Pure TypeScript functions for registration input and settings merge, with Zod and Vitest. No servers are started.
+
+### 6. Practical Labs and Implementation Plan
+
+Unsafe cast versus strict Zod schema; recursive merge pollution versus allowlisted null-prototype merge; tests for missing, malformed, extra, and malicious values; design exercise mapping trust boundaries.
+
+### 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; verify both flaw demonstration and fix. State what the tests prove and that validation is not authorization.
+
+### 8. Common Mistakes and Misconceptions
+
+Treating types as validation; using `any`; using `!` on untrusted input; recursive merges of parsed JSON; assuming strict mode checks runtime data.
+
+### 9. References
+
+OWASP JavaScript and TypeScript Security Cheat Sheet, TypeScript docs, Zod docs, Node.js Security Best Practices, and the [stage references](references.md).

@@ -83,7 +83,7 @@ Use these sources directly. Link the page that supports the specific claim inste
 
 ## Folder conventions
 
-A practical topic follows the structure in [Section 7](../roadmap/Backend-Security-Lab-Curriculum.md#7-standard-lesson-structure):
+Every stage README follows the [stage specification template](../templates/stage-spec-template.md) and the [stage initialization workflow](learning-method.md#stage-initialization-workflow). A practical topic inside a stage follows the structure in [Section 7](../roadmap/Backend-Security-Lab-Curriculum.md#7-standard-lesson-structure):
 
 ```text
 <topic-name>/

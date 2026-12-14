@@ -184,3 +184,41 @@ The tests close every server they start. If you run a server manually:
 ## Completion
 
 This lesson is implemented and its tests were run. The learner completes it by tracing a local request, explaining the browser/server split, and answering the knowledge check without copying. Record that in [progress.md](../../docs/progress/progress.md).
+
+## Learning Specification
+
+### 1. Stage Overview
+
+Web, HTTP, network, transport, and browser security foundations. It matters because backend decisions sit on these layers. Relates to proxies, TLS, cookies, and API endpoints. The learner can trace a browser-to-backend request and separate browser rules from server access control.
+
+### 2. Prerequisites
+
+[Stage 00](../00-security-orientation/README.md). Basic HTTP familiarity helps but is introduced here.
+
+### 3. Learning Objectives
+
+Describe TCP/IP, DNS, proxies, and TLS at a level needed for backend security; explain methods, headers, origin, and caching; explain why CORS is not authorization; and interpret local HTTP test results.
+
+### 4. Topics and Subtopics
+
+Networking basics, HTTP fundamentals, transport security, and the browser security model. Each topic explains the mechanism, the failure mode, the attacker impact, the mitigation, and its limits. Depth: conceptual model plus one local example.
+
+### 5. Practical Backend Context
+
+Local loopback HTTP servers comparing Origin-based checks with server-side token checks; mocked proxy headers; dummy data.
+
+### 6. Practical Labs and Implementation Plan
+
+Vulnerable server trusting `Origin`; secure server authenticating on the server; tests for missing Origin, wrong token, allowed and disallowed origins, and method restrictions; design exercise mapping browser versus server decisions.
+
+### 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; confirm 401 without a token and correct CORS headers. State that HTTP-level tests do not prove browser enforcement or TLS configuration.
+
+### 8. Common Mistakes and Misconceptions
+
+Treating CORS as authorization; trusting `Origin` or `Referer` as identity; using `0.0.0.0` in a lab; assuming HTTPS implies authorization; forgetting `Vary: Origin`.
+
+### 9. References
+
+MDN CORS and Origin, Node.js HTTP docs, OWASP WSTG 4.2, and the [stage references](references.md).

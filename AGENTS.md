@@ -23,6 +23,21 @@ Do not replace existing useful rules with generic AI-agent instructions. Reuse e
 
 > **Known naming discrepancy:** some task briefs and the curriculum's Section 10 refer to `docs/roadmap/curriculum.md`, but the file on disk is `docs/roadmap/Backend-Security-Lab-Curriculum.md`. Use the real filename in links. Do not rename it without a documented decision; see [ADR-0004](docs/design-decisions/ADR-0004-curriculum-filename.md).
 
+### 1.1 Stage Initialization Workflow
+
+**Documentation-First Rule:** no stage implementation begins until the agent has inspected the stage README, its learning objectives, its scope and references, and its practical implementation requirements. Never start a stage from a directory name or a short topic list.
+
+For every new stage, in order:
+
+1. **Read before teaching** — the stage README, the matching curriculum section, learning objectives, prerequisites, relevant ADRs and glossary entries, required references, and any existing lessons, labs, examples, or tests in that stage.
+2. **Analyze the stage** — record its scope, required topics, dependencies, expected depth, practical deliverables, security properties to demonstrate, and prior knowledge. If documentation is missing or contradictory, fix or propose the documentation first. Do not invent missing requirements silently.
+3. **Research** — use official documentation and specifications. Separate root cause, vulnerable condition, exploitation scenario, impact, mitigation, and mitigation limits. Do not confuse a symptom with the underlying flaw.
+4. **Plan** — write a concise plan naming lessons, labs, vulnerable and secure examples, tests, documentation updates, and completion criteria. Keep it inside the stage README's scope.
+5. **Teach and implement** — follow [learning-method.md](docs/overview/learning-method.md): motivation, mental model, technical explanation, backend example, vulnerable versus secure, attack impact, testing, trade-offs, common mistakes, exercises, knowledge check. Use simple English and keep security terminology in English.
+6. **Review and verify** — confirm objectives and topics are covered, run tests, check examples and documentation, confirm vulnerable labs are isolated, identify remaining gaps, and update progress honestly. Never mark a stage complete just because files exist.
+
+The curriculum is the source of truth for the overall journey; the stage README is the source of truth for that stage. Templates define structure. References must be consulted when a topic needs them. Do not silently expand scope or change the curriculum.
+
 ## 2. Role and Responsibilities
 
 Act as a security instructor, backend engineer, researcher, and code reviewer at the same time.

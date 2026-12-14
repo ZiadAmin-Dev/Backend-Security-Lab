@@ -2,7 +2,7 @@
 
 The 21 ordered stages of the curriculum, from Stage 00 (orientation) to Stage 20 (capstone). Study in order unless a lesson marks a prerequisite as optional.
 
-Stages 00–03 are **Published** with verified tests; Stages 04–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap); these pages provide navigation only.
+Stages 00–03 are **Published** with verified tests; Stages 04–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. Every stage README is a learning specification following the [stage template](../docs/templates/stage-spec-template.md); topic placement decisions are recorded in the [coverage review](../docs/overview/coverage-review.md). The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap).
 
 ## Level 1 — Foundations
 

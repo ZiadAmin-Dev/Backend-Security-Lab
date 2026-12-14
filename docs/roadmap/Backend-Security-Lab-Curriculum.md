@@ -2100,6 +2100,16 @@ Check NIST's publication page for revisions or drafts before updating the curric
 - OSV: https://osv.dev/ — open-source vulnerability database.
 - Semgrep: https://semgrep.dev/docs/ — static analysis documentation.
 - GitHub Code Security: https://docs.github.com/en/code-security — code and dependency security features.
+- OWASP SAMM: https://owasp.org/www-project-samm/ — software assurance maturity model for secure development processes (v2.2.0 observed).
+- PostgreSQL Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html — RLS policy design, bypass conditions, and tenant context behaviour. Check the version matching the lesson.
+- Redis Security: https://redis.io/docs/latest/operate/oss_and_stack/management/security/ — network exposure, protected mode, ACLs, TLS, command restrictions, and untrusted input.
+- OAuth 2.0 RFC 6749: https://www.rfc-editor.org/rfc/rfc6749 — roles, flows, tokens, and redirect validation.
+- OAuth 2.0 Security Best Current Practice RFC 9700: https://www.rfc-editor.org/rfc/rfc9700 — PKCE, exact redirect matching, mix-up defence, and token replay prevention (January 2025).
+- OpenID Connect Core 1.0: https://openid.net/specs/openid-connect-core-1_0.html — ID token claims, nonce, and flow validation.
+- JWT RFC 7519: https://www.rfc-editor.org/rfc/rfc7519 — registered claims, validation steps, and unsecured JWTs.
+- GitHub Actions hardening: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions — secrets, script injection, untrusted checkout, and action pinning.
+- Docker Engine security: https://docs.docker.com/engine/security/ — namespaces, cgroups, daemon surface, and capabilities.
+- Kubernetes security: https://kubernetes.io/docs/concepts/security/overview/ — control plane, secrets, workload, admission, and policies.
 
 ---
 
@@ -2389,6 +2399,10 @@ The capstone is not successful merely because the happy path works. It is succes
 ## Documentation Language
 
 Use **simple English** for repository documentation so it stays searchable, consistent, and accessible to an international audience. Keep standard technical terms in English. Explain unfamiliar terms in plain English before using them repeatedly.
+
+## Stage Specifications
+
+Every stage README is a learning specification for a future AI agent, not a list of topic names and not a full lesson. It follows `docs/templates/stage-spec-template.md` and contains: stage overview, prerequisites, concrete learning objectives, topics and subtopics with depth, practical backend context, a practical lab and implementation plan, testing and verification expectations, common mistakes, and references. The stage initialization workflow is defined in `docs/overview/learning-method.md` and enforced by `AGENTS.md`. `docs/overview/coverage-review.md` records the standards review and the reasoning behind topic placement.
 
 ## Writing Style
 

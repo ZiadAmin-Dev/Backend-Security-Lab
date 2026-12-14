@@ -202,3 +202,41 @@ Stage 00 starts no services and creates no test data, so cleanup is minimal:
 ## Completion
 
 This lesson is implemented and its tests were run. A learner completes the stage only when they can explain the vocabulary, define an authorized testing scope, run the examples locally, and answer the knowledge check without copying. Record that in [progress.md](../../docs/progress/progress.md).
+
+## Learning Specification
+
+### 1. Stage Overview
+
+Orientation to application security vocabulary, principles, ethical boundaries, and a safe local lab. It matters because later stages assume these terms and rules. Relates to every local example in the repository. The learner can explain core terms, define an authorized scope, and run examples safely.
+
+### 2. Prerequisites
+
+Basic backend development and a local Node.js/TypeScript environment. No earlier stage required.
+
+### 3. Learning Objectives
+
+Explain vulnerability, threat, exploit, and risk; state the CIA triad; apply at least three security principles; define a lab scope; identify unsafe defaults; and run a local example without real credentials.
+
+### 4. Topics and Subtopics
+
+Security foundations (cybersecurity, information security, application security, backend vs network, vulnerability classes, actors, CIA, authentication/authorization/accountability), core principles (least privilege, defense in depth, secure by default, fail securely, complete mediation, reduced implicit trust), ethical boundaries (authorization, responsible disclosure, evidence, lab isolation), and lab setup. Depth: definitions and safe use, not exploitation techniques.
+
+### 5. Practical Backend Context
+
+Local Node.js config example comparing `0.0.0.0` with `127.0.0.1`, dummy environment files, and a disposable database when needed.
+
+### 6. Practical Labs and Implementation Plan
+
+Vulnerable lab config demonstrating a public default; secure config validating localhost-only values; tests for defaults and rejected hosts; design exercise defining a lab scope and cleanup plan. Do not start public services.
+
+### 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; confirm the vulnerable default is documented and the secure version rejects non-local hosts. State that these tests prove configuration values, not network isolation.
+
+### 8. Common Mistakes and Misconceptions
+
+Treating a lab as a real target; using real credentials; confusing threat with vulnerability; assuming `localhost` and `127.0.0.1` are identical on every system; skipping cleanup.
+
+### 9. References
+
+NIST SSDF 1.1, Node.js Security Best Practices, OWASP Cheat Sheet Series, and the [stage references](references.md).
