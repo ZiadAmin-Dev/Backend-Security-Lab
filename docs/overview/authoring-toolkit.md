@@ -25,7 +25,7 @@ Tooling principles come from [Section 11](../roadmap/Backend-Security-Lab-Curric
 
 ## Current tooling state
 
-There is still no root `package.json` and no shared root install. Instead, each implemented stage owns its own `package.json` and `package-lock.json` with only the dependencies that stage needs. Stages 00 and 01 use TypeScript, Vitest, and Node types; Stage 02 adds Zod 4.6.7. The Stage 02 solution has its own pinned package because a different Zod version was otherwise resolved from a surrounding directory.
+There is still no root `package.json` and no shared root install. Instead, each implemented stage owns its own `package.json` and `package-lock.json` with only the dependencies that stage needs. Stages 00 and 01 use TypeScript, Vitest, and Node types; Stage 02 adds Zod 4.6.7; Stage 04 adds bcryptjs 3.0.3. Solutions 02 and 04 have their own pinned packages because a different runtime dependency version was otherwise resolved from a surrounding directory.
 
 This package-per-stage choice is recorded in [ADR-0005](../design-decisions/ADR-0005-stage-packages.md). A root toolchain, if added later, would be a separate repository-wide decision and must be recorded as an ADR in [design decisions](../design-decisions/README.md).
 

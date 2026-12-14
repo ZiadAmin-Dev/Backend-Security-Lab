@@ -1,0 +1,20 @@
+{
+  "name": "stage-04-authentication",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 04 authentication and credential security examples",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

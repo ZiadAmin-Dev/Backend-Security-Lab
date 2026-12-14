@@ -2,7 +2,7 @@
 
 Progress is recorded only after a topic is explained, implemented, tested, and reviewed. Opening a lesson or reading it does not count. The full criteria are in [Section 15 of the curriculum](../roadmap/Backend-Security-Lab-Curriculum.md#15-completion-criteria).
 
-**Current state:** the foundation is complete; Stages 00–03 are implemented with verified tests and published solutions. Stages 04–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
+**Current state:** the foundation is complete; Stages 00–04 are implemented with verified tests and published solutions. Stages 05–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
 
 **Documentation upgrade:** every stage README has been upgraded to a learning specification with the nine sections defined in the [stage specification template](../templates/stage-spec-template.md). The standards review and placement decisions are in [coverage-review.md](../overview/coverage-review.md), and the structural decision is in [ADR-0007](../design-decisions/ADR-0007-curriculum-upgrade.md). This documentation work does not change the implementation status in the table below.
 
@@ -24,7 +24,7 @@ Progress is recorded only after a topic is explained, implemented, tested, and r
 | 01 | [Web and network foundations](../../learning-path/01-web-and-network-foundations/README.md) | Published — tests run; learner completion not recorded |
 | 02 | [TypeScript and Node.js security](../../learning-path/02-typescript-node-security/README.md) | Published — tests run; learner completion not recorded |
 | 03 | [Threat modeling](../../learning-path/03-threat-modeling/README.md) | Published — tests run; learner completion not recorded |
-| 04 | [Authentication](../../learning-path/04-authentication/README.md) | Planned |
+| 04 | [Authentication](../../learning-path/04-authentication/README.md) | Published — tests run; learner completion not recorded |
 | 05 | [Sessions and tokens](../../learning-path/05-sessions-and-tokens/README.md) | Planned |
 | 06 | [Authorization](../../learning-path/06-authorization/README.md) | Planned |
 | 07 | [Input validation and injection](../../learning-path/07-input-validation-and-injection/README.md) | Planned |
