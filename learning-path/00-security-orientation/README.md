@@ -7,7 +7,55 @@
 
 This is the first stage of the [learning path](../README.md). The topic list comes from [Stage 00 in the curriculum](../../docs/roadmap/Backend-Security-Lab-Curriculum.md#stage-00--security-orientation-and-lab-environment).
 
-## 1. Motivation and problem
+
+
+
+## 1. Stage Overview
+
+Orientation to application security vocabulary, principles, ethical boundaries, and a safe local lab. It matters because later stages assume these terms and rules. Relates to every local example in the repository. The learner can explain core terms, define an authorized scope, and run examples safely.
+
+
+## 2. Prerequisites
+
+Basic backend development and a local Node.js/TypeScript environment. No earlier stage required.
+
+
+## 3. Learning Objectives
+
+Explain vulnerability, threat, exploit, and risk; state the CIA triad; apply at least three security principles; define a lab scope; identify unsafe defaults; and run a local example without real credentials.
+
+
+## 4. Topics and Subtopics
+
+Security foundations (cybersecurity, information security, application security, backend vs network, vulnerability classes, actors, CIA, authentication/authorization/accountability), core principles (least privilege, defense in depth, secure by default, fail securely, complete mediation, reduced implicit trust), ethical boundaries (authorization, responsible disclosure, evidence, lab isolation), and lab setup. Depth: definitions and safe use, not exploitation techniques.
+
+
+## 5. Practical Backend Context
+
+Local Node.js config example comparing `0.0.0.0` with `127.0.0.1`, dummy environment files, and a disposable database when needed.
+
+
+## 6. Practical Labs and Implementation Plan
+
+Vulnerable lab config demonstrating a public default; secure config validating localhost-only values; tests for defaults and rejected hosts; design exercise defining a lab scope and cleanup plan. Do not start public services.
+
+
+## 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; confirm the vulnerable default is documented and the secure version rejects non-local hosts. State that these tests prove configuration values, not network isolation.
+
+
+## 8. Common Mistakes and Misconceptions
+
+Treating a lab as a real target; using real credentials; confusing threat with vulnerability; assuming `localhost` and `127.0.0.1` are identical on every system; skipping cleanup.
+
+
+## 9. References
+
+NIST SSDF 1.1, Node.js Security Best Practices, OWASP Cheat Sheet Series, and the [stage references](references.md).
+## Lesson
+
+### 1. Motivation and problem
 
 A backend developer writes a small demo service to try an idea. They copy a snippet that listens on `0.0.0.0`, run it on their laptop, and go for coffee. The service is now reachable from every network the laptop is attached to. Nothing malicious happened, but the demo crossed a boundary the developer did not intend to cross.
 
@@ -20,9 +68,9 @@ Security orientation is about recognizing that boundary before you write code. I
 
 If developers misunderstand these questions, they can build demos that leak data, run tests against systems they do not own, or believe that a single tool makes an application secure.
 
-## 2. Mental model
+### 2. Mental model
 
-### Core vocabulary
+#### Core vocabulary
 
 | Term | Meaning in this repository |
 |---|---|
@@ -43,7 +91,7 @@ If developers misunderstand these questions, they can build demos that leak data
 
 Security objectives are usually described as the **CIA triad**: confidentiality (only allowed readers), integrity (data is not changed without permission), and availability (the system works when needed). Authentication establishes identity; authorization decides what that identity may do; accountability means actions can be traced to an identity.
 
-### Core security principles
+#### Core security principles
 
 These are habits, not magic rules. Each one reduces a particular kind of mistake.
 
@@ -62,9 +110,9 @@ These are habits, not magic rules. Each one reduces a particular kind of mistake
 
 A diagram of the lab boundaries is in [diagrams/lab-isolation.md](diagrams/lab-isolation.md).
 
-## 3. Technical explanation
+### 3. Technical explanation
 
-### Ethical boundaries
+#### Ethical boundaries
 
 A training lab and a real target are different environments. In this repository:
 
@@ -76,7 +124,7 @@ A training lab and a real target are different environments. In this repository:
 
 Never disable security controls on your real machine to make a demo work. Use a disposable environment instead.
 
-### Lab setup
+#### Lab setup
 
 The toolchain recorded in the [authoring toolkit](../../docs/overview/authoring-toolkit.md) is:
 
@@ -89,7 +137,7 @@ The toolchain recorded in the [authoring toolkit](../../docs/overview/authoring-
 - Optional: Burp Suite Community or OWASP ZAP for local interception in later stages.
 - Test data and disposable local accounts only.
 
-## 4. Practical backend example
+### 4. Practical backend example
 
 The concrete lab decision for this stage is **where a demo server listens**. A development default of `0.0.0.0` exposes the process on all interfaces. A safe lab default is `127.0.0.1`, which is loopback only.
 
@@ -98,13 +146,13 @@ The two example modules here resolve configuration only. They never open a socke
 - Vulnerable: [examples/vulnerable/src/labConfig.ts](examples/vulnerable/src/labConfig.ts)
 - Secure: [examples/secure/src/labConfig.ts](examples/secure/src/labConfig.ts)
 
-## 5. Vulnerable versus secure
+### 5. Vulnerable versus secure
 
 > **Warning: Intentionally Vulnerable Training Code**
 >
 > The vulnerable example contains an intentional weakness. Run it only in the isolated local lab. Do not deploy it, expose it to the internet, use real credentials, or connect it to production systems.
 
-### Vulnerable design decision
+#### Vulnerable design decision
 
 ```ts
 host: env.LAB_HOST ?? '0.0.0.0',
@@ -117,7 +165,7 @@ port: Number(env.LAB_PORT ?? 3000),
 
 **How it is demonstrated safely:** the tests read the resolved object only. They show that the default is `0.0.0.0` and that a private address is accepted, without binding anything.
 
-### Secure design decision
+#### Secure design decision
 
 ```ts
 const ALLOWED_HOSTS = new Set(['127.0.0.1', 'localhost']);
@@ -131,7 +179,7 @@ if (!ALLOWED_HOSTS.has(host)) {
 
 **Limitations:** this code validates a configuration value; it does not enforce a firewall rule and it does not start a server. `localhost` may resolve to IPv6 `::1` on some systems, which still stays on the local machine but behaves differently from `127.0.0.1`. A later example must actually pass the validated host to the server, and OS-level isolation remains a separate control.
 
-### Comparison
+#### Comparison
 
 | Aspect | Vulnerable version | Secure version |
 |---|---|---|
@@ -141,7 +189,7 @@ if (!ALLOWED_HOSTS.has(host)) {
 | Failure mode | Silent | Explicit |
 | Remaining risk | Can be exposed on all interfaces | Validation is only as good as its use by the caller |
 
-## 6. Testing and verification
+### 6. Testing and verification
 
 From `learning-path/00-security-orientation/`:
 
@@ -155,7 +203,7 @@ npm run typecheck
 
 What the tests prove: the resolved configuration values and the validation rules. What they do **not** prove: that a future server will use the validated host, or that the machine is firewalled. A passing suite is never proof of complete security.
 
-## 7. Trade-offs and real-world context
+### 7. Trade-offs and real-world context
 
 In production, a service usually binds to a specific interface behind a reverse proxy, and the safe configuration is managed by deployment tooling. In a learning lab, the priority is preventing accidental exposure, so a strict localhost allowlist is appropriate even though it is less flexible.
 
@@ -163,7 +211,7 @@ The cost is small: you cannot test from another device unless you deliberately c
 
 The same pattern appears in real systems: secure defaults plus validation at a boundary reduce the damage caused by ordinary mistakes. See the [Node.js Security Best Practices](https://nodejs.org/en/learn/getting-started/security-best-practices) for runtime-level guidance and [NIST SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) for the broader development process.
 
-## 8. Common mistakes
+### 8. Common mistakes
 
 - Starting with a definition instead of a realistic problem. Definitions alone do not build a mental model.
 - Treating "vulnerability", "threat", "exploit", and "risk" as synonyms.
@@ -174,11 +222,11 @@ The same pattern appears in real systems: secure defaults plus validation at a b
 - Testing a system you do not own, or outside an agreed scope.
 - Skipping cleanup after a lab exercise.
 
-## 9. Exercises
+### 9. Exercises
 
 See [exercises/README.md](exercises/README.md). Work through them before looking at the reference answers in [`solutions/`](../../solutions/learning-path/README.md).
 
-## 10. Knowledge check
+### 10. Knowledge check
 
 1. Explain the difference between a vulnerability, a threat, an exploit, and a risk using the lab default as an example.
 2. Why is `127.0.0.1` a safer lab default than `0.0.0.0`, and what does it not protect against?
@@ -186,11 +234,11 @@ See [exercises/README.md](exercises/README.md). Work through them before looking
 4. What would you need before testing a system that is not your local lab?
 5. What do the secure tests prove, and what do they not prove?
 
-## 11. References
+### 11. References
 
 See [references.md](references.md) for official sources and dates.
 
-## 12. Cleanup
+### 12. Cleanup
 
 Stage 00 starts no services and creates no test data, so cleanup is minimal:
 
@@ -199,44 +247,13 @@ Stage 00 starts no services and creates no test data, so cleanup is minimal:
 3. Keep `.env` out of version control; `.env.example` is the only file that should be committed.
 4. Remove installed `node_modules` if you want to reclaim space; `package-lock.json` keeps versions reproducible.
 
-## Completion
+### Completion
 
 This lesson is implemented and its tests were run. A learner completes the stage only when they can explain the vocabulary, define an authorized testing scope, run the examples locally, and answer the knowledge check without copying. Record that in [progress.md](../../docs/progress/progress.md).
 
-## Learning Specification
+## Navigation
 
-### 1. Stage Overview
-
-Orientation to application security vocabulary, principles, ethical boundaries, and a safe local lab. It matters because later stages assume these terms and rules. Relates to every local example in the repository. The learner can explain core terms, define an authorized scope, and run examples safely.
-
-### 2. Prerequisites
-
-Basic backend development and a local Node.js/TypeScript environment. No earlier stage required.
-
-### 3. Learning Objectives
-
-Explain vulnerability, threat, exploit, and risk; state the CIA triad; apply at least three security principles; define a lab scope; identify unsafe defaults; and run a local example without real credentials.
-
-### 4. Topics and Subtopics
-
-Security foundations (cybersecurity, information security, application security, backend vs network, vulnerability classes, actors, CIA, authentication/authorization/accountability), core principles (least privilege, defense in depth, secure by default, fail securely, complete mediation, reduced implicit trust), ethical boundaries (authorization, responsible disclosure, evidence, lab isolation), and lab setup. Depth: definitions and safe use, not exploitation techniques.
-
-### 5. Practical Backend Context
-
-Local Node.js config example comparing `0.0.0.0` with `127.0.0.1`, dummy environment files, and a disposable database when needed.
-
-### 6. Practical Labs and Implementation Plan
-
-Vulnerable lab config demonstrating a public default; secure config validating localhost-only values; tests for defaults and rejected hosts; design exercise defining a lab scope and cleanup plan. Do not start public services.
-
-### 7. Testing and Verification
-
-Run `npm test` and `npm run typecheck`; confirm the vulnerable default is documented and the secure version rejects non-local hosts. State that these tests prove configuration values, not network isolation.
-
-### 8. Common Mistakes and Misconceptions
-
-Treating a lab as a real target; using real credentials; confusing threat with vulnerability; assuming `localhost` and `127.0.0.1` are identical on every system; skipping cleanup.
-
-### 9. References
-
-NIST SSDF 1.1, Node.js Security Best Practices, OWASP Cheat Sheet Series, and the [stage references](references.md).
+- [Learning path](../README.md)
+- [Curriculum Stage 00](../../docs/roadmap/Backend-Security-Lab-Curriculum.md#stage-00--security-orientation-and-lab-environment)
+- [Stage specification template](../../docs/templates/stage-spec-template.md)
+- [Progress](../../docs/progress/progress.md)

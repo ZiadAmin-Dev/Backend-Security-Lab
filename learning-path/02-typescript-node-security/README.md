@@ -7,7 +7,55 @@
 
 The topic list comes from [Stage 02 in the curriculum](../../docs/roadmap/Backend-Security-Lab-Curriculum.md#stage-02--typescript-and-nodejs-security-foundations).
 
-## 1. Motivation and problem
+
+
+
+## 1. Stage Overview
+
+TypeScript compile-time types versus runtime values and Node.js runtime risks. It matters because assertions and JavaScript object behavior create real security failures. The learner can validate untrusted values with Zod and explain prototype pollution.
+
+
+## 2. Prerequisites
+
+[Stage 00](../00-security-orientation/README.md) and [Stage 01](../01-web-and-network-foundations/README.md). Basic TypeScript syntax assumed.
+
+
+## 3. Learning Objectives
+
+Explain why `as` does not validate; use `unknown` at boundaries; derive types from schemas; reject unexpected fields; explain prototype pollution and unsafe merging; list Node.js process, path, and resource risks.
+
+
+## 4. Topics and Subtopics
+
+TypeScript security, JavaScript pitfalls (prototypes, `__proto__`, dynamic code, ReDoS, global state), Node.js runtime security (processes, env, paths, event loop, permissions), and a full validation-boundary example. Depth: small functions with tests.
+
+
+## 5. Practical Backend Context
+
+Pure TypeScript functions for registration input and settings merge, with Zod and Vitest. No servers are started.
+
+
+## 6. Practical Labs and Implementation Plan
+
+Unsafe cast versus strict Zod schema; recursive merge pollution versus allowlisted null-prototype merge; tests for missing, malformed, extra, and malicious values; design exercise mapping trust boundaries.
+
+
+## 7. Testing and Verification
+
+Run `npm test` and `npm run typecheck`; verify both flaw demonstration and fix. State what the tests prove and that validation is not authorization.
+
+
+## 8. Common Mistakes and Misconceptions
+
+Treating types as validation; using `any`; using `!` on untrusted input; recursive merges of parsed JSON; assuming strict mode checks runtime data.
+
+
+## 9. References
+
+OWASP JavaScript and TypeScript Security Cheat Sheet, TypeScript docs, Zod docs, Node.js Security Best Practices, and the [stage references](references.md).
+## Lesson
+
+### 1. Motivation and problem
 
 A backend handler declares this type:
 
@@ -22,9 +70,9 @@ Then it writes `const input = req.body as CreateUserInput`. The compiler is sati
 
 TypeScript helps developers, but it is not a security boundary. This stage teaches where compile-time guarantees end and where runtime checks must begin.
 
-## 2. Mental model
+### 2. Mental model
 
-### TypeScript security
+#### TypeScript security
 
 | Idea | Meaning |
 |---|---|
@@ -41,7 +89,7 @@ TypeScript helps developers, but it is not a security boundary. This stage teach
 
 Use schemas at trust boundaries: request bodies, query strings, environment variables, parsed JSON, and messages from other services.
 
-### JavaScript pitfalls
+#### JavaScript pitfalls
 
 - Prototypes and the prototype chain: objects inherit properties; `__proto__`, `constructor`, and `prototype` are special names used in attacks.
 - Prototype pollution: untrusted keys written into an object can reach `Object.prototype` and affect unrelated objects.
@@ -53,7 +101,7 @@ Use schemas at trust boundaries: request bodies, query strings, environment vari
 - Monkey patching and mutable global state: one module can change behaviour for every other module.
 - Unsafe deserialization: parsed data is data, not automatically a trusted object.
 
-### Node.js runtime
+#### Node.js runtime
 
 Node.js gives a backend powerful capabilities: child processes, file system access, environment variables, native addons, and network access. Relevant risks include unsafe process execution, path handling mistakes, event-loop blocking, unbounded CPU or memory use, unhandled promise rejections, and missing resource cleanup.
 
@@ -61,7 +109,7 @@ The Node.js permission model can restrict file, network, and child-process acces
 
 A boundary diagram is in [diagrams/validation-boundary.md](diagrams/validation-boundary.md).
 
-## 3. Technical explanation
+### 3. Technical explanation
 
 A type assertion changes a compile-time view of a value. A schema check inspects the value at runtime and either returns a new validated value or throws. These are different operations.
 
@@ -69,7 +117,7 @@ With Zod, a strict object schema rejects unknown keys, and `z.infer<typeof schem
 
 Validate before using a value, not after. Once an unvalidated value has been merged into configuration or passed as an object property, tracing the damage is much harder.
 
-## 4. Practical backend example
+### 4. Practical backend example
 
 Two pure local modules compare the approaches; neither starts a server:
 
@@ -78,13 +126,13 @@ Two pure local modules compare the approaches; neither starts a server:
 
 The tests cover malformed, missing, unexpected, and maliciously shaped values, as the curriculum's Stage 02 practical work requires.
 
-## 5. Vulnerable versus secure
+### 5. Vulnerable versus secure
 
 > **Warning: Intentionally Vulnerable Training Code**
 >
 > Run the vulnerable example only in the isolated local lab.
 
-### Vulnerable implementation
+#### Vulnerable implementation
 
 ```ts
 const input = body as CreateUserInput;      // checks nothing
@@ -95,7 +143,7 @@ target[key] = mergeSettings(next, value);   // may write to Object.prototype
 
 **How it is demonstrated safely:** tests call the functions directly with fake objects and a JSON payload containing `__proto__`; the polluted test property is deleted after each test.
 
-### Secure implementation
+#### Secure implementation
 
 ```ts
 export const createUserSchema = z.strictObject({
@@ -113,7 +161,7 @@ export function register(body: unknown): CreateUserInput {
 
 **Limitations:** validation does not authenticate the caller, enforce request size limits, or authorize an action. Those belong to Stages 04, 06, and 07. A schema also needs to reflect business rules — this one is an example, not a universal registration policy.
 
-### Comparison
+#### Comparison
 
 | Aspect | Vulnerable | Secure |
 |---|---|---|
@@ -124,7 +172,7 @@ export function register(body: unknown): CreateUserInput {
 | Prototype pollution | Possible | Rejected before write |
 | Remaining risk | Many | Authorization, limits, identity |
 
-## 6. Testing and verification
+### 6. Testing and verification
 
 From `learning-path/02-typescript-node-security/`:
 
@@ -138,13 +186,13 @@ Vulnerable tests document the missing-field, wrong-type, admin-role, extra-field
 
 The tests prove local function behavior under strict mode with Zod 4.6.7. They do not prove that a real HTTP layer calls the validator, or that the rest of the application is safe.
 
-## 7. Trade-offs and real-world context
+### 7. Trade-offs and real-world context
 
 Schemas add a small amount of code and a runtime cost, but they turn vague uncertainty into an explicit boundary. Strict schemas can be less flexible when clients send extra fields; that is usually a feature, because unexpected fields are often how privilege fields sneak in.
 
 Deep validation of large untrusted arrays can be expensive; bound sizes before parsing (Stage 07). In production, combine validation with authentication, authorization, and least-privilege runtime configuration.
 
-## 8. Common mistakes
+### 8. Common mistakes
 
 - Treating `as` or a generic type parameter as validation.
 - Using `any` for request bodies; prefer `unknown` plus a schema.
@@ -155,11 +203,11 @@ Deep validation of large untrusted arrays can be expensive; bound sizes before p
 - Forgetting that Node.js permissions and process capabilities need explicit configuration.
 - Skipping cleanup after a pollution demonstration.
 
-## 9. Exercises
+### 9. Exercises
 
 See [exercises/README.md](exercises/README.md). Complete worked answers with code and tests are in [`solutions/`](../../solutions/learning-path/README.md).
 
-## 10. Knowledge check
+### 10. Knowledge check
 
 1. Why does `as CreateUserInput` not validate a request body?
 2. What is the difference between `unknown` and `any` at a trust boundary?
@@ -167,11 +215,11 @@ See [exercises/README.md](exercises/README.md). Complete worked answers with cod
 4. What does `z.strictObject` add over a plain TypeScript interface?
 5. What do the secure tests prove, and what do they not prove?
 
-## 11. References
+### 11. References
 
 See [references.md](references.md).
 
-## 12. Cleanup
+### 12. Cleanup
 
 No servers or files are created. If you add experiments:
 
@@ -179,44 +227,13 @@ No servers or files are created. If you add experiments:
 2. Delete local `.env` files; keep `.env.example` only.
 3. Confirm no test left a property on `Object.prototype`.
 
-## Completion
+### Completion
 
 This lesson is implemented and its tests were run. The learner completes it by building a validation boundary, explaining the root cause of the cast flaw and the pollution flaw, and answering the knowledge check. Record that in [progress.md](../../docs/progress/progress.md).
 
-## Learning Specification
+## Navigation
 
-### 1. Stage Overview
-
-TypeScript compile-time types versus runtime values and Node.js runtime risks. It matters because assertions and JavaScript object behavior create real security failures. The learner can validate untrusted values with Zod and explain prototype pollution.
-
-### 2. Prerequisites
-
-[Stage 00](../00-security-orientation/README.md) and [Stage 01](../01-web-and-network-foundations/README.md). Basic TypeScript syntax assumed.
-
-### 3. Learning Objectives
-
-Explain why `as` does not validate; use `unknown` at boundaries; derive types from schemas; reject unexpected fields; explain prototype pollution and unsafe merging; list Node.js process, path, and resource risks.
-
-### 4. Topics and Subtopics
-
-TypeScript security, JavaScript pitfalls (prototypes, `__proto__`, dynamic code, ReDoS, global state), Node.js runtime security (processes, env, paths, event loop, permissions), and a full validation-boundary example. Depth: small functions with tests.
-
-### 5. Practical Backend Context
-
-Pure TypeScript functions for registration input and settings merge, with Zod and Vitest. No servers are started.
-
-### 6. Practical Labs and Implementation Plan
-
-Unsafe cast versus strict Zod schema; recursive merge pollution versus allowlisted null-prototype merge; tests for missing, malformed, extra, and malicious values; design exercise mapping trust boundaries.
-
-### 7. Testing and Verification
-
-Run `npm test` and `npm run typecheck`; verify both flaw demonstration and fix. State what the tests prove and that validation is not authorization.
-
-### 8. Common Mistakes and Misconceptions
-
-Treating types as validation; using `any`; using `!` on untrusted input; recursive merges of parsed JSON; assuming strict mode checks runtime data.
-
-### 9. References
-
-OWASP JavaScript and TypeScript Security Cheat Sheet, TypeScript docs, Zod docs, Node.js Security Best Practices, and the [stage references](references.md).
+- [Learning path](../README.md)
+- [Curriculum Stage 02](../../docs/roadmap/Backend-Security-Lab-Curriculum.md#stage-02--typescript-and-nodejs-security-foundations)
+- [Stage specification template](../../docs/templates/stage-spec-template.md)
+- [Progress](../../docs/progress/progress.md)
