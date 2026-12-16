@@ -4,6 +4,10 @@ Plain-English definitions of standard security terms used in this repository. St
 
 ## A
 
+**ABAC (Attribute-Based Access Control)** — Access decisions based on attributes of the subject, object and environment, combined with policies. It supports fine-grained least privilege.
+
+**ACL (Access Control List)** — A per-object list stating which subjects may perform which actions on that object.
+
 **Attack surface** — The set of places where an attacker can interact with a system: endpoints, inputs, files, dependencies, and configuration.
 
 **Attack vector** — The path an attacker uses to reach a weakness.
@@ -30,6 +34,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Confidentiality** — Information is available only to those allowed to see it.
 
+**Confused deputy** — A component with authority that is tricked into using it for a caller who lacks that authority. The fix is to check the caller's permission as well as the component's own.
+
 **CSRF (Cross-Site Request Forgery)** — A browser sends a state-changing request to a site where the user is authenticated, without the user's intent. Relevant when credentials are attached automatically.
 
 ## D
@@ -47,6 +53,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **Fail securely** — When something goes wrong, the system ends in a safe state (often deny or stop) rather than an open or privileged one.
 
 ## H
+
+**Horizontal privilege escalation** — Accessing another user's resources at the same privilege level, often by changing an object id.
 
 **HTTP-only cookie** — A cookie flag that prevents JavaScript from reading the cookie. It reduces the impact of XSS but is not a fix for XSS.
 
@@ -77,6 +85,10 @@ Plain-English definitions of standard security terms used in this repository. St
 ## P
 
 **Parameterized query** — Sending SQL text and values separately so input is treated as data, not SQL syntax.
+
+**PEP / PDP (Policy Enforcement Point / Policy Decision Point)** — The PDP evaluates rules and returns allow or deny; the PEP stops or permits the request based on that answer. Keeping them separate lets one policy serve many enforcement points.
+
+**Policy-based access control** — An approach that separates authorization rules (policy) from the code that enforces them, so decisions are consistent across routes, services and workers.
 
 **Prototype pollution** — Writing attacker-controlled keys such as `__proto__` into an object so that ordinary objects inherit unexpected properties, often through an unsafe recursive merge.
 
@@ -111,6 +123,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **Type assertion** — A TypeScript construct (`as T`) that tells the compiler what to assume. It performs no runtime check.
 
 ## V
+
+**Vertical privilege escalation** — Reaching functions or data reserved for a higher privilege level, such as a customer calling an admin endpoint.
 
 **Vulnerability** — A weakness in code, design, or configuration that can be exploited to harm a security property.
 
