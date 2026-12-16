@@ -1,18 +1,18 @@
 # Stage 14 — Error Handling, Reliability, and Availability Security
 
-**Status:** Planned — no lessons are implemented yet.
+**Status:** Published — four topic notes, four labs, exercises with full solutions, and verified tests. Learner completion is not recorded.
 
-## 1. Stage Overview
+> **Lab safety — read first.** Every example here is intentionally flawed in its `vulnerable/` folder and runs locally only. Use synthetic data and dummy secrets. Never expose these examples to a public network and never run the load or timeout tests against a system you do not own. The deliberately slow endpoint binds to `127.0.0.1`. The `secure/` folders teach mitigations; they are not production-ready components.
 
-This stage teaches how failures can leak information or let ordinary requests exhaust a service. It matters because availability is a security property and verbose errors help attackers. The stage relates to error boundaries, timeouts, connection pools, ReDoS, retry storms, and graceful degradation. After completing it, the learner can design safe failures and bounded work.
+## 1. Why this stage exists
 
-## 2. Prerequisites
+Failures are part of every backend. What you do with them is a security decision. A stack trace in a response hands an attacker your framework version and file paths. A dependency with no timeout holds a connection open until the pool is empty. An immediate retry loop turns a small outage into a large one.
 
-- [Stage 07](../07-input-validation-and-injection/README.md) — input complexity and ReDoS basics.
-- [Stage 09](../09-rest-api-security/README.md) — resource limits.
-- [Stage 13](../13-business-logic-security/README.md) — abuse controls.
+Availability is a security property: the "A" in the CIA triad. This stage teaches you to make failures boring — generic to clients, detailed internally, bounded in time and size, and isolated so one broken dependency does not take down the service.
 
-## 3. Learning Objectives
+Both a vulnerable and a secure version exist for every lab. The weak version lets you see the failure in a test; the secure version shows which specific change removes it. Neither is a drop-in production component.
+
+## 2. Learning objectives
 
 - Translate internal errors into generic external responses while keeping detailed internal diagnostics.
 - Explain stack trace exposure and sensitive data in error messages.
@@ -23,48 +23,76 @@ This stage teaches how failures can leak information or let ordinary requests ex
 - Use backoff, jitter, circuit breakers, backpressure, and graceful degradation.
 - Verify failure behavior with tests for expected failures and malicious inputs.
 
-## 4. Topics and Subtopics
+## 3. Prerequisites
 
-**Error handling.** Domain, application, and infrastructure errors are different. Translate at boundaries: clients receive stable, generic messages; operators get structured internal diagnostics. Cleanup must happen on every path. Fail-closed is appropriate for authorization decisions; some read paths may degrade safely.
+- [Stage 07](../07-input-validation-and-injection/README.md) — input complexity and ReDoS basics.
+- [Stage 09](../09-rest-api-security/README.md) — resource limits.
+- [Stage 13](../13-business-logic-security/README.md) — abuse controls.
 
-**Resource protection.** Idle and slow connections, database timeouts, pool limits, unbounded work, ReDoS, large bodies, and many concurrent requests. Limits must exist at each layer that can be exhausted.
+## 4. Stage-level mental model
 
-**Resilience.** Retry storms amplify outages. Exponential backoff with jitter, circuit breakers, backpressure, dependency isolation, and graceful degradation reduce cascading failure. These patterns have security value when they stop resource exhaustion.
+Four habits cover the stage:
 
-## 5. Practical Backend Context
+1. **Translate at the boundary.** Clients get a stable, generic message and a correlation ID. Operators get structured detail with the same ID. Never send a stack, SQL text, or a secret in a response.
+2. **Fail closed when the decision protects something.** A failed authorization check must deny. Fail open only where a safe reduced answer exists, such as serving cached read data, and document the choice.
+3. **Bound everything that can be exhausted.** Time, body size, concurrency, regex complexity, and connection count each need a limit at the layer that owns the resource.
+4. **Isolate failure.** Cap retries, back off with jitter, open a circuit when a dependency is failing, and degrade gracefully instead of cascading.
 
-Use a local service with a deliberately slow endpoint, an unsafe regex, an unbounded query, and a mocked failing dependency. Bind to `127.0.0.1` and use synthetic data.
+## 5. Vulnerable vs. secure — stage comparison
 
-## 6. Practical Labs and Implementation Plan
+| Concern | Vulnerable assumption | Secure decision | What the test proves |
+|---|---|---|---|
+| Error response | Return the caught `Error` object | Map to a generic problem document + correlation ID; log detail internally | Response contains no stack, SQL, or dummy secret |
+| Timeouts | Wait as long as the dependency takes | Race work against a timer and release the timer | Timeout rejects on time; concurrency gate refuses excess work |
+| Regex and body | Pattern with nested quantifier; unbounded `JSON.parse` | Linear check, length cap, bounded parsed body | Crafted input stays fast and oversized input is rejected |
+| Retries | Three immediate retries per caller, all failing together | Capped exponential backoff with jitter and a circuit breaker | Fewer dependency calls; circuit opens and isolates failure |
 
-- **Lab 1 — Error exposure:** stack traces and SQL details versus a mapped generic response with a correlation ID.
-- **Lab 2 — Slow clients and timeouts:** headers/request timeouts and dropped idle connections.
-- **Lab 3 — ReDoS and body limits:** catastrophic regex versus bounded input and safer patterns.
-- **Lab 4 — Retry storms:** naive retries versus backoff, jitter, circuit breaker, and dependency isolation.
-- **Design exercise:** classify each failure mode as fail-open or fail-closed and justify the choice.
+## 6. Topics
 
-## 7. Testing and Verification
+Depth lives in one file per topic. Each topic follows the problem, concept, vulnerable code, secure solution, and verification path.
 
-Test that errors do not leak internals, failing dependencies are isolated, sizes and concurrency are bounded, and timeouts fire. Measure that retry volume falls under load. State which tests prove behavior and which only check configuration.
+1. [Error handling and boundaries](topics/01-error-handling-and-boundaries.md) — error classes, translation, stack exposure, fail-open vs. fail-closed, cleanup.
+2. [Timeouts and connection limits](topics/02-timeouts-and-connection-limits.md) — HTTP and database timeouts, pools, slow clients, event-loop blocking.
+3. [Bounded work and ReDoS](topics/03-bounded-work-and-redos.md) — request size, concurrency, catastrophic backtracking, linear alternatives.
+4. [Resilience and retry storms](topics/04-resilience-and-retry-storms.md) — backoff with jitter, circuit breakers, backpressure, graceful degradation.
 
-## 8. Common Mistakes and Misconceptions
+## 7. Labs
 
-- Returning stack traces to clients.
-- Logging raw errors containing secrets.
-- Leaving timeouts at framework defaults.
-- Retrying immediately without jitter.
+| Lab | Folder | Property under test |
+|---|---|---|
+| 1 — Error exposure | [examples/error-exposure/](examples/error-exposure/README.md) | No internals in client response; detail retained internally |
+| 2 — Slow clients and timeouts | [examples/slow-clients-timeouts/](examples/slow-clients-timeouts/README.md) | Timeout fires; concurrent work is bounded |
+| 3 — ReDoS and body limits | [examples/redos-and-body-limits/](examples/redos-and-body-limits/README.md) | Catastrophic pattern replaced; size limited |
+| 4 — Retry storms | [examples/retry-storms/](examples/retry-storms/README.md) | Backoff + jitter reduce retry volume; circuit opens |
+
+Run from the stage root after `npm install`: `npm test`.
+
+## 8. Testing and verification
+
+The vulnerable suites **demonstrate** a failure and pass while it exists. The secure suites **enforce** the mitigation and fail if it is removed. Timeouts and backoff use injected clock and sleep functions so tests are deterministic; the ReDoS lab uses a short crafted input and compares elapsed time against a linear alternative. [Lab 2's README](examples/slow-clients-timeouts/README.md) marks which checks prove behavior and which only inspect configuration.
+
+Local tests prove behavior in one process. They cannot prove that a reverse proxy, a database server, or a distributed deployment behaves correctly. Those configurations are documented in the topics and references.
+
+## 9. Common mistakes
+
+- Returning stack traces or SQL errors to clients.
+- Logging raw errors that contain tokens or personal data.
+- Leaving timeouts and socket limits at framework defaults.
+- Retrying immediately without jitter or an attempt cap.
 - Treating availability as purely an operational concern.
-- Failing open on authorization errors.
+- Failing open on authorization or validation errors.
 
-## 9. References
+## 10. Design exercise
 
-- [OWASP Error Handling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) — error mapping.
-- [Node.js Security Best Practices](https://nodejs.org/en/learn/getting-started/security-best-practices) — DoS and timeouts.
-- [OWASP ASVS 5.0.0](https://asvs.owasp.org/) — error and resilience requirements.
+[exercises/README.md](exercises/README.md) asks you to classify failure modes as fail-open or fail-closed and justify each choice. Reference answers with complete code, tests, verification results, and limitations are in `solutions/learning-path/14-reliability-and-availability/`.
+
+## 11. References
+
+See [references.md](references.md) for verified sources and [diagrams/README.md](diagrams/README.md) for indexed diagrams.
 
 ## Navigation
 
 - [Learning path](../README.md)
 - [Curriculum Stage 14](../../docs/roadmap/Backend-Security-Lab-Curriculum.md#stage-14--error-handling-reliability-and-availability-security)
 - [Progress](../../docs/progress/progress.md)
-- [Stage specification template](../../docs/templates/stage-spec-template.md)
+- [Solutions](../../solutions/learning-path/14-reliability-and-availability/README.md)
