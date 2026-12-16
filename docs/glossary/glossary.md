@@ -60,6 +60,10 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Exploit** — Code, input, or a technique that takes advantage of a vulnerability.
 
+## E
+
+**Envelope encryption** — Encrypting data with a data-encryption key (DEK) and storing that key encrypted under a separate key-encryption key (KEK). The KEK lives apart from the data, so obtaining one copy is not enough.
+
 ## F
 
 **Fail securely** — When something goes wrong, the system ends in a safe state (often deny or stop) rather than an open or privileged one.
@@ -120,6 +124,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Parameterized query** — Sending SQL text and values separately so input is treated as data, not SQL syntax.
 
+**PII (Personally Identifiable Information)** — Information that can identify a person, directly or indirectly. Classification, minimization, masking and retention rules exist largely because of it.
+
 **PEP / PDP (Policy Enforcement Point / Policy Decision Point)** — The PDP evaluates rules and returns allow or deny; the PEP stops or permits the request based on that answer. Keeping them separate lets one policy serve many enforcement points.
 
 **Policy-based access control** — An approach that separates authorization rules (policy) from the code that enforces them, so decisions are consistent across routes, services and workers.
@@ -129,6 +135,8 @@ Plain-English definitions of standard security terms used in this repository. St
 ## R
 
 **Rate limiting** — bounding how often a client may call an API, usually per client and per operation class. Counts alone miss expensive work, so cost-based limits are often added.
+
+**RLS (Row-Level Security)** — A database mechanism that filters rows per user. Table owners, superusers and roles with `BYPASSRLS` normally bypass it; `FORCE ROW LEVEL SECURITY` makes owners subject to it.
 
 **ReBAC (Relationship-Based Access Control)** — Access decisions based on relationships between identities and resources.
 
@@ -143,6 +151,10 @@ Plain-English definitions of standard security terms used in this repository. St
 ## S
 
 **Sanitization** — Changing untrusted data into a safer form. It is easy to get wrong and does not replace validation, parameterization or context-aware output encoding.
+
+**SECURITY DEFINER** — A database function attribute that runs the function with its owner's privileges instead of the caller's. Safe use requires a pinned `search_path` with `pg_temp` last and no default PUBLIC execute.
+
+**search_path** — The ordered list of database schemas used to resolve unqualified names. A writable schema early in it lets another user shadow tables or functions.
 
 **Same-origin policy** — A browser rule that limits how a document from one origin can interact with resources from another origin.
 
