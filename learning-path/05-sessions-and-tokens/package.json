@@ -1,0 +1,20 @@
+{
+  "name": "stage-05-sessions-and-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 05 session, cookie, JWT, OAuth and API key examples",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

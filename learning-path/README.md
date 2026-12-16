@@ -2,7 +2,7 @@
 
 The 21 ordered stages of the curriculum, from Stage 00 (orientation) to Stage 20 (capstone). Study in order unless a lesson marks a prerequisite as optional.
 
-Stages 00–04 are **Published** with verified tests; Stages 05–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. Every stage README is a learning specification following the [stage template](../docs/templates/stage-spec-template.md); topic placement decisions are recorded in the [coverage review](../docs/overview/coverage-review.md). The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap).
+Stages 00–05 are **Published** with verified tests; Stages 06–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. Every stage README is a learning specification following the [stage template](../docs/templates/stage-spec-template.md); topic placement decisions are recorded in the [coverage review](../docs/overview/coverage-review.md). The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap).
 
 ## Level 1 — Foundations
 
@@ -18,7 +18,7 @@ Stages 00–04 are **Published** with verified tests; Stages 05–20 are **Plann
 | Stage | Topic | Status |
 |---:|---|---|
 | 04 | [Authentication and identity](04-authentication/README.md) | Published (learner completion not recorded) |
-| 05 | [Sessions, cookies, JWT, and OAuth](05-sessions-and-tokens/README.md) | Planned |
+| 05 | [Sessions, cookies, JWT, and OAuth](05-sessions-and-tokens/README.md) | Published (learner completion not recorded) |
 | 06 | [Authorization and access control](06-authorization/README.md) | Planned |
 | 07 | [Input validation, data handling, and injection](07-input-validation-and-injection/README.md) | Planned |
 | 08 | [Browser-related security](08-browser-security/README.md) | Planned |
