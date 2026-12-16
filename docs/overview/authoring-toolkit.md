@@ -109,6 +109,15 @@ Every implemented code file — source, tests, and solutions — uses **comments
 
 File boundaries follow topics. Do not put a whole stage into one file when several curriculum topics deserve separate, focused modules. Before calling a stage done, walk its curriculum section topic by topic, confirm each topic is exercised by code or a documented design decision, and add a file where coverage is missing. Link the files from the stage README so a future agent can find them.
 
+## Stage documentation layers
+
+Stage documentation has two layers so a reader can get the big picture first and depth only where needed.
+
+- **Stage README** — the map and shared theory. Keep it bounded (roughly 150–250 lines). It explains why both a vulnerable and a secure version exist, presents the stage-level comparison table, gives the common mental model and security property at risk, and links every topic note, code file, diagram, test and exercise.
+- **`topics/NN-topic.md`** — one focused note per subtopic (roughly 80–150 lines). Each note answers one question: why is this file insecure and that one secure, and what is the theory behind it? Include the vulnerable decision, the secure decision, root cause, trust boundary crossed, attacker capability, mitigation mechanism, trade-offs/limits, and the official source that backs it. Link the code, focused diagram and tests from the note.
+
+Do not repeat the full theory in `examples/secure/README.md` or `examples/vulnerable/README.md`; those are short code indexes. This is the documentation equivalent of ADR-0008 (topic-driven file boundaries) and ADR-0009 (split large diagrams).
+
 ## Documentation language
 
 Use simple English. Define acronyms on first use, keep standard security terms in English, and explain unfamiliar terms in plain English before repeating them. Short, focused documents are preferred over long files.
