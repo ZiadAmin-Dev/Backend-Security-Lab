@@ -37,7 +37,7 @@ sequenceDiagram
         C->>T: clear timer
     else deadline fires
         T-->>C: reject
-        Note over W: work may still be running;<br/>use AbortSignal to cancel
+        Note over W: work may still be running, use AbortSignal to cancel
     end
 ```
 
