@@ -42,6 +42,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Confidentiality** — Information is available only to those allowed to see it.
 
+**Content-Disposition** — A response header that tells a browser to display content inline or download it as an attachment. Uploaded HTML should be delivered as an attachment so it cannot script in the application's origin.
+
 **Confused deputy** — A component with authority that is tricked into using it for a caller who lacks that authority. The fix is to check the caller's permission as well as the component's own.
 
 **CSP (Content Security Policy)** — A browser-enforced policy limiting which scripts and resources a page may load or execute. A strict policy uses a fresh nonce or hash; it is defence in depth, not a fix for XSS.
@@ -49,6 +51,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **CSRF (Cross-Site Request Forgery)** — A browser sends a state-changing request to a site where the user is authenticated, without the user's intent. Relevant when credentials are attached automatically.
 
 ## D
+
+**Decompression bomb** — A small compressed file that expands to a huge size when extracted, exhausting disk or memory. Bound entry count, total uncompressed size and expansion ratio before extraction.
 
 **Defense in depth** — Using several independent controls so that failure of one does not expose the system.
 
@@ -58,11 +62,9 @@ Plain-English definitions of standard security terms used in this repository. St
 
 ## E
 
-**Exploit** — Code, input, or a technique that takes advantage of a vulnerability.
-
-## E
-
 **Envelope encryption** — Encrypting data with a data-encryption key (DEK) and storing that key encrypted under a separate key-encryption key (KEK). The KEK lives apart from the data, so obtaining one copy is not enough.
+
+**Exploit** — Code, input, or a technique that takes advantage of a vulnerability.
 
 ## F
 
@@ -98,15 +100,15 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **MFA (Multi-Factor Authentication)** — Requiring more than one kind of evidence of identity, such as a password plus a one-time code.
 
+**Magic bytes** — The first bytes of a file that identify its actual format. Checking them is stronger than trusting a declared Content-Type, but says nothing about active content inside the file.
+
 **Mass assignment** — Letting a client set server-side fields it should not control, such as a role or ownership field.
 
 ## N
 
-**Normalization** — Converting text to one agreed form before comparison, so equivalent strings compare equally. It is not sanitization and does not replace output encoding.
-
-## N
-
 **Nonce** — A value unique to one response or request. In CSP, a fresh nonce lets only server-written scripts execute; reusing it lets an attacker copy it into an injected tag.
+
+**Normalization** — Converting text to one agreed form before comparison, so equivalent strings compare equally. It is not sanitization and does not replace output encoding.
 
 ## O
 
@@ -129,6 +131,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **PEP / PDP (Policy Enforcement Point / Policy Decision Point)** — The PDP evaluates rules and returns allow or deny; the PEP stops or permits the request based on that answer. Keeping them separate lets one policy serve many enforcement points.
 
 **Policy-based access control** — An approach that separates authorization rules (policy) from the code that enforces them, so decisions are consistent across routes, services and workers.
+
+**Presigned URL** — A URL with a time-limited signature that grants access to one object without the caller having credentials. Keep the lifetime short and bind the signature to the object and operation.
 
 **Prototype pollution** — Writing attacker-controlled keys such as `__proto__` into an object so that ordinary objects inherit unexpected properties, often through an unsafe recursive merge.
 
@@ -174,11 +178,9 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **TOCTOU (Time-of-Check to Time-of-Use)** — A flaw where a condition is checked and then used later, after the state has changed.
 
-**Type assertion** — A TypeScript construct (`as T`) that tells the compiler what to assume. It performs no runtime check.
-
-## T
-
 **Token bucket** — A rate-limiting model where tokens accumulate over time up to a cap and each request spends some. It permits short bursts while refusing sustained floods.
+
+**Type assertion** — A TypeScript construct (`as T`) that tells the compiler what to assume. It performs no runtime check.
 
 ## V
 
@@ -197,5 +199,7 @@ Plain-English definitions of standard security terms used in this repository. St
 **XXE (XML External Entity injection)** — An XML processor resolves external entities from untrusted input, exposing local files, causing SSRF or exhausting resources. Disable DTDs or external entity resolution.
 
 ## Z
+
+**Zip Slip** — An archive entry whose name contains `../` or an absolute path, so extraction writes outside the destination directory. Validate every entry name with containment before extracting.
 
 **Zod** — A TypeScript library used in this repository for validating runtime values at trust boundaries. Its schema can also produce a static TypeScript type.
