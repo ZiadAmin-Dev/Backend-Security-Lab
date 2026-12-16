@@ -10,6 +10,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Allowlist** — A rule that defines exactly what is accepted. Everything else is refused by default. Preferred over a blocklist, which tries to list every bad value and misses the next one.
 
+**API inventory** — A record of the API hosts, versions, environments, exposure and deprecation state that actually run. Documentation alone is not an inventory; attackers find unlisted hosts and old versions by enumeration.
+
 **Attack surface** — The set of places where an attacker can interact with a system: endpoints, inputs, files, dependencies, and configuration.
 
 **Attack vector** — The path an attacker uses to reach a weakness.
@@ -33,6 +35,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **CIA triad** — Confidentiality, Integrity, and Availability: three core security properties.
 
 **Clickjacking** — An attacker frames a page and overlays a misleading interface so the user clicks a different control than the one they see. Prevented with framing headers, not JavaScript frame-busters.
+
+**CSWSH (Cross-Site WebSocket Hijacking)** — A malicious page opens a WebSocket to a site where the victim is authenticated; the browser attaches cookies automatically. Prevented with WSS, an exact Origin allowlist and message-level authorization.
 
 **CORS (Cross-Origin Resource Sharing)** — A browser-enforced, HTTP-header mechanism that decides whether page script code may read a response from another origin. It is not authentication or authorization.
 
@@ -124,6 +128,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 ## R
 
+**Rate limiting** — bounding how often a client may call an API, usually per client and per operation class. Counts alone miss expensive work, so cost-based limits are often added.
+
 **ReBAC (Relationship-Based Access Control)** — Access decisions based on relationships between identities and resources.
 
 **ReDoS (Regular Expression Denial of Service)** — A regular expression that backtracks catastrophically on certain input and blocks the event loop or a worker.
@@ -158,6 +164,10 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Type assertion** — A TypeScript construct (`as T`) that tells the compiler what to assume. It performs no runtime check.
 
+## T
+
+**Token bucket** — A rate-limiting model where tokens accumulate over time up to a cap and each request spends some. It permits short bursts while refusing sustained floods.
+
 ## V
 
 **Vertical privilege escalation** — Reaching functions or data reserved for a higher privilege level, such as a customer calling an admin endpoint.
@@ -169,6 +179,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **XPath injection** — Untrusted input becomes part of an XPath expression's syntax. Prevent it with fixed expressions and bound variables, not by concatenating strings.
 
 **XSS (Cross-Site Scripting)** — Untrusted data is rendered as executable script in a browser. Prevention depends on output context and safe rendering, not a generic input blacklist.
+
+**Webhook** — An HTTP callback where a publisher pushes an event to a subscriber's URL. The endpoint is public unless the subscriber verifies a signed raw body, timestamp freshness and event-id deduplication.
 
 **XXE (XML External Entity injection)** — An XML processor resolves external entities from untrusted input, exposing local files, causing SSRF or exhausting resources. Disable DTDs or external entity resolution.
 
