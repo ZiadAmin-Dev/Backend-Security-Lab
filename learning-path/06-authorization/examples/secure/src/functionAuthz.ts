@@ -1,14 +1,13 @@
 /**
- * Function-level authorization (BFLA / vertical escalation).
+ * BOLA asks "may you touch this order?".
  *
- * Object-level checks answer "may you touch THIS order?". Function-level
- * checks answer "may you call THIS operation at all?". You need both: a
- * perfectly scoped query is no help if a customer can reach the export or
- * refund endpoint in the first place.
+ * BFLA asks the prior question: "may you even call this operation?" You need
+ * both. A perfectly scoped query is no help if a customer can reach the
+ * export or refund endpoint in the first place.
  *
- * The rule is deny by default. An unknown route, an unexpected HTTP method or
- * an unknown role all produce the same failure. That consistency is a control,
- * not an inconvenience.
+ * The rule here is deny by default. An unmapped action, an odd HTTP verb or a
+ * made-up role all produce the exact same refusal. That consistency is a
+ * control, not an inconvenience.
  */
 
 import { createRbac, type Principal } from './models.js';
@@ -39,15 +38,15 @@ const roles = createRbac(
     approver: { permissions: ['order:approve'] },
   },
   {
-    // One person must not be able to create a request and approve it. Holding
-    // both roles cancels the approval permission entirely.
+    // Both roles? Then you cannot approve your own request. The two cancel
+    // the power instead of stacking it. That is separation of duties.
     conflictingRoleSets: [['requester', 'approver']],
   },
 );
 
 export function actionForRequest(method: string, path: string): Action | null {
-  // Map real requests to named permissions. If we cannot name the action, we
-  // refuse it. This closes the "change GET to DELETE and reach admin code" trick.
+  // Guess `/api/admin/export_all`? Not on the map. No name, no access.
+  // Change GET to DELETE on the export path? Also unnamed. Nice try.
   if (method === 'GET' && path === '/api/admin/users') return 'admin:users:list';
   if (method === 'GET' && path === '/api/orders/export') return 'order:export';
   if (method === 'POST' && /^\/api\/orders\/[^/]+\/refund$/.test(path)) return 'order:refund';
@@ -57,8 +56,8 @@ export function actionForRequest(method: string, path: string): Action | null {
 }
 
 export function authorize(principal: Principal, action: Action | null): void {
-  // Same error for an unmapped action, a missing role and a conflicting role.
-  // The caller learns only "no", which is all a legitimate client needs.
+  // One message for everything: an unknown action, a missing role, a conflict.
+  // The caller learns "no" and gets no map of our policy. Good.
   if (action === null || !roles.permits(principal.roles, action)) {
     throw new ForbiddenError('Forbidden');
   }

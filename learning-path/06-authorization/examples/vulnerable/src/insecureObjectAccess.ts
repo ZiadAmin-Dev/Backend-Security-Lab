@@ -1,11 +1,11 @@
 /**
  * WARNING: INTENTIONALLY VULNERABLE TRAINING CODE.
  *
- * Pull up a chair and watch BOLA happen. There is no principal in the lookup
- * at all. Being logged in is treated as permission to fetch any id the caller
- * types. We also return the stored object, internal fields and all.
+ * Want to see BOLA in six lines? Here you go.
  *
- * Fake tenants, fake orders, in memory only. Never run this outside the lab.
+ * There is no "who" in this function at all. You send an id, you get the
+ * order — any order. Change `o2` to `o3` and you are reading another tenant's
+ * data. Fake orders, fake tenants, in memory only. Lab only.
  */
 
 export interface RawOrder {
@@ -24,12 +24,13 @@ const orders = new Map<string, RawOrder>([
 ]);
 
 export function getOrder(orderId: string): RawOrder | undefined {
-  // The flaw is the signature: no caller, no owner, no tenant. Swap the id in
-  // a URL and somebody else's order comes back.
+  // The signature is the confession: id in, order out. No caller, no owner,
+  // no tenant. Just swap the id and take whatever comes back. That's the bug.
   return orders.get(orderId);
 }
 
 export function listOrders(): RawOrder[] {
-  // Returning the stored shape means a new "internal" field leaks by default.
+  // Return the stored object as-is. Every field added next month comes along
+  // for free — including `internalNote`, which you can see right now.
   return [...orders.values()];
 }

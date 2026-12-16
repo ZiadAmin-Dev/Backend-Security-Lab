@@ -1,10 +1,12 @@
 /**
  * WARNING: INTENTIONALLY VULNERABLE TRAINING CODE.
  *
- * Two classic authorization races. A decision is cached and never invalidated,
- * so a revoked permission stays "allow" forever. Then check and use are split
- * by an await, so a change during that gap is never seen. No real service, no
- * real orders — fake data, lab only.
+ * Two ways to check authorization and still get owned:
+ *
+ * 1. Cache a "yes", revoke the permission, never invalidate. The yes lives on.
+ * 2. Check, await, act. The role changes during the await. You never look again.
+ *
+ * No real service, no real orders. Fake data, lab only.
  */
 
 export function createSloppyRefund(seed: Readonly<Record<string, readonly string[]>>) {
@@ -16,15 +18,15 @@ export function createSloppyRefund(seed: Readonly<Record<string, readonly string
 
   function can(principalId: string, action: string): boolean {
     const hit = decisions.get(principalId);
-    if (hit !== undefined) return hit; // cached forever, never invalidated
+    // Once we say yes, we keep saying yes. Revocation? Not in this file.
+    if (hit !== undefined) return hit;
     const allow = roles.get(principalId)?.has(action) ?? false;
     decisions.set(principalId, allow);
     return allow;
   }
 
   function revokeAll(principalId: string): void {
-    // The permission is gone, but the cached decision is not. Nothing here
-    // touches `decisions`.
+    // We clear the permission table. The cached decision never got the memo.
     roles.set(principalId, new Set<string>());
   }
 
@@ -34,9 +36,9 @@ export function createSloppyRefund(seed: Readonly<Record<string, readonly string
     onGap?: () => void,
   ): Promise<string> {
     if (!can(principalId, 'order:refund')) throw new Error('Forbidden');
-    await Promise.resolve(); // a real async call would sit here
-    onGap?.();               // state can change during this gap
-    // No re-check: we act on the old decision.
+    await Promise.resolve(); // a real async call would sit right here
+    onGap?.();               // and the world changes during this gap
+    // No re-check. We act on the old yes as if nothing happened.
     orders.set(orderId, 'refunded');
     return 'refunded';
   }

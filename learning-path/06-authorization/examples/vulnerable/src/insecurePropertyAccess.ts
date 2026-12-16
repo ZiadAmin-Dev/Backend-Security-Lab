@@ -1,9 +1,11 @@
 /**
  * WARNING: INTENTIONALLY VULNERABLE TRAINING CODE.
  *
- * The storage shape is used as the API shape. A client can write fields it
- * never should (mass assignment) and read fields that were meant to stay
- * internal (excessive data exposure).
+ * Your form has two fields. The API accepts every field the attacker can
+ * think of. Send `role: admin` and `isAdmin: true` along with the normal
+ * update and watch them stick. Then a GET returns the whole record.
+ *
+ * Storage shape used as the API shape. Two bugs, one habit.
  */
 
 export interface Profile {
@@ -16,13 +18,13 @@ export interface Profile {
 }
 
 export function applyUpdate(profile: Profile, changes: Record<string, unknown>): Profile {
-  // Spreading caller input over the stored object lets `role` and `isAdmin`
-  // through. A new sensitive field added later would also be bindable.
+  // Spread the caller's body over the stored object and `role: admin` just...
+  // sticks. Cute. A sensitive field added later is bindable too, automatically.
   return { ...profile, ...changes };
 }
 
 export function render(profile: Profile): Profile {
-  // No projection: the whole record, including tenantId and isAdmin, leaves
-  // the building.
+  // No projection. Congratulations: `tenantId` and `isAdmin` are now public
+  // API fields, whether anyone meant them to be or not.
   return profile;
 }

@@ -1,13 +1,13 @@
 /**
- * Object-level authorization (BOLA / IDOR) for a fake orders API.
+ * Here is the whole attack: `GET /api/orders/1234`. Change it to 1235.
  *
- * The mistake we are fixing: a caller sends an order id, and the server looks
- * it up as if being authenticated were the same as being entitled. It is not.
- * The ownership rule belongs in the query itself, so there is no moment where
- * an unauthorised object exists in our hands.
+ * You are logged in, the request is well formed, and the server hands over
+ * somebody else's order. Why? Because it looked up the id it was given and
+ * asked nothing else. That is BOLA in one sentence.
  *
- * Notice what comes back: a small view, never the stored object. That is also
- * a property-level decision (see fieldAuthz.ts). Defence in depth, not luck.
+ * The fix below puts the ownership rule inside the lookup. There is no moment
+ * where an unauthorised object is sitting in our hands. And what comes back is
+ * a small view, never the stored record — that is a second, independent win.
  */
 
 export interface Principal {
@@ -43,8 +43,8 @@ export function isTenantAdmin(principal: Principal, order: Order): boolean {
 }
 
 export function isGlobalAdmin(principal: Principal, _order: Order): boolean {
-  // Cross-tenant power is separate and explicit. It is not inherited from
-  // being an admin inside one tenant.
+  // Cross-tenant power is a separate badge. Being an admin inside one tenant
+  // does not quietly make you an admin everywhere.
   return principal.roles.includes('global-admin');
 }
 
@@ -53,19 +53,19 @@ export function anyOf(...policies: readonly OrderPolicy[]): OrderPolicy {
 }
 
 export function createOrderStore(seed: readonly Order[]) {
-  // Keep the raw records private to this closure. If we exported a plain
-  // `findById`, some other handler would forget the ownership rule.
+  // Keep the raw records locked in this closure. Export a plain `findById`
+  // and you can bet some future handler will use it without the rule.
   const records = new Map(seed.map((order) => [order.id, order]));
 
   function viewOf(order: Order): OrderView {
-    // Cherry-pick fields instead of spreading the whole object. A new secret
-    // field added later will not leak automatically.
+    // Cherry-pick. Next month somebody adds a secret field to Order. With a
+    // spread it leaks automatically. With this, it doesn't. No thanks.
     return { id: order.id, status: order.status, amountCents: order.amountCents };
   }
 
   function visibleTo(principal: Principal, order: Order): boolean {
-    // Tenant boundary first. Even a role check must not let a tenant-admin
-    // from one tenant read another tenant's data.
+    // Tenant wall first. A tenant admin is powerful, but only in their own
+    // house. Let this slide and one admin becomes every tenant's admin.
     if (order.tenantId !== principal.tenantId && !isGlobalAdmin(principal, order)) return false;
     return defaultPolicy(principal, order);
   }
@@ -74,15 +74,15 @@ export function createOrderStore(seed: readonly Order[]) {
 
   function findVisible(principal: Principal, orderId: string): OrderView | null {
     const order = records.get(orderId);
-    // Not found and not allowed are deliberately the same answer. If they
-    // differed, an attacker could enumerate which ids exist.
+    // Two flavours of "no", served identically. If they differ, your endpoint
+    // becomes a free "does this id exist?" oracle. Attackers love those.
     if (order === undefined || !visibleTo(principal, order)) return null;
     return viewOf(order);
   }
 
   function listVisible(principal: Principal): OrderView[] {
-    // Scoped query: the filter runs *while* selecting, not after the list is
-    // built. This is the data-layer version of the same rule.
+    // Filter while selecting, not after. Build-the-list-then-prune means the
+    // forbidden rows existed in memory — and one refactor will drop the prune.
     const result: OrderView[] = [];
     for (const order of records.values()) {
       if (visibleTo(principal, order)) result.push(viewOf(order));
@@ -91,8 +91,8 @@ export function createOrderStore(seed: readonly Order[]) {
   }
 
   function raw(principal: Principal, orderId: string): Order | null {
-    // Internal use only: still scoped, still no cross-tenant escape. Handlers
-    // that need to mutate an order call this and then re-check the action.
+    // Internal use only, and still behind the wall. This is for handlers that
+    // need to mutate an order — they still do not get to skip the boundary.
     const order = records.get(orderId);
     if (order === undefined || !visibleTo(principal, order)) return null;
     return order;

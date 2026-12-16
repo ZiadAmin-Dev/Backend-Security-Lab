@@ -1,17 +1,16 @@
 /**
- * Authorization models, side by side.
+ * Four ways to answer the same question.
  *
- * Pull up a chair. An authorization model is just a way of answering one
- * question: "given this identity, this action and this object, may it happen?"
- * There are four common ways to store the answer, and none of them is magic.
- * Every one of them must still deny by default when nothing matches.
+ * You have two logged-in users. One reads the other's document. Nobody wrote
+ * anything evil — "admin" just meant something different in three files. An
+ * authorization model is the agreement about where the answer lives. Pick one,
+ * or every endpoint will quietly invent its own.
  *
- * These are small, in-memory implementations. They exist so you can see the
- * decision being made, not so you can copy them into production. Real systems
- * put the decision behind a policy engine or a service (see enforcement.ts).
+ * These are small, in-memory versions. You are here to watch the decision
+ * happen, not to paste these into production.
  */
 
-/** The identity is already authenticated. We do not trust fields the client sent. */
+/** The identity already came from a verified session or token (Stages 04–05). */
 export interface Principal {
   readonly id: string;
   readonly tenantId: string;
@@ -21,12 +20,12 @@ export interface Principal {
 
 export interface RoleDefinition {
   readonly permissions: readonly string[];
-  /** Other roles whose permissions are inherited. Inheritance multiplies power. */
+  /** Other roles whose permissions flow into this one. Power moves downhill. */
   readonly inherits?: readonly string[];
 }
 
 export interface RbacOptions {
-  /** Roles that must never be held at the same time (separation of duties). */
+  /** Pairs that must never be held together (separation of duties). */
   readonly conflictingRoleSets?: readonly (readonly string[])[];
 }
 
@@ -39,13 +38,13 @@ export function createRbac(
     const visited = new Set<string>();
 
     function walk(role: string): void {
-      // A cycle in the role graph must not spin forever. If we have been here
-      // already, every permission reachable from here was already collected.
+      // Inheritance is handy, and a trap. Add one permission to a parent and
+      // a lot of people can suddenly do something new. So we walk with a
+      // visited set — a cycle must not spin forever — and an unknown role
+      // grants nothing. A name is not a permission.
       if (visited.has(role)) return;
       visited.add(role);
       const definition = definitions[role];
-      // An unknown role grants nothing. Never let a name from a request become
-      // a permission just because it was mentioned.
       if (definition === undefined) return;
       for (const permission of definition.permissions) result.add(permission);
       for (const parent of definition.inherits ?? []) walk(parent);
@@ -57,13 +56,14 @@ export function createRbac(
 
   function hasConflict(roles: readonly string[]): boolean {
     const held = new Set(roles);
+    // You might hold both roles. Should you? If one person can raise a payment
+    // and approve it, the approval is theatre.
     return (options.conflictingRoleSets ?? []).some((set) => set.every((role) => held.has(role)));
   }
 
   function permits(roles: readonly string[], permission: string): boolean {
-    // Deny by default is the whole point. No matching rule means no access,
-    // and holding two conflicting roles also means no access. This is how we
-    // stop one person from both requesting and approving the same payment.
+    // Nothing matched? Then no. That is the default, and that is the whole
+    // point. We never fail open because somebody typo'd a role name.
     if (hasConflict(roles)) return false;
     return permissionsForRoles(roles).has(permission);
   }
@@ -90,12 +90,12 @@ export function decideAbac(policies: readonly AbacPolicy[], request: DecisionReq
   let allowed = false;
   for (const policy of policies) {
     if (!policy.matches(request)) continue;
-    // An explicit deny always wins. If we allowed "first match wins", a broad
-    // allow rule earlier in the list could quietly override a specific ban.
+    // Explicit deny wins. Picture a broad "everyone in sales may read" rule
+    // earlier in the list. Without this, a specific ban quietly loses.
     if (policy.effect === 'deny') return 'deny';
     allowed = true;
   }
-  // Nothing matched. Stay closed. An unrecognised action must fail safely.
+  // No policy matched. Stay closed. "Nobody said yes" is not "yes".
   return allowed ? 'allow' : 'deny';
 }
 
@@ -124,14 +124,14 @@ export function createRebac(seed: readonly Relation[] = []) {
   }
 
   function setParent(child: string, parent: string): void {
-    // "viewer of a folder" can imply "viewer of a document in it". That is
-    // useful, but it is also a place where access spreads further than intended.
+    // "Viewer of this folder" implies "viewer of the documents in it". Useful,
+    // and exactly where access spreads further than anyone intended.
     parents.set(child, parent);
   }
 
   function check(subject: string, relation: string, resource: string): boolean {
-    // Breadth-first walk over both implied relations and parent resources.
-    // The `seen` set is a second guard: a bad parent cycle must not hang us.
+    // Walk the graph: implied relations and parent resources. The `seen` set
+    // is a second guard — a broken parent chain must not hang the request.
     const seen = new Set<string>();
     const queue: Array<{ relation: string; resource: string }> = [{ relation, resource }];
 
@@ -156,8 +156,8 @@ export function createRebac(seed: readonly Relation[] = []) {
 }
 
 export function createAcl() {
-  // An ACL is per object: "who may do what to THIS thing". RBAC answers a
-  // different question: "what may this role do generally". Do not mix them up.
+  // An ACL lives on the object. A grant on doc-1 says nothing about doc-2.
+  // RBAC says what a role may do generally — do not mix the two up.
   const entries = new Map<string, Map<string, Set<string>>>();
 
   function grant(resource: string, subject: string, action: string): void {

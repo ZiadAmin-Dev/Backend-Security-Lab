@@ -1,14 +1,11 @@
 /**
- * Confused deputy, service identity and impersonation.
+ * Your reporting service can read every order. A customer asks it to export
+ * a few. If the service checks only its own permission, you have just built
+ * a confused deputy — and handed the customer power they never had.
  *
- * A reporting service is allowed to read all orders. A caller asks it to
- * export some. The trap: the service uses *its own* permission and never
- * checks whether the caller could read those orders. The service becomes a
- * deputy confused about whose authority it is using.
- *
- * Two related mistakes live here too: trusting an `X-User-Id` header as
- * identity, and impersonating someone without an explicit grant and an audit
- * record. Internal location is never proof of authorization.
+ * So two authorities must say yes: the service, for the action; the caller,
+ * for every object. "It came from inside" is a location, not a permission.
+ * Same story for identity headers and impersonation — see below.
  */
 
 export interface Principal {
@@ -42,12 +39,11 @@ export function createReportingService(orders: readonly Order[], service: Servic
     orderIds: readonly string[],
     callerMayRead: CallerPolicy,
   ): Array<{ id: string; totalCents: number }> {
-    // Even a trusted service must be authorized for the action. This is
-    // service-to-service authorization, not "it is internal so it is fine".
+    // Even the service needs a grant. Being internal is not a badge.
     if (!service.allowedActions.includes('report:export')) throw new ForbiddenError('Forbidden');
 
-    // The service's power does not replace the caller's. We check each object
-    // against the caller's own permission before returning it.
+    // Here is the trick: the service's power is a condition, never a
+    // substitute. Borrowing it must not make this caller entitled.
     const exported: Array<{ id: string; totalCents: number }> = [];
     for (const id of orderIds) {
       const order = orders.find((candidate) => candidate.id === id);
@@ -55,6 +51,8 @@ export function createReportingService(orders: readonly Order[], service: Servic
       exported.push({ id: order.id, totalCents: order.totalCents });
     }
 
+    // Write it down. "Who asked for what" is the only thing that makes an
+    // incident explainable afterwards.
     audit.push({ actorId: caller.id, serviceId: service.id, orderIds: [...orderIds] });
     return exported;
   }
@@ -70,8 +68,8 @@ export function resolvePrincipal(
   context: { readonly principal?: Principal },
   _headers: Readonly<Record<string, string>>,
 ): Principal {
-  // Identity comes from the verified session or token context. A header such
-  // as X-User-Id is attacker-controlled text and is ignored completely.
+  // `X-User-Id`? Attacker-controlled text. Ignore it completely. Identity
+  // comes from the verified session or token context — or nowhere.
   const principal = context.principal;
   if (principal === undefined) throw new ForbiddenError('Forbidden');
   return principal;
@@ -83,8 +81,8 @@ export interface Impersonation {
 }
 
 export function impersonate(actor: Principal, target: Principal, reason: string): Impersonation {
-  // Impersonation is a privileged action in its own right. It needs an
-  // explicit grant, a recorded reason, and an audit trail that names both.
+  // Impersonation is a privileged act in its own right. Explicit grant, real
+  // reason, recorded trail — names both people. "just because" is not a reason.
   if (!actor.roles.includes('global-admin')) throw new ForbiddenError('Forbidden');
   if (reason.trim().length < 8) throw new Error('Reason is required');
   return {

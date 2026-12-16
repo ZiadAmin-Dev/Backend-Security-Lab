@@ -9,13 +9,13 @@ Implemented code was functionally correct but often sparse on reasoning. A futur
 
 ## Decision
 
-- Every implemented code file — source, tests, and solutions — includes comments written in a conversational voice that explain security intent, failure modes, and attacker perspective. Comments stay tied to decisions and do not narrate obvious syntax.
+- Every implemented code file — source, tests, and solutions — includes comments written as a colleague talking to the reader: address them as "you", ask the question the line answers, show the attacker's move, and react to it. Short, direct sentences with personality and occasional dry asides are preferred over a repeated template opener. Comments explain security intent, failure modes and attacker perspective; they stay tied to decisions and never narrate obvious syntax. A flat `// Set the user id.` fails this convention; `// The caller handed us this id. Trust it and anyone becomes anyone, so we throw it away and use the verified one.` passes.
 - Code is split into focused files when a stage covers distinct topics. One file per stage is not a goal.
 - Before a stage is called done, its curriculum section is checked topic by topic. Missing coverage is fixed by adding a file or a documented design decision, and the stage README links the files.
 
 ## Consequences
 
-Code takes a little longer to write and review, but a reader can follow the reasoning without guessing. More files per stage require navigation links and consistent naming. The Stage 04 authentication lesson is the first stage updated to this convention.
+Code takes a little longer to write and review, but a reader can follow the reasoning without guessing and hears a person rather than a manual. More files per stage require navigation links and consistent naming. Stage 04 was the first stage updated to this convention; Stage 06 refined the voice requirement to demand directly conversational, varied comments with attacker perspective and reactions.
 
 ## Alternatives
 

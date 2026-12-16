@@ -1,10 +1,10 @@
 /**
- * Challenge solution — a repaired orders API.
+ * Challenge solution — the repaired orders API.
  *
- * This composes the Stage 06 ideas into one small handler: object and tenant
- * scoping, a named permission with a paired service grant, field allowlists,
- * tenant-safe cache keys and job context, and an audit entry for privileged
- * exports. Everything is fake and in memory; no network, no real tenants.
+ * You brought six problems. This module answers all six in one place: scoped
+ * objects, two authorities for an export, field allowlists, tenant-safe cache
+ * keys and job context, and an audit trail. Everything is fake and in memory.
+ * No network, no real tenants, no real money.
  */
 
 export interface Principal {
@@ -59,14 +59,14 @@ export function createSecureOrdersApi(
   const audit: Array<{ callerId: string; serviceId: string; orderIds: readonly string[] }> = [];
 
   function tenantKey(tenantId: string, kind: string, id: string): string {
-    // Structured components: a tenant id containing ":" cannot collide with
-    // a different tenant and kind.
+    // Structured components. A tenant id containing ":" cannot collide with
+    // a different tenant and kind. No 2am delimiter debugging.
     return JSON.stringify([tenantId, kind, id]);
   }
 
   function mayReadOrder(caller: Principal, order: Order): boolean {
-    // The tenant wall comes first. A tenant admin's power stops at it; a
-    // global admin needs a separate, explicit role.
+    // Tenant wall first. A tenant admin is powerful, but only in their own
+    // house. Global admin is a separate badge, not something you inherit.
     if (order.tenantId !== caller.tenantId && !caller.roles.includes('global-admin')) return false;
     return (
       order.ownerId === caller.id ||
@@ -76,19 +76,21 @@ export function createSecureOrdersApi(
   }
 
   function orderView(order: Order) {
-    // Cherry-pick. Internal fields never become response fields by accident.
+    // Cherry-pick. Add a secret field to Order next month and it does not
+    // suddenly become public API. You are welcome.
     return { id: order.id, status: order.status, totalCents: order.totalCents };
   }
 
   function readOrder(caller: Principal, orderId: string) {
     const order = orders.get(orderId);
+    // Forbidden and missing look the same. No free id-existence oracle.
     if (order === undefined || !mayReadOrder(caller, order)) return null;
     return orderView(order);
   }
 
   function exportOrders(caller: Principal, orderIds: readonly string[]) {
-    // Two authorities: the service has its own grant, and the caller must be
-    // entitled to every object. Neither substitutes for the other.
+    // Two authorities. The service's grant is a condition, never a
+    // replacement for the caller's right to each object.
     if (!service.allowedActions.includes('report:export')) throw new ForbiddenError('Forbidden');
     const exported: Array<{ id: string; status: Order['status']; totalCents: number }> = [];
     for (const id of orderIds) {
@@ -96,6 +98,8 @@ export function createSecureOrdersApi(
       if (order === undefined || !mayReadOrder(caller, order)) throw new ForbiddenError('Forbidden');
       exported.push(orderView(order));
     }
+    // Write it down. If this goes wrong later, someone must be able to say who
+    // asked for what.
     audit.push({ callerId: caller.id, serviceId: service.id, orderIds: [...orderIds] });
     return exported;
   }
@@ -105,8 +109,8 @@ export function createSecureOrdersApi(
   function profileView(caller: Principal, profile: Profile): ProfileView {
     const base = { id: profile.id, displayName: profile.displayName, email: profile.email };
     const admin = caller.roles.includes('tenant-admin') || caller.roles.includes('global-admin');
-    // Reading the role is a separate decision from reading the base fields.
-    // isAdmin and tenantId never appear in a view.
+    // Same profile, different eyes. The admin sees the role. Nobody sees
+    // isAdmin or tenantId through this view.
     return admin ? { ...base, role: profile.role } : base;
   }
 
@@ -116,14 +120,16 @@ export function createSecureOrdersApi(
     changes: Readonly<Record<string, unknown>>,
   ): ProfileView {
     const profile = profiles.get(profileId);
-    // Object check comes before field rules.
+    // Object first, fields second. Safe fields do not make somebody else's
+    // profile yours to edit.
     if (profile === undefined || profile.id !== caller.id || profile.tenantId !== caller.tenantId) {
       throw new ForbiddenError('Forbidden');
     }
     const updated = { ...profile };
     for (const [key, value] of Object.entries(changes)) {
       if (!WRITABLE.has(key) || typeof value !== 'string') continue;
-      // Explicit assignment into known properties. No spread of caller input.
+      // Assign into known properties. Never spread caller input — that is how
+      // `role`, `isAdmin` and `__proto__` used to sneak in.
       if (key === 'displayName') updated.displayName = value;
       if (key === 'email') updated.email = value;
     }
@@ -146,7 +152,7 @@ export function createSecureOrdersApi(
   }
 
   function dispatchReceiptJob(job: { jobId: string; orderId: string; tenantId?: string }): string {
-    // Fail closed: no tenant means no lookup, never "search everywhere".
+    // No tenant? Stop. Do not search every tenant "just this once".
     if (typeof job.tenantId !== 'string' || job.tenantId.length === 0) {
       throw new Error('Missing tenant context');
     }

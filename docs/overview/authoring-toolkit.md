@@ -107,7 +107,10 @@ Use the templates in [`docs/templates/`](../templates/lesson-template.md), keep 
 
 ## Code comments and file boundaries
 
-Every implemented code file — source, tests, and solutions — uses **comments that teach**. Write in a conversational voice, as if a colleague is sitting beside the reader: explain why a line exists, what could go wrong if it changed, and what an attacker might try. Comments carry security intent, not a narration of obvious syntax. Keep them close to the decision they explain; do not turn a short module into an essay.
+Every implemented code file — source, tests, and solutions — uses **comments that teach**. They must sound like a colleague leaning over your shoulder, not a reference manual: address the reader as "you", ask the question the line answers, show the attacker's move and react to it. Short, direct sentences with a bit of personality beat a formal description; vary the rhythm instead of repeating a template opener. Never narrate syntax. Say what breaks if the line changes or what the attacker tries. Keep each comment pinned to a decision and stop before it becomes a wall of text.
+
+- Too flat: `// Set the user id.`
+- Alive: `// The caller handed us this id. Trust it and anyone becomes anyone, so we throw it away and use the verified one.`
 
 File boundaries follow topics. Do not put a whole stage into one file when several curriculum topics deserve separate, focused modules. Before calling a stage done, walk its curriculum section topic by topic, confirm each topic is exercised by code or a documented design decision, and add a file where coverage is missing. Link the files from the stage README so a future agent can find them.
 

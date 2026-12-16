@@ -1,16 +1,13 @@
 /**
- * Stale permissions and check/use races.
+ * You revoked the admin at 10:00. Their cached "allow" is from 09:59.
  *
- * Two ways authorization goes wrong without any bad intention:
+ * Guess which answer the next request uses. Then picture a refund service
+ * that checks permission, awaits a database call, and refunds anyway —
+ * because the role was removed during that await. Both systems checked
+ * authorization. Both acted on an old answer.
  *
- * 1. We cache a decision to save work, then revoke the permission and forget
- *    to invalidate. The old "allow" keeps working.
- * 2. We check a permission, hit an `await`, then act. State changed during
- *    that gap — a time-of-check to time-of-use (TOCTOU) race.
- *
- * We handle the first with an epoch (a generation counter) per principal and
- * the second by re-checking inside a short critical section right before the
- * mutation. Both are lab-sized, but the shape is the real one.
+ * An epoch makes stale cache entries harmless. A re-check right before the
+ * write closes the gap between "yes" and "done".
  */
 
 export interface Principal {
@@ -24,14 +21,14 @@ export class ForbiddenError extends Error {
 }
 
 export function createPermissionSource(seed: Readonly<Record<string, readonly string[]>>) {
-  // This stands in for the authoritative store of permissions (a database or
-  // policy service). The cache below must never become more authoritative.
+  // This is the truth: a database or policy service in real life. The cache
+  // below is only a copy. Never let the copy become the authority.
   const table = new Map<string, Set<string>>(
     Object.entries(seed).map(([id, actions]) => [id, new Set(actions)]),
   );
 
   function can(principalId: string, action: string): boolean {
-    return table.get(principalId)?.has(action) ?? false; // deny by default
+    return table.get(principalId)?.has(action) ?? false; // no rule means no
   }
 
   function revokeAll(principalId: string): void {
@@ -46,8 +43,9 @@ export function createCachedAuthorizer(source: ReturnType<typeof createPermissio
   const epochs = new Map<string, number>();
 
   function invalidate(principalId: string): void {
-    // Bump the generation instead of deleting entries. Old entries stay but
-    // can never match the new epoch, so a late write cannot resurrect them.
+    // Bump a generation instead of deleting entries. The stale entry can sit
+    // there harmlessly — it can never match the new epoch. Even a late write
+    // cannot resurrect an old "allow".
     epochs.set(principalId, (epochs.get(principalId) ?? 0) + 1);
   }
 
@@ -57,7 +55,7 @@ export function createCachedAuthorizer(source: ReturnType<typeof createPermissio
     const hit = cache.get(key);
     if (hit !== undefined && hit.epoch === epoch) return hit.allow;
 
-    // Miss or stale entry: go back to the source of truth.
+    // Miss or stale? Ask the source. Cheap hits are fine. Wrong hits are not.
     const allow = source.can(principal.id, action);
     cache.set(key, { epoch, allow });
     return allow;
@@ -66,7 +64,7 @@ export function createCachedAuthorizer(source: ReturnType<typeof createPermissio
   return { can, invalidate };
 }
 
-/** A tiny async mutex: only one critical section runs at a time. */
+/** A tiny async lock: one critical section runs at a time. */
 export function createMutex() {
   let tail: Promise<void> = Promise.resolve();
 
@@ -103,18 +101,19 @@ export function createRefundService(
   async function refund(
     principal: Principal,
     orderId: string,
-    /** Lab hook: lets a test revoke access during the check/use gap. */
+    /** Lab hook: lets a test yank the permission during the check/use gap. */
     onBeforeApply?: () => void,
   ): Promise<'refunded'> {
     return mutex.runExclusive(async () => {
       if (!source.can(principal.id, 'order:refund')) throw new ForbiddenError('Forbidden');
 
-      // This await is the realistic gap: another task could change state.
+      // This await is the gap. In real life a database call sits here, and
+      // the world can change while we wait.
       await Promise.resolve();
       onBeforeApply?.();
 
-      // Re-check after the gap, immediately before the state change. This is
-      // what makes the check and the use effectively one operation.
+      // Re-check right before the write. Now there is no gap between "yes"
+      // and "done" — which is the whole trick.
       if (!source.can(principal.id, 'order:refund')) throw new ForbiddenError('Forbidden');
       const record = records.get(orderId);
       if (record === undefined) throw new Error('NotFound');

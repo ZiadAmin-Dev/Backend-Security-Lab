@@ -1,13 +1,12 @@
 /**
- * Field-level authorization (BOPLA): mass assignment and excessive exposure.
+ * Your profile form has two fields. The attacker sends four.
  *
- * Two separate mistakes live here. Writing: the client sends `role: "admin"`
- * and our binder happily copies it. Reading: we return the whole stored object,
- * so a hidden internal field becomes visible. Both are the same root cause —
- * we let the storage shape decide the API shape.
+ * Two of them say `role: "admin"` and `isAdmin: true`, and — surprise — your
+ * binder copies them straight in. Later a GET hands the whole stored record
+ * back, including the tenant id and the internal flags. Same root cause both
+ * times: you let the storage shape decide the API shape.
  *
- * We fix that with two allowlists: one for fields a caller may write, one for
- * fields a viewer may read. No spread of caller input into a stored object.
+ * So: one allowlist for what may be written, one for what may be read.
  */
 
 export interface UserProfile {
@@ -40,12 +39,12 @@ export function pickWritable(input: Readonly<Record<string, unknown>>): {
 } {
   const result: { displayName?: string; email?: string } = {};
   for (const [key, value] of Object.entries(input)) {
-    // Allowlist, not blocklist. A field someone adds next month is refused by
-    // default instead of becoming the next privilege escalation.
+    // Allowlist, not blocklist. With a blocklist, the next sensitive field
+    // somebody adds is bindable by default — and nobody tells you.
     if (!WRITABLE.has(key)) continue;
     if (typeof value !== 'string') continue;
-    // Copy into known properties explicitly. We never spread `input`, so a
-    // key named __proto__ or role cannot slip through as an own property.
+    // Assign into known properties explicitly. Never spread the input.
+    // `__proto__`? Ignored. `role`? Ignored. Sneaky, but no.
     if (key === 'displayName') result.displayName = value;
     if (key === 'email') result.email = value;
   }
@@ -57,8 +56,8 @@ export function applyProfileUpdate(
   input: Readonly<Record<string, unknown>>,
   caller: Viewer,
 ): UserProfile {
-  // Object-level check first. Field-level rules do not grant permission to
-  // reach somebody else's object in the first place.
+  // Object first, fields second. Blocking `isAdmin` does not give you permission
+  // to edit somebody else's profile. Different question, different check.
   if (caller.id !== profile.id || caller.tenantId !== profile.tenantId) {
     throw new Error('Forbidden');
   }
@@ -67,8 +66,8 @@ export function applyProfileUpdate(
 }
 
 function baseView(profile: UserProfile): ProfileView {
-  // Cherry-pick. If the store gains a `passwordHash` or `internalNote` field,
-  // it will not appear here by accident.
+  // Cherry-pick again. Return the stored object and every future secret field
+  // ships to the client automatically. No thank you.
   return { id: profile.id, displayName: profile.displayName, email: profile.email };
 }
 
@@ -81,8 +80,8 @@ export function renderFor(viewer: Viewer, profile: UserProfile): ProfileView {
     throw new Error('Forbidden');
   }
   const base = baseView(profile);
-  // Reading a field is an authorization decision too. An admin may see the
-  // role, but nobody through this view sees the isAdmin flag or tenant id.
+  // Reading a field is a decision too. An admin sees the role. Nobody sees
+  // isAdmin or tenantId through this door.
   const maySeeRole = viewer.roles.includes('tenant-admin') || viewer.roles.includes('global-admin');
   return maySeeRole ? { ...base, role: profile.role } : base;
 }

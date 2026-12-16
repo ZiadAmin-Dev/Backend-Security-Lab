@@ -11,8 +11,8 @@ import {
 
 const alice = { id: 'alice', tenantId: 't1', roles: ['customer'] };
 
-// The coarse rule lets any authenticated user try reading an order. The fine
-// rule is what makes it a BOLA-safe system.
+// Coarse rule: any authenticated user may try to read an order.
+// Fine rule: not if the object belongs to somebody else. Both matter.
 const pdp = createPdp([
   { id: 'allow-read', effect: 'allow', matches: (ctx) => ctx.action === 'order:read' },
   {
@@ -22,17 +22,23 @@ const pdp = createPdp([
   },
 ]);
 
+/**
+ * The uncomfortable truth this suite demonstrates: the route guard passes for
+ * a stolen order id. By itself it is not the fix. Read these tests as a story
+ * about why the second guard has to exist.
+ */
 describe('policy decision and enforcement points', () => {
   it('a route guard alone cannot prove ownership', () => {
-    // This succeeds by design: at the edge we do not know which order was asked for.
+    // This succeeds by design. At the edge we do not know which order was asked for.
     expect(() => requireRoutePermission(pdp, alice, 'order:read')).not.toThrow();
-    // The domain guard, holding the actual record, is the one that stops it.
+    // Here we hold the record. Now "is this theirs?" can actually be answered.
     expect(() => requireObjectPermission(pdp, alice, 'order:read', { type: 'order', id: 'o2', ownerId: 'bob' })).toThrow(ForbiddenError);
     expect(() => requireObjectPermission(pdp, alice, 'order:read', { type: 'order', id: 'o1', ownerId: 'alice' })).not.toThrow();
   });
 
   it('denies by default and does not reveal the matched rule', () => {
     const context: DecisionContext = { principal: alice, action: 'unknown', resource: { type: 'route' } };
+    // No rule matched. No access. And no policy detail leaks out.
     expect(pdp.decide(context)).toEqual({ effect: 'deny', ruleId: 'default-deny' });
     expect(() => authorizeBoth(pdp, context)).toThrow('Forbidden');
   });
@@ -43,6 +49,7 @@ describe('policy decision and enforcement points', () => {
       action: 'order:read',
       resource: { type: 'order', id: 'o2', ownerId: 'bob' },
     };
+    // The work never even starts. No "secret order" comes back.
     expect(() => guard(pdp, forbidden, () => 'secret order')).toThrow('Forbidden');
     const allowed: DecisionContext = {
       principal: alice,

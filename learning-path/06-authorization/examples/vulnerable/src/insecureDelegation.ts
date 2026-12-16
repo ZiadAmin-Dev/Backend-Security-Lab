@@ -1,10 +1,12 @@
 /**
  * WARNING: INTENTIONALLY VULNERABLE TRAINING CODE.
  *
- * A privileged reporting service exports whatever ids it is given, trusts a
- * request header as identity, and impersonates without any record. This is
- * the confused deputy: the service's power is used on an unauthorized
- * caller's behalf.
+ * Your reporting service can read all orders. A customer asks for a list.
+ * What could go wrong? Everything — if the service checks only its own badge
+ * and never asks whether the caller had the right to those orders.
+ *
+ * That is a confused deputy. The header trick and the missing audit trail are
+ * the two accomplices below. Lab only, fake data.
  */
 
 const orders = new Map<string, { id: string; tenantId: string; totalCents: number }>([
@@ -13,16 +15,18 @@ const orders = new Map<string, { id: string; tenantId: string; totalCents: numbe
 ]);
 
 export function exportOrders(orderIds: readonly string[]): unknown[] {
-  // No caller is passed in. The service reads with its own broad permission.
+  // No caller argument at all. The service reads with its own broad badge,
+  // so another tenant's order comes back without anyone asking permission.
   return orderIds.map((id) => orders.get(id));
 }
 
 export function resolveCaller(headers: Readonly<Record<string, string>>): string {
-  // Attacker-controlled text becomes the identity. The caller just sets a header.
+  // Header says `x-user-id: admin`? Then you're admin. According to this
+  // function, anyway — the attacker just types it.
   return headers['x-user-id'] ?? 'anonymous';
 }
 
 export function impersonate(headers: Readonly<Record<string, string>>): string {
-  // No grant, no reason, no audit entry. Anyone can claim to be anyone.
+  // No grant, no reason, no log. If this goes wrong, nobody can say who did it.
   return resolveCaller(headers);
 }

@@ -1,10 +1,12 @@
 /**
- * Tenant isolation in three places: a query, a cache key and a job.
+ * One application, two companies. The database query was fine.
  *
- * A multi-tenant system is one application serving several organisations. The
- * rule is simple to say and easy to break: every read, every cache entry and
- * every background job carries the tenant boundary with it. If any one of
- * those loses the context, data crosses the line.
+ * The cache key was `receipt:order-1` — no tenant in it — so company B read
+ * company A's receipt. Then a worker without tenant context emailed it to the
+ * wrong customer. Nobody "hacked" anything; the boundary simply fell off at
+ * the second hop.
+ *
+ * So it has to survive all three hops: the query, the cache and the job.
  */
 
 export interface TenantContext {
@@ -20,8 +22,9 @@ export interface TenantOrder {
 }
 
 export function tenantKey(context: TenantContext, kind: string, id: string): string {
-  // JSON.stringify keeps each component separate. A hand-built "a:b:c" key
-  // collides when a tenant id or id happens to contain the separator.
+  // Array plus JSON keeps the pieces apart. A hand-built "tenant:kind:id"
+  // string collides the moment a tenant id contains a colon. You do not want
+  // to debug that at 2am.
   return JSON.stringify([context.tenantId, kind, id]);
 }
 
@@ -33,13 +36,13 @@ export function createTenantCache() {
   }
 
   function get(context: TenantContext, kind: string, id: string): unknown {
-    // There is deliberately no way to pass a raw key. Callers must supply a
-    // tenant context, so "just one more lookup" cannot skip the boundary.
+    // There is deliberately no method that accepts a raw key. One "just this
+    // once" lookup without a tenant is how the whole wall comes down.
     return store.get(tenantKey(context, kind, id));
   }
 
   function keys(): string[] {
-    // For tests and debugging only: reveals that tenant ids are really in the keys.
+    // Tests and debugging only. Shows that tenant ids really are in the keys.
     return [...store.keys()];
   }
 
@@ -48,7 +51,8 @@ export function createTenantCache() {
 
 export function createTenantOrderStore(orders: readonly TenantOrder[]) {
   function find(context: TenantContext, orderId: string): TenantOrder | null {
-    // The tenant condition is part of the lookup, not a check afterwards.
+    // The tenant condition is part of the lookup. Not a check afterwards —
+    // afterwards is too late, the row is already in your hands.
     return orders.find((order) => order.id === orderId && order.tenantId === context.tenantId) ?? null;
   }
   return { find };
@@ -57,7 +61,7 @@ export function createTenantOrderStore(orders: readonly TenantOrder[]) {
 export interface ReceiptJob {
   readonly jobId: string;
   readonly orderId: string;
-  /** Must be propagated from the request that queued the job. */
+  /** Must be carried over from the request that queued the job. */
   readonly tenantId?: string;
 }
 
@@ -66,8 +70,8 @@ export function createReceiptDispatcher(
   cache: ReturnType<typeof createTenantCache>,
 ) {
   function dispatch(job: ReceiptJob): string {
-    // Fail closed. A worker without tenant context must not fall back to
-    // "look in every tenant" or to a made-up default tenant.
+    // No tenant? No lookup. Do not invent a default and do not search every
+    // tenant "temporarily". A confused worker is worse than a stopped one.
     if (typeof job.tenantId !== 'string' || job.tenantId.length === 0) {
       throw new Error('Missing tenant context');
     }
