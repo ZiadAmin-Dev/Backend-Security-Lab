@@ -103,6 +103,12 @@ Every stage README follows the [stage specification template](../templates/stage
 
 Use the templates in [`docs/templates/`](../templates/lesson-template.md), keep examples independent, and store complete answers in [`solutions/`](../../solutions/README.md).
 
+## Code comments and file boundaries
+
+Every implemented code file — source, tests, and solutions — uses **comments that teach**. Write in a conversational voice, as if a colleague is sitting beside the reader: explain why a line exists, what could go wrong if it changed, and what an attacker might try. Comments carry security intent, not a narration of obvious syntax. Keep them close to the decision they explain; do not turn a short module into an essay.
+
+File boundaries follow topics. Do not put a whole stage into one file when several curriculum topics deserve separate, focused modules. Before calling a stage done, walk its curriculum section topic by topic, confirm each topic is exercised by code or a documented design decision, and add a file where coverage is missing. Link the files from the stage README so a future agent can find them.
+
 ## Documentation language
 
 Use simple English. Define acronyms on first use, keep standard security terms in English, and explain unfamiliar terms in plain English before repeating them. Short, focused documents are preferred over long files.

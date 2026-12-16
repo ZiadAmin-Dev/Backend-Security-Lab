@@ -15,6 +15,7 @@ Write a new ADR when a decision changes the toolchain, example isolation, lesson
 | [ADR-0005](ADR-0005-stage-packages.md) | Toolchains are pinned per stage, not at the repository root | Accepted |
 | [ADR-0006](ADR-0006-git-handoff.md) | Finish each task with documentation sync and a git commit/push | Accepted |
 | [ADR-0007](ADR-0007-curriculum-upgrade.md) | Comprehensive curriculum and stage-specification upgrade | Accepted |
+| [ADR-0008](ADR-0008-code-comments-and-file-boundaries.md) | Conversational code comments and topic-driven file boundaries | Accepted |
 
 ## Template
 

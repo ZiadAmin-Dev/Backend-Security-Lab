@@ -11,6 +11,19 @@
 
 All data is fake and no external service is contacted.
 
+## Focused modules
+
+One file would blur the topics, so the secure side is split:
+
+- `accounts.ts` — registration, login, password reset, attempt limits
+- `session.ts` — logout and server-side token invalidation
+- `verification.ts` — email verification tokens
+- `recovery.ts` — single-use recovery codes
+- `mfa.ts` — MFA enrollment and time-bound codes
+- `monitoring.ts` — security events and suspicious-login signals
+
+Each module has its own test file and comments written for a reader who wants to follow the reasoning, not just the syntax.
+
 ## Run the tests
 
 From `learning-path/04-authentication/`:

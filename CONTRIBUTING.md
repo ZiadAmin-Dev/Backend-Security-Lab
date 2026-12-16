@@ -36,7 +36,8 @@ Use the [vulnerability report template](docs/templates/vulnerability-report-temp
 - Tests close to the examples they verify.
 - No real secrets or personal information.
 - Explicit environment configuration.
-- Comments explain security intent, not obvious syntax.
+- Comments explain security intent, not obvious syntax, in a conversational voice — as if a colleague is sitting beside the reader. This applies to source, tests, and solutions.
+- Split code into focused files when a stage has distinct topics; check the curriculum section topic by topic before calling the stage done.
 
 ## Finishing your work
 

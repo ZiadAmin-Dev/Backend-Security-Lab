@@ -29,15 +29,29 @@ Authentication fundamentals cover identity, credentials, factors, MFA, and sessi
 
 ## 5. Practical Backend Context
 
-A local in-memory account service with fake users and a dummy token. No database, email provider, or external identity service is used. The service demonstrates the credential lifecycle without adding infrastructure.
+The code is split so each curriculum topic has a home instead of cramming the whole stage into one file:
+
+| File | Roadmap topic it exercises |
+|---|---|
+| `examples/secure/src/accounts.ts` | Authentication fundamentals, password security, registration, login, password reset, rate limiting |
+| `examples/secure/src/session.ts` | Logout and server-side invalidation |
+| `examples/secure/src/verification.ts` | Email verification |
+| `examples/secure/src/recovery.ts` | Account recovery |
+| `examples/secure/src/mfa.ts` | MFA enrollment and verification |
+| `examples/secure/src/monitoring.ts` | Suspicious login detection and security events |
+| `examples/vulnerable/src/accounts.ts` | Plain-text storage, enumeration, client-chosen role, predictable reset |
+
+All examples are in-memory, use fake users and dummy tokens, and contact no external service. Comments are written conversationally to explain *why* each line matters.
 
 ## 6. Practical Labs and Implementation Plan
 
-- Lab 1 — password storage: plain text versus bcrypt with a documented cost factor.
-- Lab 2 — registration and login: validated input, server-assigned role, generic errors, and no secrets in logs.
-- Lab 3 — reset and recovery: random single-use tokens with expiry and no enumeration.
-- Lab 4 — abuse limits: per-account failed-attempt counts and MFA/recovery design decisions.
+- Lab 1 — password storage: plain text versus bcrypt with a documented cost factor (`accounts.ts`).
+- Lab 2 — registration and login: validated input, server-assigned role, generic errors, attempt limits (`accounts.ts`).
+- Lab 3 — reset and recovery: random single-use hashed tokens with expiry (`accounts.ts`, `verification.ts`, `recovery.ts`).
+- Lab 4 — session and MFA: logout invalidation and time-bound second factors (`session.ts`, `mfa.ts`).
+- Lab 5 — detection: security events with redaction and suspicious-login signals (`monitoring.ts`).
 - Design exercise: threat-model account takeover and map threats to requirements.
+- Do not implement these as one giant application; keep the files focused and link them here.
 
 ## 7. Testing and Verification
 
@@ -70,9 +84,10 @@ Uniform responses prevent enumeration. Comparing hashes with a library function 
 ### 4. Practical backend example
 
 - Vulnerable: [examples/vulnerable/src/accounts.ts](examples/vulnerable/src/accounts.ts)
-- Secure: [examples/secure/src/accounts.ts](examples/secure/src/accounts.ts)
+- Core secure lifecycle: [examples/secure/src/accounts.ts](examples/secure/src/accounts.ts)
+- Focused modules: [session.ts](examples/secure/src/session.ts), [verification.ts](examples/secure/src/verification.ts), [recovery.ts](examples/secure/src/recovery.ts), [mfa.ts](examples/secure/src/mfa.ts), and [monitoring.ts](examples/secure/src/monitoring.ts)
 
-Both are pure in-memory modules with fake data. The credential lifecycle is shown in [diagrams/auth-lifecycle.md](diagrams/auth-lifecycle.md).
+All are pure in-memory modules with fake data. The credential lifecycle is shown in [diagrams/auth-lifecycle.md](diagrams/auth-lifecycle.md).
 
 ### 5. Vulnerable versus secure implementation
 

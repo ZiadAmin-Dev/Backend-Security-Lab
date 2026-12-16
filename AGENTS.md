@@ -131,6 +131,8 @@ The learner is a backend engineer familiar with TypeScript, Node.js, Express, da
 - Keep examples independent and focused. Do not build a shared monolithic application across unrelated lessons.
 - Never assume TypeScript types provide runtime validation.
 - Follow the folder layout in the [lesson template](docs/templates/lesson-template.md) and the versions recorded in the [authoring toolkit](docs/overview/authoring-toolkit.md).
+- **Comments that teach:** every implemented code file — source, tests, and solutions — must explain its security intent in a conversational voice, as if a colleague is sitting beside the reader. Say what could go wrong, why a line exists, and what an attacker might try. Comments explain reasoning, not obvious syntax. Avoid stretching this into walls of text; keep each comment tied to a decision.
+- **File boundaries follow topics:** do not force an entire stage into one file. When a stage covers several distinct topics, split the code into focused files and link them from the stage README. Before finishing a stage, check its curriculum section topic by topic and confirm the code exercises each topic; add a file where coverage is missing.
 
 ## 7. Security Lab Safety — Mandatory
 
