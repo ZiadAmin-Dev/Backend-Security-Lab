@@ -2,7 +2,7 @@
 
 Use this structure for every `learning-path/<stage>/README.md`. A stage README is a learning specification for a future AI agent, not a list of topic names and not a full lesson. Keep it focused and concrete.
 
-Stage documentation has two layers (see `docs/overview/authoring-toolkit.md`): this README is the map and shared theory — including why a vulnerable and a secure version both exist — and `topics/NN-topic.md` holds the detailed explanation for each subtopic. Keep this file bounded (roughly 150–250 lines); put depth in the topic notes.
+Stage documentation has two layers (see `docs/overview/authoring-toolkit.md`): this README is the map and shared theory — including why a vulnerable and a secure version both exist — and `topics/NN-topic.md` holds the detailed explanation for each subtopic. Keep this file bounded (roughly 150–250 lines); put depth in the topic notes. Every topic note follows the five-part Topic Explanation Guidelines in `AGENTS.md`: The Problem, The Concept, Vulnerable Code, Secure Solution, Verification. A beginner must finish it understanding the problem, the concept, the vulnerability and why the fix works.
 
 ## 1. Stage Overview
 

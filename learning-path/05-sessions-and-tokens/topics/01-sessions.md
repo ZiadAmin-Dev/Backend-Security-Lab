@@ -1,53 +1,93 @@
 # 01 — Session security
 
-## The vulnerable decision
+## 1. The Problem
 
-[`examples/vulnerable/src/insecureSessions.ts`](../examples/vulnerable/src/insecureSessions.ts) takes a session id from the caller:
+Imagine you log in at a library computer. Someone before you left a browser tab open, and a site put a session id into a link. You click the link, log in as yourself, and walk away. Ten minutes later that other person opens the same link — and they are now *you*, because the server never changed the session id at login.
+
+That attack is called **session fixation**. A session is the server's memory of "this person is logged in". The browser holds only a short id, like a coat-check ticket. If the attacker chooses the ticket before you arrive, the cloakroom hands them your coat.
+
+Two related problems follow: if the ticket never expires, a stolen copy works forever; if logout only clears the browser's copy, a stolen copy still works on the server.
+
+## 2. The Concept
+
+A **session** is a server-side record plus an opaque identifier given to the browser:
+
+- **Session identifier** — a random string, not a name or a number. It is a *bearer credential*: whoever holds it is that user.
+- **Session fixation** — the attacker supplies the id before login.
+- **Session hijacking** — the attacker obtains a legitimate id afterwards.
+- **Rotation** — issuing a new id at login and periodically afterwards, so old copies become useless.
+- **Idle timeout** — expire after a period of no activity.
+- **Absolute timeout** — expire after a fixed lifetime even if the user stays active.
+- **Revocation** — mark a session dead on logout, password change or privilege change.
+- **Concurrent sessions** — one user can have several active sessions; each needs its own record.
+
+The security property is mainly confidentiality of the identifier and integrity of the login state. Neither is authorization: a valid session does not prove the user may see a particular order.
+
+## 3. Vulnerable Code
+
+[`examples/vulnerable/src/insecureSessions.ts`](../examples/vulnerable/src/insecureSessions.ts):
 
 ```ts
-sessions.set(sessionId, userId);
-```
+const sessions = new Map<string, string>();
 
-## The secure decision
+export function startSession(sessionId: string, userId: string): string {
+  sessions.set(sessionId, userId);
+  return sessionId;
+}
 
-[`examples/secure/src/sessions.ts`](../examples/secure/src/sessions.ts) issues its own id and rotates it:
-
-```ts
-function rotateOnLogin(oldId, userId) {
-  if (oldId !== undefined) revoke(oldId);
-  return issue(userId);
+export function currentUser(sessionId: string): string | null {
+  return sessions.get(sessionId) ?? null;
 }
 ```
 
-## Root cause
+Why it fails:
 
-The server confused an identifier with a credential. A caller-supplied id is a claim ("use this id for me"), not proof that the caller owns it. There is also no clock in the vulnerable module, so nothing can expire.
+- `sessionId` is a **parameter**. The caller decides it. There is no new id at login, so fixation works exactly as in the story.
+- There is no clock anywhere. A session from last year still resolves today.
+- `logout` deletes the entry. If an attacker kept a copy, reusing it looks like a brand-new session rather than a known dead one.
 
-## Trust boundary crossed
+How an attacker exploits it: send the victim a link containing `?sid=attacker-chosen-id`, wait for the victim to log in, then send that same id from their own browser. The server happily returns the victim's `userId`.
 
-Browser → server, at login. The moment identity is established, the session id must be replaced; otherwise whatever value the browser had before login becomes the authenticated credential.
+## 4. Secure Solution
 
-## Attacker capability
+[`examples/secure/src/sessions.ts`](../examples/secure/src/sessions.ts) fixes each part:
 
-**Session fixation:** plant a chosen id in the victim's browser, wait for login, then reuse that id. Without expiry, a stolen id works forever. Without revocation tombstones, a replayed id looks brand new.
+```ts
+export function createSessionManager(options: SessionOptions = {}) {
+  const idleMs = options.idleMs ?? 15 * 60 * 1000;
+  const absoluteMs = options.absoluteMs ?? 8 * 60 * 60 * 1000;
+  const sessions = new Map<string, SessionRecord>();
 
-## Mitigation mechanism
+  function issue(userId: string, now = Date.now()): string {
+    const id = randomBytes(32).toString('hex');
+    sessions.set(hashId(id), { userId, createdAt: now, lastSeenAt: now, revoked: false });
+    return id;
+  }
 
-- `randomBytes(32)` makes the id unguessable — unique is not the same as secret.
-- `rotateOnLogin` discards the pre-login id: fixation dies at the boundary.
-- Two clocks: idle time since last use, absolute time since issue. They stop abandoned sessions and cap even active ones.
-- `revoke` marks a tombstone; `revokeAllForUser` invalidates every session after a password or privilege change. A revoked id looks just like an unknown one.
+  function rotateOnLogin(oldId: string | undefined, userId: string, now = Date.now()): string {
+    if (oldId !== undefined) revoke(oldId);
+    return issue(userId, now);
+  }
+```
 
-## Trade-offs and limits
+Read it slowly:
 
-Short idle timeouts annoy users; long ones leave sessions around. Absolute expiry forces re-login even for active users. The store is in memory, so it neither survives a restart nor coordinates across services — that is Stage 19. Concurrent sessions are allowed here; device management would need per-device records.
+- `randomBytes(32)` makes the id unguessable. A UUID is *unique* but a session id must also be *secret*.
+- `rotateOnLogin` throws away whatever id the browser had before authentication. The attacker's planted id is revoked at the exact moment it would have become powerful.
+- `issue` stores a hash of the id, not the id itself, so a leaked store does not hand over live tickets.
+- `resolve` checks two independent clocks: time since `lastSeenAt` (idle) and time since `createdAt` (absolute). One stops abandoned sessions, the other caps even a busy one.
+- `revoke` flips a `revoked` flag instead of deleting. A revoked id then looks exactly like an unknown id; the caller learns nothing.
+- `revokeAllForUser` kills all sessions after a password or privilege change. Otherwise old sessions keep the old authority.
 
-## Source
+## 5. Verification
 
-[OWASP ASVS 5.0.0](https://asvs.owasp.org/) session management requirements. Stage 04 introduced the minimal logout store; this note completes the lifecycle.
+Run `npm test` in `learning-path/05-sessions-and-tokens/`, then read [`examples/secure/tests/sessions.test.ts`](../examples/secure/tests/sessions.test.ts):
 
-## Proof and further reading
+- *rotates the id at login* — the planted id no longer resolves.
+- *expires an idle session* — time since last use matters.
+- *enforces an absolute lifetime* — time since issue matters.
+- *revokes all sessions after a privilege change* — no stale authority.
 
-- Diagram: [01 — Sessions](../diagrams/01-sessions.md)
-- Test: [`examples/secure/tests/sessions.test.ts`](../examples/secure/tests/sessions.test.ts)
-- Insecure test: [`examples/vulnerable/tests/insecureSessions.test.ts`](../examples/vulnerable/tests/insecureSessions.test.ts)
+**Key takeaways:** the server, not the browser, generates session ids; login is the moment to rotate; idle and absolute timeouts solve different problems; revocation leaves a tombstone so replay looks unknown; in-memory stores are a lab simplification, not a production design.
+
+Diagram: [01 — Sessions](../diagrams/01-sessions.md). Source: [OWASP ASVS 5.0.0](https://asvs.owasp.org/).

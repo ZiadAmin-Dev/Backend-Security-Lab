@@ -18,6 +18,7 @@ Write a new ADR when a decision changes the toolchain, example isolation, lesson
 | [ADR-0008](ADR-0008-code-comments-and-file-boundaries.md) | Conversational code comments and topic-driven file boundaries | Accepted |
 | [ADR-0009](ADR-0009-split-large-diagrams.md) | Split large diagrams into focused ones | Accepted |
 | [ADR-0010](ADR-0010-two-layer-stage-documentation.md) | Two-layer stage documentation: README map plus topic notes | Accepted |
+| [ADR-0011](ADR-0011-topic-explanation-guidelines.md) | Five-part topic explanation guidelines | Accepted |
 
 ## Template
 

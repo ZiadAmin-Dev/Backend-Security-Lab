@@ -178,7 +178,19 @@ Use tools intentionally, not because they are available.
 - The [curriculum](docs/roadmap/Backend-Security-Lab-Curriculum.md) defines learning order and scope.
 - Templates in [`docs/templates/`](docs/templates/lesson-template.md) define document structure.
 - [learning-method.md](docs/overview/learning-method.md), [security-lab-rules.md](docs/overview/security-lab-rules.md), and [authoring-toolkit.md](docs/overview/authoring-toolkit.md) define teaching, safety, and authoring conventions.
-- **Stage documentation has two layers.** The stage README is the map and the shared theory: it explains why a vulnerable and a secure version both exist, shows the stage-level comparison, gives the common mental model, and links everything. Depth for each subtopic lives in `topics/NN-topic.md` inside that stage, one file per subtopic. Each topic note explains the vulnerable decision, the secure decision, the root cause, the trust boundary crossed, attacker capability, the mitigation mechanism, trade-offs/limits, and the standard behind it. Keep the README bounded (roughly 150–250 lines) and topic notes focused (roughly 80–150 lines). Do not duplicate the theory in `examples/*/README.md`; those stay short code indexes.
+- **Stage documentation has two layers.** The stage README is the map and the shared theory: it explains why a vulnerable and a secure version both exist, shows the stage-level comparison, gives the common mental model, and links everything. Depth for each subtopic lives in `topics/NN-topic.md` inside that stage, one file per subtopic. Keep the README bounded (roughly 150–250 lines). Do not duplicate the theory in `examples/*/README.md`; those stay short code indexes.
+
+### 10.1 Topic Explanation Guidelines
+
+Every file in a stage's `topics/` folder must explain its topic as if the learner has never met it before. Use this structure, in order:
+
+1. **The Problem** — start with a real-world problem and why the concept is needed.
+2. **The Concept** — what it is, how it works, and its essential components. Explain unfamiliar terms before using them.
+3. **Vulnerable Code** — show a realistic insecure example, explain why it is vulnerable, and describe how an attacker could exploit it.
+4. **Secure Solution** — show the corrected implementation and explain how and why it prevents the vulnerability. Explain the code, do not just present it.
+5. **Verification** — show how to test the solution and end with the key takeaways.
+
+Writing rules: simple clear English; standard security terms kept in English; practical Node.js/TypeScript backend examples; explain code instead of dumping it; focused and reasonably short but **never shallow**. A beginner must finish the note understanding the problem, the concept, the vulnerability and why the fix works.
 
 Follow these consistently. **When the user gives a new rule or asks to change the flow, update this `AGENTS.md` and the relevant `docs/` files in the same change.** Keep the documentation base and the agent guide in sync; do not leave the rule in only one place.
 

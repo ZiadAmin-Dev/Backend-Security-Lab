@@ -1,50 +1,78 @@
 # 07 — API key security
 
-## The vulnerable decision
+## 1. The Problem
 
-[`examples/vulnerable/src/insecureOAuth.ts`](../examples/vulnerable/src/insecureOAuth.ts) builds this URL:
+A background job calls a third-party API. To keep it simple, someone puts the key in the URL:
 
-```ts
-`https://api.example.test/data?key=${apiKey}`
+```
+https://api.example.test/data?key=lab_secret_key
 ```
 
-## The secure decision
+That URL is now in browser history if anyone opens it, in proxy and server logs, in `Referer` headers sent to other sites, and probably in a screenshot of a bug report. The key grants whatever the job can do, with no limit and no expiry. Rotating it means editing configuration in three places.
 
-[`examples/secure/src/apiKeys.ts`](../examples/secure/src/apiKeys.ts) issues random keys, stores only hashes, scopes and limits them, and sends them in a header instead of a URL:
+An API key is a password for a program. We would never put a user's password in a URL, so we should not do this with a key either.
+
+## 2. The Concept
+
+An **API key** identifies a calling service. Unlike a user password, it usually lives in configuration and is used by automation. Essential properties:
+
+- **Entropy** — enough randomness that guessing is impossible.
+- **Storage as a hash** — the server keeps a one-way value, not the raw key.
+- **Scope** — what the key may do (`read`, `write`), not a global pass.
+- **Usage limit** — a cap on calls, so a leak has bounded blast radius.
+- **Rotation** — issue a new key and revoke the old one, ideally often enough to be routine.
+- **Revocation** — kill a key immediately when it leaks.
+- **Transport** — send it in an `Authorization` header, not in a URL.
+
+A display prefix (`lab_...`) helps an operator recognise a key in dashboards without exposing the whole secret.
+
+## 3. Vulnerable Code
+
+[`examples/vulnerable/src/insecureOAuth.ts`](../examples/vulnerable/src/insecureOAuth.ts):
 
 ```ts
-{ url: baseUrl, headers: { Authorization: `Bearer ${apiKey}` } }
+export function buildApiUrl(apiKey: string): string {
+  return `https://api.example.test/data?key=${apiKey}`;
+}
 ```
 
-## Root cause
+Why it fails: URLs are recorded in places we do not control. There is no scope or limit, so anyone holding the string can call every endpoint as often as they like. The vulnerable code also has no rotation or revocation path.
 
-An API key is a password for a program, but it is often treated as configuration text. Two mistakes follow: putting it where systems routinely record URLs, and giving it unlimited authority forever.
+Exploitation: grep a log for `key=`, copy the value, and call the API directly. Nothing distinguishes the attacker from the legitimate job.
 
-## Trust boundary crossed
+## 4. Secure Solution
 
-Service → service. The caller is not a browser user; the credential must identify the program and carry only its permissions.
+[`examples/secure/src/apiKeys.ts`](../examples/secure/src/apiKeys.ts):
 
-## Attacker capability
+```ts
+const raw = `lab_${randomBytes(24).toString('hex')}`;
+keys.set(hashKey(raw), { prefix: raw.slice(0, 8), scopes: [...scopes], usageLimit, usage: 0, revoked: false });
 
-Read the key from browser history, proxy logs, Referer headers or a repository; then call every endpoint the key allows, as often as they like.
+function verify(raw: string, requiredScope: string): boolean {
+  const record = keys.get(hashKey(raw));
+  if (record === undefined || record.revoked) return false;
+  if (!record.scopes.includes(requiredScope)) return false;
+  if (record.usage >= record.usageLimit) return false;
+  record.usage++;
+  return true;
+}
+```
 
-## Mitigation mechanism
+What each part buys you:
 
-- `randomBytes(24)` gives high entropy; a display prefix identifies a key without exposing it.
-- SHA-256 hashes at rest mean a store leak does not hand over usable keys.
-- Scopes and a usage limit bound what a stolen key can do.
-- `revoke` tombstones a key; `rotate` revokes the old one and issues a replacement with the same scope.
+- `randomBytes(24)` gives high entropy. The `lab_` prefix is only for display; the stored hash is the lookup key.
+- `hashKey` means a leaked database table does not contain usable credentials.
+- The scope check enforces least privilege: a reporting job with `read` cannot write.
+- The usage counter bounds damage from a leak or a buggy client looping forever.
+- `revoke` tombstones a key; `rotate` revokes the old value and returns a new key with the same scopes and limit.
+- `apiRequest` puts the key in an `Authorization` header, keeping it out of URLs and history.
 
-## Trade-offs and limits
+## 5. Verification
 
-Rotation is only useful if clients actually update their config; that operational work is the cost. Usage limits must be shared across instances to be meaningful at scale. A header still lands in logs if a proxy is misconfigured — Stage 16 covers logging hygiene.
+[`examples/secure/tests/apiKeys.test.ts`](../examples/secure/tests/apiKeys.test.ts) proves that scopes and usage limits are enforced, revocation stops a key, rotation returns a different secret while preserving scope, and the request builder does not place the key in the URL.
 
-## Source
+These tests prove local behaviour. They cannot prove that a real proxy avoids logging headers — that is a configuration and monitoring concern in Stage 16.
 
-[OWASP ASVS 5.0.0](https://asvs.owasp.org/) and the OAuth 2.0 client credential guidance in [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749).
+**Key takeaways:** treat service credentials like passwords; random and hashed at rest, narrow scope, capped usage, rotatable, revocable, and carried in headers rather than URLs.
 
-## Proof and further reading
-
-- Diagram: [07 — API keys](../diagrams/07-api-keys.md)
-- Test: [`examples/secure/tests/apiKeys.test.ts`](../examples/secure/tests/apiKeys.test.ts)
-- Insecure test: [`examples/vulnerable/tests/insecureOAuth.test.ts`](../examples/vulnerable/tests/insecureOAuth.test.ts)
+Diagram: [07 — API keys](../diagrams/07-api-keys.md). Sources: [OWASP ASVS 5.0.0](https://asvs.owasp.org/), [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749).

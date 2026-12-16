@@ -12,4 +12,4 @@ The stage README gives the map and shared theory. These notes give the depth for
 | [06 — OIDC](06-oidc.md) | Why is an ID token not an access token? |
 | [07 — API keys](07-api-keys.md) | How does a credential for a program stay limited? |
 
-Each note follows the same shape: vulnerable decision, secure decision, root cause, trust boundary, attacker capability, mitigation mechanism, trade-offs/limits, source, and links to code, diagram and tests.
+Each note follows the five-part Topic Explanation Guidelines in `AGENTS.md`: **The Problem**, **The Concept**, **Vulnerable Code**, **Secure Solution**, and **Verification**. A beginner should finish a note understanding the problem, the concept, the vulnerability and why the fix works. Every note links the code, its focused diagram and its tests.

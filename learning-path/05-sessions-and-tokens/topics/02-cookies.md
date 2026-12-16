@@ -1,52 +1,90 @@
 # 02 — Cookie security
 
-## The vulnerable decision
+## 1. The Problem
 
-There is no single insecure cookie module. The failure pattern is treating `Set-Cookie` as a mere convenience: `Set-Cookie: sid=abc` with no flags, or `SameSite=None` without `Secure`, or `__Host-` with a `Domain`.
+You build a login endpoint that sets `Set-Cookie: sid=abc123`. It works in development. In production:
 
-## The secure decision
+- a script on the page reads `document.cookie` and steals `sid` during an XSS attack;
+- a link in an email causes a cross-site POST that quietly includes the cookie and transfers money;
+- the cookie is sent over plain HTTP on the office Wi-Fi;
+- a subdomain owned by another team can receive the cookie because `Domain` was set too broadly.
 
-[`examples/secure/src/cookies.ts`](../examples/secure/src/cookies.ts) refuses invalid combinations and provides a strict default:
+Nothing in the server code reported an error. The browser simply applied weaker rules because the cookie attributes were missing. That is the problem: **a cookie is a set of instructions to the browser, and missing instructions are not neutral — they are permissive.**
+
+## 2. The Concept
+
+A **cookie** is a small name/value pair the browser stores and sends back on later requests. The `Set-Cookie` response header carries attributes:
+
+- `Secure` — send only over HTTPS (localhost is an exception).
+- `HttpOnly` — JavaScript cannot read the cookie. It is still sent with requests, which is why XSS cannot simply be ignored.
+- `SameSite=Strict|Lax|None` — controls cross-site sending. `Lax` permits top-level safe navigations; `None` permits everything and **requires** `Secure`.
+- `Domain` and `Path` — define which hosts and paths receive the cookie. Omitting `Domain` makes it **host-only**, which is stricter.
+- `Max-Age`/`Expires` — make it persistent; without them it is a session cookie.
+- **Prefixes** — names starting with `__Secure-` must be set with `Secure` from HTTPS; `__Host-` additionally forbids `Domain` and requires `Path=/`.
+
+None of these authorize anything. They reduce theft and unwanted sending; the server still checks permissions.
+
+## 3. Vulnerable Code
+
+A typical insecure header looks like this:
+
+```http
+Set-Cookie: sid=abc123; SameSite=None
+```
+
+And a naive serializer might produce it like this:
 
 ```ts
-{
-  name: '__Host-session',
-  secure: true,
-  httpOnly: true,
-  sameSite: 'Lax',
-  path: '/',
+function cookie(name: string, value: string) {
+  return `${name}=${value}`; // no attributes at all
 }
 ```
 
-## Root cause
+Why it fails: `SameSite=None` without `Secure` is rejected or downgraded by browsers, so cross-site requests still carry the cookie. With no `HttpOnly`, any script on the page can read it. A `Domain=example.test` would expose it to every subdomain.
 
-Cookie attributes are browser instructions, not server checks. Omitting one does not produce an error in our code — the browser silently behaves more permissively. That gap between "we wrote a cookie" and "we meant a limited cookie" is the flaw.
+Exploitation: put a `<script>` in a comment field that reads `document.cookie` and sends it to the attacker, or host a page that auto-submits a POST to the victim bank — the browser attaches the cookie because nothing restricted cross-site sending.
 
-## Trust boundary crossed
+## 4. Secure Solution
 
-Server → browser → subsequent requests. The browser decides when to attach a cookie based on attributes; the server never sees that decision.
+[`examples/secure/src/cookies.ts`](../examples/secure/src/cookies.ts) refuses unsafe combinations and offers a strict default:
 
-## Attacker capability
+```ts
+if (sameSite === 'None' && !secure) {
+  throw new Error('SameSite=None requires Secure');
+}
+if (name.startsWith('__Host-')) {
+  if (!secure) throw new Error('__Host- cookies require Secure');
+  if (options.domain !== undefined) throw new Error('__Host- cookies must not set Domain');
+}
+if (/[\r\n;]/.test(value)) throw new Error('Invalid cookie value');
 
-Without `HttpOnly`, XSS can read the session cookie. Without `Secure`, a network attacker can capture it over HTTP. With `SameSite=None`, cross-site requests carry it, helping CSRF. A broad `Domain` exposes it to sibling subdomains. A persistent `Max-Age` survives browser restarts.
+export function safeSessionCookie(value: string): string {
+  return serializeCookie({
+    name: '__Host-session', value, secure: true,
+    httpOnly: true, sameSite: 'Lax', path: '/',
+  });
+}
+```
 
-## Mitigation mechanism
+What each line buys you:
 
-- `HttpOnly` blocks JavaScript reads; `Secure` limits transport to HTTPS.
-- `SameSite=Lax` stops cookies on cross-site POSTs; `None` requires `Secure`.
-- Host-only cookies omit `Domain`, so subdomains cannot receive them.
-- Prefixes are browser-enforced promises: `__Secure-` requires HTTPS; `__Host-` adds `Path=/` and forbids `Domain`.
-- Validation throws when a requested combination is invalid instead of shipping a quietly weaker cookie.
+- The first check prevents a cookie that browsers would ignore or treat more permissively than intended.
+- The `__Host-` checks make the cookie host-only and HTTPS-only, so a compromised sibling subdomain cannot read or override it.
+- The newline/semicolon check stops header injection through a value the application copied from user input.
+- `HttpOnly` removes the easiest XSS payoff; it does **not** fix XSS itself (Stage 08).
+- `Lax` keeps normal navigation working while blocking cross-site POSTs. Use `Strict` only when the usability cost is acceptable.
 
-## Trade-offs and limits
+## 5. Verification
 
-`SameSite=Strict` is strongest but breaks legitimate cross-site navigation. Prefixes depend on browser support. `Secure` does not protect a cookie stored on disk, and `Path` is not an authorization boundary. Stage 08 covers XSS/CSRF defences that these attributes only support.
+[`examples/secure/tests/cookies.test.ts`](../examples/secure/tests/cookies.test.ts) proves:
 
-## Source
+- the default header contains `__Host-`, `Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/` and **no** `Domain`;
+- `SameSite=None` without `Secure` throws;
+- `__Host-` with a `Domain` throws;
+- a cookie header parses back to the original values.
 
-[MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) — attributes, prefixes and browser behaviour, page last modified 1 Sep 2026.
+These tests verify the string our server would emit. They cannot prove a particular browser's behaviour — that is why the source is MDN rather than our test suite.
 
-## Proof and further reading
+**Key takeaways:** attributes are browser instructions, not authorization; `HttpOnly` limits XSS damage but does not prevent XSS; `SameSite` limits CSRF but does not replace tokens; host-only is safer than a broad domain; prefixes depend on browser support.
 
-- Diagram: [02 — Cookies](../diagrams/02-cookies.md)
-- Test: [`examples/secure/tests/cookies.test.ts`](../examples/secure/tests/cookies.test.ts)
+Diagram: [02 — Cookies](../diagrams/02-cookies.md). Source: [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).

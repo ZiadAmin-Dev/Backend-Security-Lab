@@ -1,47 +1,68 @@
 # 06 — OpenID Connect
 
-## The vulnerable decision
+## 1. The Problem
 
-The insecure token module accepts any decoded object as proof of identity. There is no notion of a token *type*, so an access token can be used as an ID token, and no `nonce` binds it to the login flow.
+Your app receives an OAuth access token and reads `sub: alice` from it to decide who is logged in. That looks reasonable — until you remember that an access token is meant for an **API**, and any API the token was issued for can see it. A malicious API, a log, or a proxy could expose it, and it says nothing about *this* login attempt.
 
-## The secure decision
+The app has confused "this client may read data" with "Alice just authenticated here". Those are different questions, and using the wrong token for them is called **token substitution**.
 
-[`examples/secure/src/oidc.ts`](../examples/secure/src/oidc.ts) delegates signature and claim checks to the JWT service and adds OIDC-specific checks:
+## 2. The Concept
+
+**OpenID Connect (OIDC)** is a thin identity layer on top of OAuth 2.0:
+
+- OAuth answers: *what may this client access?* → **access token**.
+- OIDC answers: *who authenticated, and when?* → **ID token**.
+
+An ID token is a signed JWT with claims including:
+
+- `iss` — issuer identifier; `sub` — subject, the user's id at that issuer;
+- `aud` — audience, which must include our client id;
+- `exp`, `iat` — time bounds;
+- `nonce` — a value from the authentication request, returned in the ID token.
+
+The **`nonce`** is the key OIDC-specific check. It binds the ID token to one browser session. Without it, an attacker can replay an old ID token into a different session and be authenticated as that user.
+
+OIDC also defines a `UserInfo` endpoint for additional profile claims, and `acr`/`amr` claims describing how authentication happened. Those are beyond this lab.
+
+## 3. Vulnerable Code
+
+The insecure token module has no concept of token type or nonce:
 
 ```ts
-const payload = await service.verify(token, 'id');
-if (payload.nonce !== expectedNonce) throw new Error('Nonce mismatch');
-if (typeof payload.sub !== 'string') throw new Error('Missing subject');
+export function decodeToken(token: string): TokenLike {
+  return JSON.parse(Buffer.from(token, 'base64url').toString('utf8')) as TokenLike;
+}
 ```
 
-## Root cause
+An attacker can submit any access token whose decoded payload contains a `sub` value. There is no signature, so they can also edit it. Even a correctly signed access token would pass, because nothing distinguishes it from an ID token.
 
-OAuth 2.0 answers "what may this client access". OIDC adds "who authenticated". Treating those as the same thing is a category error: a token that authorizes an API call says nothing reliable about the person behind it unless it is an ID token bound to the browser session.
+## 4. Secure Solution
 
-## Trust boundary crossed
+[`examples/secure/src/oidc.ts`](../examples/secure/src/oidc.ts) adds the identity-specific checks on top of the JWT verifier:
 
-Authorization server → client, through the browser. The client must decide whether this token is identity evidence and whether it belongs to *this* login attempt.
+```ts
+export async function verifyIdToken(service, token, expectedNonce) {
+  const payload = await service.verify(token, 'id');
+  if (payload.nonce !== expectedNonce) throw new Error('Nonce mismatch');
+  if (typeof payload.sub !== 'string' || payload.sub.length === 0) {
+    throw new Error('Missing subject');
+  }
+  return payload;
+}
+```
 
-## Attacker capability
+Explain it piece by piece:
 
-Substitute an access token for an ID token, replay an old ID token into a different browser session, or claim an ID token with no meaningful subject.
+- `service.verify(token, 'id')` runs the full JWT checklist and then requires `typ === 'id'`. An access token fails here, so substitution is blocked.
+- `payload.nonce !== expectedNonce` compares the claim to the value our session stored when the flow began. A replayed token from another flow has a different nonce and is rejected.
+- A non-empty `sub` is required because an identity token without a subject tells us nothing about who logged in.
 
-## Mitigation mechanism
+The ID token in the lab is created with `service.sign({ subject, type: 'id', claims: { nonce } })`, which puts those claims into the signed payload.
 
-- Request `typ: 'id'` from the verifier; access tokens are rejected for identity use.
-- Reuse the JWT checks for signature, issuer, audience and time.
-- Compare `nonce` to the value stored when the flow started, so a replayed token lands nowhere else.
-- Require a non-empty `sub`, the identifier of the authenticated end user.
+## 5. Verification
 
-## Trade-offs and limits
+[`examples/secure/tests/oidc.test.ts`](../examples/secure/tests/oidc.test.ts) checks three cases: a correctly signed ID token with the expected nonce is accepted; a different nonce is rejected; and an access token presented as an ID token is rejected with `Wrong token type`.
 
-The lab signs ID tokens with the same mock key ring as access tokens; production uses separate keys and discovery metadata. `acr`/`amr` and pairwise subject identifiers are not modelled here.
+**Key takeaways:** OAuth is not authentication; an ID token is the identity artifact and must be requested and verified as type `id`; `nonce` binds it to the browser session; `sub` is the user identifier at the issuer. The lab signs ID and access tokens with the same mock key ring — production uses separate keys and discovery metadata.
 
-## Source
-
-[OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) — ID token claims, `nonce`, subject identifiers and security considerations.
-
-## Proof and further reading
-
-- Diagram: [06 — OIDC](../diagrams/06-oidc.md)
-- Test: [`examples/secure/tests/oidc.test.ts`](../examples/secure/tests/oidc.test.ts)
+Diagram: [06 — OIDC](../diagrams/06-oidc.md). Source: [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html).
