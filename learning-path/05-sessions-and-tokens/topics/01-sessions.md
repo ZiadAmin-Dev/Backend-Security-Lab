@@ -23,6 +23,10 @@ A **session** is a server-side record plus an opaque identifier given to the bro
 
 The security property is mainly confidentiality of the identifier and integrity of the login state. Neither is authorization: a valid session does not prove the user may see a particular order.
 
+![Conceptual illustration: a browser and a server exchange a ticket-shaped session id. A solid teal arrow shows the server issuing a fresh ticket at login; a dashed red arrow shows an attacker replaying an old one; a clock marks expiry.](../../../assets/images/stage-05/01-sessions.svg)
+
+*Illustration, not a literal protocol diagram.* The browser holds only the opaque ticket; the server owns the record, the rotation, and both clocks. Labels stay in this caption instead of inside the image so they remain readable and searchable. The precise message flow is in [01 — Sessions](../diagrams/01-sessions.md).
+
 ## 3. Vulnerable Code
 
 [`examples/vulnerable/src/insecureSessions.ts`](../examples/vulnerable/src/insecureSessions.ts):
