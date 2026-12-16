@@ -1,0 +1,17 @@
+{
+  "name": "stage-12-network-and-ssrf-security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 12 SSRF, network and server-side integration security examples",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

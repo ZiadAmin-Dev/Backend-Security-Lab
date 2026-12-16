@@ -2,7 +2,7 @@
 
 The 21 ordered stages of the curriculum, from Stage 00 (orientation) to Stage 20 (capstone). Study in order unless a lesson marks a prerequisite as optional.
 
-Stages 00–11 are **Published** with verified tests; Stages 12–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. Every stage README is a learning specification following the [stage template](../docs/templates/stage-spec-template.md); topic placement decisions are recorded in the [coverage review](../docs/overview/coverage-review.md). The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap).
+Stages 00–12 are **Published** with verified tests; Stages 13–20 are **Planned**. See the [progress tracker](../docs/progress/progress.md) for status rules. Every stage README is a learning specification following the [stage template](../docs/templates/stage-spec-template.md); topic placement decisions are recorded in the [coverage review](../docs/overview/coverage-review.md). The full content for each stage is in the [curriculum](../docs/roadmap/Backend-Security-Lab-Curriculum.md#6-complete-learning-roadmap).
 
 ## Level 1 — Foundations
 
@@ -30,7 +30,7 @@ Stages 00–11 are **Published** with verified tests; Stages 12–20 are **Plann
 | Stage | Topic | Status |
 |---:|---|---|
 | 11 | [File upload and processing security](11-file-security/README.md) | Published (learner completion not recorded) |
-| 12 | [Network and SSRF security](12-network-and-ssrf-security/README.md) | Planned |
+| 12 | [Network and SSRF security](12-network-and-ssrf-security/README.md) | Published (learner completion not recorded) |
 | 13 | [Business logic and abuse prevention](13-business-logic-security/README.md) | Planned |
 | 14 | [Reliability and availability security](14-reliability-and-availability/README.md) | Planned |
 | 15 | [Infrastructure and runtime security](15-infrastructure-security/README.md) | Planned |
