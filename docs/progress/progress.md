@@ -2,7 +2,7 @@
 
 Progress is recorded only after a topic is explained, implemented, tested, and reviewed. Opening a lesson or reading it does not count. The full criteria are in [Section 15 of the curriculum](../roadmap/Backend-Security-Lab-Curriculum.md#15-completion-criteria).
 
-**Current state:** the foundation is complete; Stages 00–12 are implemented with verified tests and published solutions. Stages 13–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
+**Current state:** the foundation is complete; Stages 00–13 are implemented with verified tests and published solutions. Stages 14–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
 
 **Documentation upgrade:** every stage README has been upgraded to a learning specification with the nine sections defined in the [stage specification template](../templates/stage-spec-template.md). The standards review and placement decisions are in [coverage-review.md](../overview/coverage-review.md), and the structural decision is in [ADR-0007](../design-decisions/ADR-0007-curriculum-upgrade.md). This documentation work does not change the implementation status in the table below.
 
@@ -33,7 +33,7 @@ Progress is recorded only after a topic is explained, implemented, tested, and r
 | 10 | [Database security](../../learning-path/10-database-security/README.md) | Published — tests run; learner completion not recorded |
 | 11 | [File security](../../learning-path/11-file-security/README.md) | Published — tests run; learner completion not recorded |
 | 12 | [Network and SSRF security](../../learning-path/12-network-and-ssrf-security/README.md) | Published — tests run; learner completion not recorded |
-| 13 | [Business logic security](../../learning-path/13-business-logic-security/README.md) | Planned |
+| 13 | [Business logic security](../../learning-path/13-business-logic-security/README.md) | Published — 21 stage tests + 17 solution tests passed; typecheck clean; learner completion not recorded |
 | 14 | [Reliability and availability](../../learning-path/14-reliability-and-availability/README.md) | Planned |
 | 15 | [Infrastructure security](../../learning-path/15-infrastructure-security/README.md) | Planned |
 | 16 | [Logging and monitoring](../../learning-path/16-logging-and-monitoring/README.md) | Planned |

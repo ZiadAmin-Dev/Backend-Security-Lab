@@ -31,7 +31,7 @@ Stages 00–12 are **Published** with verified tests; Stages 13–20 are **Plann
 |---:|---|---|
 | 11 | [File upload and processing security](11-file-security/README.md) | Published (learner completion not recorded) |
 | 12 | [Network and SSRF security](12-network-and-ssrf-security/README.md) | Published (learner completion not recorded) |
-| 13 | [Business logic and abuse prevention](13-business-logic-security/README.md) | Planned |
+| 13 | [Business logic and abuse prevention](13-business-logic-security/README.md) | Published (learner completion not recorded) |
 | 14 | [Reliability and availability security](14-reliability-and-availability/README.md) | Planned |
 | 15 | [Infrastructure and runtime security](15-infrastructure-security/README.md) | Planned |
 | 16 | [Logging, monitoring, and incident response](16-logging-and-monitoring/README.md) | Planned |
