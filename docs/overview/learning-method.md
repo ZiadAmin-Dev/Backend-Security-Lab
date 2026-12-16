@@ -76,7 +76,7 @@ Use a diagram only when it answers a clear question:
 | Which component owns a control? | Component or architecture diagram |
 | How does an attack path cross the system? | Attack tree or annotated data-flow diagram |
 
-Keep diagrams small, store them as Mermaid in Markdown, and explain how to read them.
+Keep diagrams small, store them as Mermaid in Markdown, and explain how to read them. **When one diagram would be big or massive, split it into smaller diagrams, each answering a single question, and add a short index file that links them.** A reader should never have to decode a wall of boxes to understand one flow.
 
 ## Stage initialization workflow
 

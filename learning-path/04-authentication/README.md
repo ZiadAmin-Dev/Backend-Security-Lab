@@ -87,7 +87,7 @@ Uniform responses prevent enumeration. Comparing hashes with a library function 
 - Core secure lifecycle: [examples/secure/src/accounts.ts](examples/secure/src/accounts.ts)
 - Focused modules: [session.ts](examples/secure/src/session.ts), [verification.ts](examples/secure/src/verification.ts), [recovery.ts](examples/secure/src/recovery.ts), [mfa.ts](examples/secure/src/mfa.ts), and [monitoring.ts](examples/secure/src/monitoring.ts)
 
-All are pure in-memory modules with fake data. The credential lifecycle is shown in [diagrams/auth-lifecycle.md](diagrams/auth-lifecycle.md).
+All are pure in-memory modules with fake data. One combined diagram would be massive, so the flows are split into an [authentication diagram index](diagrams/auth-lifecycle.md) and six focused diagrams: [registration/login](diagrams/01-registration-login.md), [reset/recovery](diagrams/02-reset-recovery.md), [email verification](diagrams/03-email-verification.md), [session logout](diagrams/04-session-logout.md), [MFA](diagrams/05-mfa.md), and [monitoring](diagrams/06-monitoring.md).
 
 ### 5. Vulnerable versus secure implementation
 

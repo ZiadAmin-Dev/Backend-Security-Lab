@@ -1,20 +1,22 @@
-# Credential lifecycle diagram
+# Authentication diagrams — index
+
+One diagram for the whole authentication stage would be a wall of boxes. We split it instead. Each file below answers one question and maps to one of the secure code modules in `examples/secure/src/`.
 
 ```mermaid
 flowchart LR
-    Client -->|register with password| API
-    API -->|validate input| Boundary[Validation boundary]
-    Boundary -->|hash with bcrypt| Store[(User store)]
-    Client -->|login| API
-    API -->|compare hash| Store
-    API -->|generic result| Client
-    API -->|reset request| Token[Random single-use token]
-    Token -->|hash stored with expiry| Store
+    A[Register and login] --> B[Temporary credentials]
+    B --> C[Session, MFA, monitoring]
 ```
 
-How to read it:
+How to read this index: it only shows the shape of the lifecycle. Open the focused diagram you need for the details — nobody should have to decode everything at once.
 
-- The password is hashed before storage; the original value is never retained.
-- Login responses do not reveal whether the account exists.
-- Reset tokens are random, short-lived, and usable once.
-- Authorization decisions about roles are made on the server, not from the request body.
+| Diagram | Question it answers | Code module |
+|---|---|---|
+| [01 — Registration and login](01-registration-login.md) | How do we store credentials and handle failed attempts? | `accounts.ts` |
+| [02 — Reset and recovery](02-reset-recovery.md) | How do temporary credentials stay safe? | `accounts.ts`, `recovery.ts` |
+| [03 — Email verification](03-email-verification.md) | How do we prove mailbox control? | `verification.ts` |
+| [04 — Session logout](04-session-logout.md) | Why must logout invalidate a server-side token? | `session.ts` |
+| [05 — MFA](05-mfa.md) | How does a time-bound second factor work? | `mfa.ts` |
+| [06 — Monitoring](06-monitoring.md) | What do we record without leaking secrets? | `monitoring.ts` |
+
+When you add a new secure module, add its diagram here and link it from the stage README.
