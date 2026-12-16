@@ -32,11 +32,15 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **CIA triad** — Confidentiality, Integrity, and Availability: three core security properties.
 
+**Clickjacking** — An attacker frames a page and overlays a misleading interface so the user clicks a different control than the one they see. Prevented with framing headers, not JavaScript frame-busters.
+
 **CORS (Cross-Origin Resource Sharing)** — A browser-enforced, HTTP-header mechanism that decides whether page script code may read a response from another origin. It is not authentication or authorization.
 
 **Confidentiality** — Information is available only to those allowed to see it.
 
 **Confused deputy** — A component with authority that is tricked into using it for a caller who lacks that authority. The fix is to check the caller's permission as well as the component's own.
+
+**CSP (Content Security Policy)** — A browser-enforced policy limiting which scripts and resources a page may load or execute. A strict policy uses a fresh nonce or hash; it is defence in depth, not a fix for XSS.
 
 **CSRF (Cross-Site Request Forgery)** — A browser sends a state-changing request to a site where the user is authenticated, without the user's intent. Relevant when credentials are attached automatically.
 
@@ -45,6 +49,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **Defense in depth** — Using several independent controls so that failure of one does not expose the system.
 
 **Deny by default** — If access is not explicitly allowed, it is refused.
+
+**DOM-based XSS** — XSS caused by client-side JavaScript passing untrusted data into an unsafe sink such as `innerHTML`. It can occur entirely in the browser without the payload appearing in the server response.
 
 ## E
 
@@ -55,6 +61,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **Fail securely** — When something goes wrong, the system ends in a safe state (often deny or stop) rather than an open or privileged one.
 
 ## H
+
+**HSTS (HTTP Strict Transport Security)** — A response header telling browsers to use HTTPS for a site before any request is sent over plain HTTP. It only has effect when the site is served over HTTPS.
 
 **Horizontal privilege escalation** — Accessing another user's resources at the same privilege level, often by changing an object id.
 
@@ -88,6 +96,10 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Normalization** — Converting text to one agreed form before comparison, so equivalent strings compare equally. It is not sanitization and does not replace output encoding.
 
+## N
+
+**Nonce** — A value unique to one response or request. In CSP, a fresh nonce lets only server-written scripts execute; reusing it lets an attacker copy it into an injected tag.
+
 ## O
 
 **OAuth 2.0** — An authorization framework that lets an application obtain limited access to a resource. It is not an authentication protocol by itself.
@@ -95,6 +107,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **OIDC (OpenID Connect)** — An identity layer on top of OAuth 2.0 that provides ID tokens for authentication.
 
 **Origin** — The scheme, hostname, and port that caused a request. The `Origin` header is supplied by the client and may be absent or `null`; it is not proof of identity.
+
+**Open redirect** — A redirect that follows an attacker-influenced URL, often using a trusted domain as the visible prefix. Prevented by mapping keys to fixed targets or validating parsed URL components.
 
 **Output encoding** — Converting a value into the syntax of the place it will be rendered, such as HTML text, an attribute or a URL. The correct encoding depends on the output context and is applied at output, not once at input.
 
@@ -125,6 +139,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **Sanitization** — Changing untrusted data into a safer form. It is easy to get wrong and does not replace validation, parameterization or context-aware output encoding.
 
 **Same-origin policy** — A browser rule that limits how a document from one origin can interact with resources from another origin.
+
+**SameSite** — A cookie attribute controlling whether a browser sends the cookie with cross-site requests. `Lax` and `Strict` reduce CSRF and some framing-based risks; neither replaces CSRF tokens or framing headers.
 
 **Session fixation** — An attacker forces or reuses a session identifier before the victim logs in.
 

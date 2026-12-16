@@ -48,9 +48,9 @@ See the [curriculum identity section](docs/roadmap/Backend-Security-Lab-Curricul
 
 ## Current status
 
-The repository foundation is in place (structure, documentation, templates, and decision records), and **Stages 00–07 are implemented** with vulnerable/secure examples and Vitest tests. Stages 08–20 and the capstone are still planned. All 21 stage READMEs are now learning specifications based on the [coverage review](docs/overview/coverage-review.md) and the [stage specification template](docs/templates/stage-spec-template.md).
+The repository foundation is in place (structure, documentation, templates, and decision records), and **Stages 00–08 are implemented** with vulnerable/secure examples and Vitest tests. Stages 09–20 and the capstone are still planned. All 21 stage READMEs are now learning specifications based on the [coverage review](docs/overview/coverage-review.md) and the [stage specification template](docs/templates/stage-spec-template.md).
 
-Installed dependencies are local per-stage and per-solution toolchains (TypeScript, Vitest, Node types, Zod from Stages 02 and 07, bcryptjs from Stage 04, and jose from Stage 05). Stage 06 adds no runtime dependency; its field allowlists are hand-written so Stage 07 could teach full runtime validation with Zod. These toolchains are used to run and type-check the tests. The [progress tracker](docs/progress/progress.md) records Stages 00–07 as published with tests verified, and all other stages as planned. Nothing is marked complete without implementation and verification.
+Installed dependencies are local per-stage and per-solution toolchains (TypeScript, Vitest, Node types, Zod from Stages 02 and 07, bcryptjs from Stage 04, and jose from Stage 05). Stage 06 adds no runtime dependency; its field allowlists are hand-written so Stage 07 could teach full runtime validation with Zod. Stage 08 likewise needs no runtime dependency — browser decisions are modelled as pure functions. These toolchains are used to run and type-check the tests. The [progress tracker](docs/progress/progress.md) records Stages 00–08 as published with tests verified, and all other stages as planned. Nothing is marked complete without implementation and verification.
 
 ## Safety notice
 

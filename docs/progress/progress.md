@@ -2,7 +2,7 @@
 
 Progress is recorded only after a topic is explained, implemented, tested, and reviewed. Opening a lesson or reading it does not count. The full criteria are in [Section 15 of the curriculum](../roadmap/Backend-Security-Lab-Curriculum.md#15-completion-criteria).
 
-**Current state:** the foundation is complete; Stages 00–07 are implemented with verified tests and published solutions. Stages 08–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
+**Current state:** the foundation is complete; Stages 00–08 are implemented with verified tests and published solutions. Stages 09–20 and all seven case studies remain planned. **Published** means the lesson was implemented, tests were run, and a technical review was done; it does not mean a learner has completed the topic.
 
 **Documentation upgrade:** every stage README has been upgraded to a learning specification with the nine sections defined in the [stage specification template](../templates/stage-spec-template.md). The standards review and placement decisions are in [coverage-review.md](../overview/coverage-review.md), and the structural decision is in [ADR-0007](../design-decisions/ADR-0007-curriculum-upgrade.md). This documentation work does not change the implementation status in the table below.
 
@@ -28,7 +28,7 @@ Progress is recorded only after a topic is explained, implemented, tested, and r
 | 05 | [Sessions and tokens](../../learning-path/05-sessions-and-tokens/README.md) | Published — tests run; learner completion not recorded |
 | 06 | [Authorization](../../learning-path/06-authorization/README.md) | Published — tests run; learner completion not recorded |
 | 07 | [Input validation and injection](../../learning-path/07-input-validation-and-injection/README.md) | Published — tests run; learner completion not recorded |
-| 08 | [Browser security](../../learning-path/08-browser-security/README.md) | Planned |
+| 08 | [Browser security](../../learning-path/08-browser-security/README.md) | Published — tests run; learner completion not recorded |
 | 09 | [REST API security](../../learning-path/09-rest-api-security/README.md) | Planned |
 | 10 | [Database security](../../learning-path/10-database-security/README.md) | Planned |
 | 11 | [File security](../../learning-path/11-file-security/README.md) | Planned |

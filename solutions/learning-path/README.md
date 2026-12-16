@@ -2,7 +2,7 @@
 
 Reference answers for exercises in [`learning-path/`](../../learning-path/README.md), organized by stage.
 
-**Status:** Stages 00–07 solutions published with verified tests. Later stages are planned; a solution is added only after its lesson exists and has been reviewed.
+**Status:** Stages 00–08 solutions published with verified tests. Later stages are planned; a solution is added only after its lesson exists and has been reviewed.
 
 ## Current layout
 
@@ -40,15 +40,19 @@ solutions/learning-path/
 │   ├── README.md
 │   ├── src/
 │   └── tests/
-└── 07-input-validation-and-injection/
+├── 07-input-validation-and-injection/
+│   ├── README.md
+│   ├── src/
+│   ├── tests/
+│   ├── package.json        # own pinned toolchain (Zod)
+│   └── package-lock.json
+└── 08-browser-security/
     ├── README.md
     ├── src/
-    ├── tests/
-    ├── package.json        # own pinned toolchain (Zod)
-    └── package-lock.json
+    └── tests/
 ```
 
-Every solution contains the complete corrected code and its tests. Solutions 00, 01, 03, 05 and 06 reuse their stage's Vitest binary because they need no extra runtime dependency. Solutions 02 and 07 (Zod) and 04 (bcryptjs) have their own pinned toolchains to avoid resolving a different dependency version from a surrounding directory. New stages follow whichever of these two shapes the exercise requires.
+Every solution contains the complete corrected code and its tests. Solutions 00, 01, 03, 05, 06 and 08 reuse their stage's Vitest binary because they need no extra runtime dependency. Solutions 02 and 07 (Zod) and 04 (bcryptjs) have their own pinned toolchains to avoid resolving a different dependency version from a surrounding directory. New stages follow whichever of these two shapes the exercise requires.
 
 When adding a solution:
 
