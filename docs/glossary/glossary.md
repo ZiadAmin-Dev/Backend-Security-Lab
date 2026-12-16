@@ -8,6 +8,8 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **ACL (Access Control List)** — A per-object list stating which subjects may perform which actions on that object.
 
+**Allowlist** — A rule that defines exactly what is accepted. Everything else is refused by default. Preferred over a blocklist, which tries to list every bad value and misses the next one.
+
 **Attack surface** — The set of places where an attacker can interact with a system: endpoints, inputs, files, dependencies, and configuration.
 
 **Attack vector** — The path an attacker uses to reach a weakness.
@@ -62,17 +64,29 @@ Plain-English definitions of standard security terms used in this repository. St
 
 **Idempotency** — Repeating the same operation has the same effect as performing it once. Important for retries and webhooks.
 
+**Injection** — Untrusted data is passed to an interpreter as part of a command, query, template or structured message, changing its meaning. The root cause is that data and instructions share one channel.
+
+**Input validation** — Checking that data meets the application's expected type, format, length and meaning at a trust boundary. It reduces malformed input; it does not replace parameterization, authorization or output encoding.
+
 **Integrity** — Data is not changed by unauthorized parties, and changes are detectable.
 
 ## L
 
+**LDAP injection** — Untrusted input changes the meaning of an LDAP search filter, for example by closing a clause and adding another. Prevent it with correct filter escaping and allowlists.
+
 **Least privilege** — Give a user, process, or service only the permissions it needs, for no longer than needed.
+
+**Log injection** — Untrusted data containing carriage return or line feed is written into a line-based log, creating a forged event under another identity. Prevent it with structured logs, escaping and bounded fields.
 
 ## M
 
 **MFA (Multi-Factor Authentication)** — Requiring more than one kind of evidence of identity, such as a password plus a one-time code.
 
 **Mass assignment** — Letting a client set server-side fields it should not control, such as a role or ownership field.
+
+## N
+
+**Normalization** — Converting text to one agreed form before comparison, so equivalent strings compare equally. It is not sanitization and does not replace output encoding.
 
 ## O
 
@@ -81,6 +95,8 @@ Plain-English definitions of standard security terms used in this repository. St
 **OIDC (OpenID Connect)** — An identity layer on top of OAuth 2.0 that provides ID tokens for authentication.
 
 **Origin** — The scheme, hostname, and port that caused a request. The `Origin` header is supplied by the client and may be absent or `null`; it is not proof of identity.
+
+**Output encoding** — Converting a value into the syntax of the place it will be rendered, such as HTML text, an attribute or a URL. The correct encoding depends on the output context and is applied at output, not once at input.
 
 ## P
 
@@ -106,11 +122,15 @@ Plain-English definitions of standard security terms used in this repository. St
 
 ## S
 
+**Sanitization** — Changing untrusted data into a safer form. It is easy to get wrong and does not replace validation, parameterization or context-aware output encoding.
+
 **Same-origin policy** — A browser rule that limits how a document from one origin can interact with resources from another origin.
 
 **Session fixation** — An attacker forces or reuses a session identifier before the victim logs in.
 
 **SSRF (Server-Side Request Forgery)** — A server is tricked into making an outbound request to a destination the attacker chooses, often an internal service.
+
+**SSTI (Server-Side Template Injection)** — Untrusted input becomes template source or is evaluated as template code by the engine. Keep templates in code and pass input only as data.
 
 **STRIDE** — A threat-modeling mnemonic: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
 
@@ -130,7 +150,11 @@ Plain-English definitions of standard security terms used in this repository. St
 
 ## X
 
+**XPath injection** — Untrusted input becomes part of an XPath expression's syntax. Prevent it with fixed expressions and bound variables, not by concatenating strings.
+
 **XSS (Cross-Site Scripting)** — Untrusted data is rendered as executable script in a browser. Prevention depends on output context and safe rendering, not a generic input blacklist.
+
+**XXE (XML External Entity injection)** — An XML processor resolves external entities from untrusted input, exposing local files, causing SSRF or exhausting resources. Disable DTDs or external entity resolution.
 
 ## Z
 
